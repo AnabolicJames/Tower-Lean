@@ -141,4 +141,5 @@ import Tower.C6.RungC0
 import Tower.C6.QFubini
 import Tower.C6.QMin
 import Tower.C6.QSplit
+import Tower.C6.QTS
 import Tower.Audit
