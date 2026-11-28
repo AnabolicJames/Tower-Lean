@@ -400,24 +400,26 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L3).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L4).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
-convergent form, `R82 = (10/7) ∫ I₀² I₁ K₀⁷`.  **`Tower.C6.c6_of_rungs`** takes the three rungs below
-and gives the target.  `rungD7_of_bounds` reduces `RungD7` to `Σ |a66(n)|/n⁷ < ∞` (through
-`integral_qa`).  **Wave C6-L3 (rung E66, `Tower/C6/E66.lean`):** `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`,
-i.e. (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
-`P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
-`T_A = η(2τ)⁷η(3τ)⁷/(η(τ)⁵η(6τ)⁵)`, `T_B = η(τ)⁷η(6τ)⁷/(η(2τ)⁵η(3τ)⁵)` have `T_A T_B = f₄,₆`,
-`T_A² T_B + T_A T_B² = (135)` and `T_A + T_B = P/4`; each is an explicit combination of the `E₂(dτ)`, proved
-by the method of rung E″ (the first-order equation of the eta quotient, Ramanujan's identities and
-the level-six relations; certificates from `tools/gen_e66.py`).  Next: the coefficient bound
-`a66(n) = O(n^{23/4})` from `c66_eq_conv` and the growth of `psiW` and `σ₁`, which closes `RungD7`.
+convergent form, `R82 = (10/7) ∫ I₀² I₁ K₀⁷`.  **`Tower.C6.c6_of_R2_B8`** gives the target from the two
+remaining rungs `RungR2` and `RungB8`: rung D7 is proved.
+* Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
+  (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
+  `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
+  `T_A = η(2τ)⁷η(3τ)⁷/(η(τ)⁵η(6τ)⁵)`, `T_B = η(τ)⁷η(6τ)⁷/(η(2τ)⁵η(3τ)⁵)` have `T_A T_B = f₄,₆`,
+  `T_A² T_B + T_A T_B² = (135)` and `T_A + T_B = P/4`; each is an explicit combination of the `E₂(dτ)`,
+  proved by the method of rung E″ (the first-order equation of the eta quotient, Ramanujan's
+  identities and the level-six relations; certificates from `tools/gen_e66.py`).
+* Wave C6-L4 (`Tower/C6/BoundD7.lean`): `|a66(n)| ≤ 75140000 n^{23/4}` (`c66_abs_le`, from
+  `c66_eq_conv`, the `psiW` bound of part 1 and `σ₁(j) ≤ 4n^{5/4}`), hence **`rungD7 : RungD7`** through
+  `rungD7_of_bounds`.
 
 | rung | statement | route | infrastructure to reuse |
 |---|---|---|---|
-| `RungD7` | `Λ(f,7) = (45/(8π⁷)) L(f,7)` | termwise Mellin transform (`rungD7_of_bounds`); the bound `a66(n) = O(n^{23/4})` from rung E66 | `MellinSeries`, the `psiW` bounds of `PsiW` |
+| `RungD7` | `Λ(f,7) = (45/(8π⁷)) L(f,7)` | **proved** (`rungD7`, wave C6-L4): termwise Mellin transform and the bound `a66(n) = O(n^{23/4})` | `MellinSeries`, the `psiW` bounds of `PsiW` |
 | └ E66 | (135) `= f₄,₆ · P/4` | **proved** (`c66_eq_conv`, wave C6-L3) | `EtaRec`, `Level6` |
 | `RungR2` | `R₈,₂ = (128/35) det M₂` | Fresán–Sabbah–Yu's complete quadratic relations at `k = 8`; analytic route through Zhou's parametrisations of the four moments | `zhouF`, the Hankel calculus |
 | `RungB8` | `R₈,₂ = (216π⁵/7) Λ(f,7)` | two sub-rungs below | |
