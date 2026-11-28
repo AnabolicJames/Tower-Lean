@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L10).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L11).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -421,6 +421,9 @@ Wave C6-L9 (`Tower/C6/CuspA0.lean`): `A₀` at the cusp `0`, `A0_fricke : A₀(y
 Wave C6-L10 (`Tower/C6/CuspBounds.lean`): the estimates at both cusps for `LimQQ`: `|P - 4| = O(e^{-2πy})` (`Pax_tail`),
 `|A₀(y)| ≤ K_A e^{-2πy}` for `y ≥ 1` (`A0_tail`), `|Â₂(U)| ≤ K₂ e^{-πU}` (`Ahat2_le`), `|xm^{-s} - e^{-πsU}| ≤ K_x e^{-2πU}`
 (`xm_pole_le`), `ct = 24U²(8U³ + C₀)²` (`ctQ_fricke`), `P(iy) = 6U² P(iU)` (`Pax_cusp`) and `A₀' = -g₄` (`hasDerivAt_A0`).
+Wave C6-L11 (`Tower/C6/QQDom.lean`): the dominations.  Under `RungC0`, `P A₀² - ct = 6U²(P(iU) - 4)A₀² + 24U²(h² - 2(8U³ + C₀)h)`,
+`h = Â₂(U)/6` (`fQ_cusp`), so the integrand of `Q₀₀` is bounded on `(0, 1]` (`fQ_bound_Ioc`) and so is `FQ(s, ·)` for
+`0 ≤ s ≤ 1` (`FQ_bound_Ioc`); on `(1, ∞)` `|FQ(s, ·)| ≤ GQ`, integrable (`FQ_bound_Ioi`); `FQ(s, y) → fQ(y)` (`tendsto_FQ`).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
@@ -441,7 +444,7 @@ Wave C6-L10 (`Tower/C6/CuspBounds.lean`): the estimates at both cusps for `LimQQ
 | └ QQ (`RungQQ`) | `R₈,₂ = (π⁶/64) Q₀₀ + 9ζ(7)/112` | `A_J[I₀K₀³] = (π³/8)𝒜₀` from `zhouF`; Mellin–Parseval, one contour shift, the residue at `w = 0` | the BP waves (`pairS`) |
 | ┊ └ QQa (`RungQQa`) | `X(s) - poleQ(s) → R₈,₂ - 9ζ(7)/112`, `X(s) = ∫ A(x)² x^{-s-1} dx`, `A = AJ[I₀K₀³]` | the Bessel side: Mellin–Parseval for `(F, F)`, one contour shift, the residue at `w = 0` (Theorem A of the proof) | the BP waves (`pairS`, `jS`, `kerS`) |
 | ┊ └ `ZhouA` | `A(xm y) = (π³/8) A₀(y)` | **proved** (`zhouA`, wave C6-L7): `A' = x HJ[I₀K₀³]`, `zhouF`, the chain rule | `ZhouG`, `AJ`, `XMod` |
-| ┊ └ `LimQQ` | `Y(s) - (256/π⁷) poleQ(s) → ∫ (P A₀² - ct)` | the pole is a Gamma integral, `∫ ct(y) e^{-πs/(6y)} dy = (256/π⁷) poleQ(s)` (`pole_ctQ`, wave C6-L8); `A₀` at the cusp `0`, `A₀ = 8U³ + C₀* - Â₂(U)/6` (`A0_fricke`, wave C6-L9); the bounds at both cusps (`CuspBounds`, wave C6-L10); then dominated convergence on `(0, 1]` and `(1, ∞)`, as `limBM` | `LimBM`, `BMBounds`, `Eichler2` |
+| ┊ └ `LimQQ` | `Y(s) - (256/π⁷) poleQ(s) → ∫ (P A₀² - ct)` | the pole is a Gamma integral, `∫ ct(y) e^{-πs/(6y)} dy = (256/π⁷) poleQ(s)` (`pole_ctQ`, wave C6-L8); `A₀` at the cusp `0`, `A₀ = 8U³ + C₀* - Â₂(U)/6` (`A0_fricke`, wave C6-L9); the bounds at both cusps (`CuspBounds`, wave C6-L10); the dominations (`QQDom`, wave C6-L11, from `RungC0`); then dominated convergence on `(0, 1]` and `(1, ∞)`, as `limBM` | `LimBM`, `BMBounds`, `Eichler2` |
 | ┊ ┊ └ `RungC0` | `C₀* = (1/6) ∫₀^∞ u² ĝ(iu) du = 4ζ(3)/π³` | Ramanujan's formula for `ζ(3)` at level six: the Mellin transform of `ĝ` at `s = 3`, `-192 (2π)⁻³ 2! ζ(3) ζ(0)`; or, on the Bessel side, `A(x) - (ln x)³ → ζ(3)/2` with `zhouA` | `CuspA0`, `ZhouA` |
 | └ Gram (`RungGram`) | `Q₀₀ = (13824/(7π)) Λ(f,7) - (36/7) ζ(7)/π⁶` | a family of length-3 iterated Eisenstein integrals on the line `(0, t)`, `0 < t < 1/3`: the derivative formula, Fay's identity for the products, the line Rogers–Zudilin formula, the antiderivative, the anchor `t → 1/3` (expansion by regions, multiple zeta values of weight ≤ 7), the decomposition at `t = 1/6` | new |
 

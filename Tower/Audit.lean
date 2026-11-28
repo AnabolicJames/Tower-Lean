@@ -119,6 +119,7 @@ import Tower.C6.ZhouA
 import Tower.C6.PoleQ
 import Tower.C6.CuspA0
 import Tower.C6.CuspBounds
+import Tower.C6.QQDom
 
 /-!
 # Axiom audit
@@ -1287,3 +1288,8 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.Ahat2_le
 #print axioms Tower.C6.xm_pole_le
 #print axioms Tower.C6.ctQ_fricke
+#print axioms Tower.C6.tendsto_FQ
+#print axioms Tower.C6.fQ_bound_Ioc
+#print axioms Tower.C6.FQ_bound_Ioc
+#print axioms Tower.C6.FQ_bound_Ioi
+#print axioms Tower.C6.integrableOn_GQ
