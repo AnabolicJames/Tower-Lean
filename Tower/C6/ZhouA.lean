@@ -34,9 +34,9 @@ theorem bound_pow_of_hdom {φ : ℝ → ℝ} (hφ : HDom φ) (k : ℕ) :
   have ht0 : 0 ≤ t := by linarith
   have hb := h2 t ht
   have hpe := pow_mul_exp_neg_le (k + N) ht0
-  have he : Real.exp (-(1 / 2) * t) ≤ 1 := by
-    rw [← Real.exp_zero]
-    exact Real.exp_le_exp.mpr (by linarith)
+  have he : Real.exp (-(1 / 2) * t) ≤ 1 :=
+    calc Real.exp (-(1 / 2) * t) ≤ Real.exp 0 := Real.exp_le_exp.mpr (by linarith)
+      _ = 1 := Real.exp_zero
   have hk : (0 : ℝ) ≤ 2 ^ (k + N) * ((k + N).factorial : ℝ) := by positivity
   calc t ^ k * |φ t| ≤ t ^ k * (C * t ^ N * Real.exp (-t)) :=
         mul_le_mul_of_nonneg_left hb (pow_nonneg ht0 k)
