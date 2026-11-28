@@ -131,6 +131,7 @@ import Tower.C6.QSplit
 import Tower.C6.QTS
 import Tower.C6.QHM
 import Tower.C6.QHD
+import Tower.C6.QNodes
 
 /-!
 # Axiom audit
@@ -1342,3 +1343,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.thF1_model
 #print axioms Tower.C6.abs_gF_sub_ind_le
 #print axioms Tower.C6.HS_sub_HM_le
+#print axioms Tower.C6.hN_sub_kN_eq
+#print axioms Tower.C6.abs_hN_sub_kN_le
+#print axioms Tower.C6.HM_div_sub_nodes_le
