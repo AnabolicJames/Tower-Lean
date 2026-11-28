@@ -32,9 +32,8 @@ theorem pow_seven_le_exp {x : ℝ} (hx : 0 ≤ x) : x ^ 7 ≤ 823543 * Real.exp 
   have h4 : Real.exp (x / 7) ^ 7 = Real.exp x := by
     rw [← Real.exp_nat_mul]
     congr 1
-    first
-      | (push_cast; ring)
-      | norm_num
+    push_cast
+    ring
   rw [h4] at h3
   have e : x ^ 7 = 823543 * (x / 7) ^ 7 := by ring
   rw [e]
@@ -203,9 +202,7 @@ theorem hasDerivAt_besselIK37 {t : ℝ} (ht : 0 < t) :
         - 7 * besselI0 t ^ 2 * besselK0 t ^ 6 / t) t := by
   have h0 := hasDerivAt_pow_mul_pow_of_wronskian 2 6 (hasDerivAt_besselI0 t)
     (hasDerivAt_besselK0 ht) (wronskian ht)
-  first
-    | exact h0.congr_deriv (by norm_num)
-    | exact h0.congr_deriv (by push_cast; ring)
+  exact h0.congr_deriv (by norm_num)
 
 /-- The derivative of `u ↦ I₀(e^u)³ K₀(e^u)⁷ e^{su}`. -/
 theorem hasDerivAt_phi37 (s u : ℝ) :
@@ -446,7 +443,7 @@ theorem sum_range_eight (x : ℝ) :
     ∑ m ∈ Finset.range 8, x ^ m / (m.factorial : ℝ)
       = 1 + x + x ^ 2 / 2 + x ^ 3 / 6 + x ^ 4 / 24 + x ^ 5 / 120 + x ^ 6 / 720 + x ^ 7 / 5040 := by
   simp only [Finset.sum_range_succ, Finset.sum_range_zero]
-  norm_num [Nat.factorial] <;> ring
+  norm_num [Nat.factorial]
 
 /-- `|eˣ - Σ_{j≤7} xʲ/j!| ≤ x⁸ · 9/(8!·8)` for `0 ≤ x ≤ 1` (Mathlib's `Real.exp_bound`). -/
 theorem exp_sub_poly7_le {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
@@ -498,10 +495,8 @@ theorem tendsto_TS_sub_P6 :
         ≤ s / 7 * Real.exp 1 * |C| := by
       rw [abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ s / 7 * Real.exp (a0 * s))]
       have hC' : |Real.exp (-a0 * s) * mellM 3 7 s - 5040 / s ^ 8| ≤ |C| := hE.trans (le_abs_self C)
-      calc s / 7 * Real.exp (a0 * s) * |Real.exp (-a0 * s) * mellM 3 7 s - 5040 / s ^ 8|
-          ≤ s / 7 * Real.exp 1 * |C| :=
-            mul_le_mul (mul_le_mul_of_nonneg_left hX (by positivity)) hC' (abs_nonneg _)
-              (by positivity)
+      exact mul_le_mul (mul_le_mul_of_nonneg_left hX (by positivity)) hC' (abs_nonneg _)
+        (by positivity)
     have h2 : |720 / s ^ 7 * (Real.exp (a0 * s) - (1 + a0 * s + (a0 * s) ^ 2 / 2 + (a0 * s) ^ 3 / 6
             + (a0 * s) ^ 4 / 24 + (a0 * s) ^ 5 / 120 + (a0 * s) ^ 6 / 720 + (a0 * s) ^ 7 / 5040))|
         ≤ 720 * (9 / 322560) * s := by
@@ -513,7 +508,8 @@ theorem tendsto_TS_sub_P6 :
             + (a0 * s) ^ 4 / 24 + (a0 * s) ^ 5 / 120 + (a0 * s) ^ 6 / 720 + (a0 * s) ^ 7 / 5040)|
           ≤ 720 / s ^ 7 * ((a0 * s) ^ 8 * (9 / 322560)) :=
             mul_le_mul_of_nonneg_left hb' (by positivity)
-        _ ≤ 720 / s ^ 7 * (s ^ 8 * (9 / 322560)) := by gcongr
+        _ ≤ 720 / s ^ 7 * (s ^ 8 * (9 / 322560)) :=
+            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hpow (by norm_num)) (by positivity)
         _ = 720 * (9 / 322560) * s := by
             field_simp
             all_goals ring
