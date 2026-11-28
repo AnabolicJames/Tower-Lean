@@ -129,6 +129,7 @@ import Tower.C6.QFubini
 import Tower.C6.QMin
 import Tower.C6.QSplit
 import Tower.C6.QTS
+import Tower.C6.QHM
 
 /-!
 # Axiom audit
@@ -1332,3 +1333,8 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.tendsto_mellP7
 #print axioms Tower.C6.mellM37_pole
 #print axioms Tower.C6.tendsto_TS_sub_P6
+#print axioms Tower.C6.integral_rpow_neg_log_pow
+#print axioms Tower.C6.integral_Lc_pow
+#print axioms Tower.C6.integral_hS_log_sq
+#print axioms Tower.C6.region_integralM
+#print axioms Tower.C6.HM_eq
