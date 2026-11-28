@@ -130,6 +130,7 @@ import Tower.C6.QMin
 import Tower.C6.QSplit
 import Tower.C6.QTS
 import Tower.C6.QHM
+import Tower.C6.QHD
 
 /-!
 # Axiom audit
@@ -1338,3 +1339,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.integral_hS_log_sq
 #print axioms Tower.C6.region_integralM
 #print axioms Tower.C6.HM_eq
+#print axioms Tower.C6.thF1_model
+#print axioms Tower.C6.abs_gF_sub_ind_le
+#print axioms Tower.C6.HS_sub_HM_le

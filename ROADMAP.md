@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L21).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L22).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -448,6 +448,8 @@ Wave C6-L20 (`Tower/C6/QTS.lean`, the seventh-power copies of sub-rungs A2P and 
 Wave C6-L21 (`Tower/C6/QHM.lean`, the copy of part 1's model `hM` for `g_M = 3L_c²/t`): `∫₀¹ x^{c-1}(-log x)^j = j!/c^{j+1}`,
 `∫₀¹ x^{s-1} L_c^k = P_k(s)`, `∫₀¹ h_s(r²) log² r dr/r = T₂`, the region integral, so **`HM_eq`**:
 `H_M(s) = 18 [P₄ Λ(0) + 2 P₃ T₁ + P₂ T₂]`.
+Wave C6-L22 (`Tower/C6/QHD.lean`, part 1's `BPD.lean` with `G` on both sides): `|θf + 3L_c²| ≤ C t E³` on `(0,1]`
+(`thF1_model`), `|G - 1_{t≤1} g_M| ≤ C t^{-1/4}`, so **`HS_sub_HM_le`**: `|H(s) - H_M(s)| ≤ K s²` on `(0,1]`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
@@ -466,7 +468,7 @@ Wave C6-L21 (`Tower/C6/QHM.lean`, the copy of part 1's model `hM` for `g_M = 3L_
 | `RungR2` | `R₈,₂ = (128/35) det M₂` | Fresán–Sabbah–Yu's complete quadratic relations at `k = 8`; analytic route through Zhou's parametrisations of the four moments | `zhouF`, the Hankel calculus |
 | `RungB8` | `R₈,₂ = (216π⁵/7) Λ(f,7)` | the two sub-rungs below (`rungB8_of_QQ_Gram`) | |
 | └ QQ (`RungQQ`) | `R₈,₂ = (π⁶/64) Q₀₀ + 9ζ(7)/112` | `A_J[I₀K₀³] = (π³/8)𝒜₀` from `zhouF`; Mellin–Parseval, one contour shift, the residue at `w = 0` | the BP waves (`pairS`) |
-| ┊ └ QQa (`RungQQa`) | `X(s) - poleQ(s) → R₈,₂ - 9ζ(7)/112`, `X(s) = ∫ A(x)² x^{-s-1} dx`, `A = AJ[I₀K₀³]` | in progress (waves C6-L17 on): the real-variable route of `RungBP` for `(G, G)`, `G = -F'`; `XF_eq_fubini` (C6-L17), `fubini_minF` (C6-L18), `XF_eq_sTS_sub_HS` (C6-L19), `tendsto_TS_sub_P6` (C6-L20), `HM_eq` (C6-L21); then `|H - H_M| ≤ K s²`, the node formula, `ℓ` to `O(s⁹)`, the assembly | the BP waves (`pairS`, `jS`, `kerS`) |
+| ┊ └ QQa (`RungQQa`) | `X(s) - poleQ(s) → R₈,₂ - 9ζ(7)/112`, `X(s) = ∫ A(x)² x^{-s-1} dx`, `A = AJ[I₀K₀³]` | in progress (waves C6-L17 on): the real-variable route of `RungBP` for `(G, G)`, `G = -F'`; `XF_eq_fubini` (C6-L17), `fubini_minF` (C6-L18), `XF_eq_sTS_sub_HS` (C6-L19), `tendsto_TS_sub_P6` (C6-L20), `HM_eq` (C6-L21), `HS_sub_HM_le` (C6-L22); then the node formula, `ℓ` to `O(s⁹)`, the assembly | the BP waves (`pairS`, `jS`, `kerS`) |
 | ┊ └ `ZhouA` | `A(xm y) = (π³/8) A₀(y)` | **proved** (`zhouA`, wave C6-L7): `A' = x HJ[I₀K₀³]`, `zhouF`, the chain rule | `ZhouG`, `AJ`, `XMod` |
 | ┊ └ `LimQQ` | `Y(s) - (256/π⁷) poleQ(s) → ∫ (P A₀² - ct)` | **proved** (`limQQ`; `limQQ_of_C0`, wave C6-L12, and `rungC0`, wave C6-L16): the pole is a Gamma integral, `∫ ct(y) e^{-πs/(6y)} dy = (256/π⁷) poleQ(s)` (`pole_ctQ`, wave C6-L8); `A₀` at the cusp `0`, `A₀ = 8U³ + C₀* - Â₂(U)/6` (`A0_fricke`, wave C6-L9); the bounds at both cusps (`CuspBounds`, wave C6-L10); the dominations (`QQDom`, wave C6-L11, from `RungC0`); then dominated convergence on `(0, 1]` and `(1, ∞)`, as `limBM` | `LimBM`, `BMBounds`, `Eichler2` |
 | ┊ ┊ └ `RungC0` | `C₀* = (1/6) ∫₀^∞ u² ĝ(iu) du = 4ζ(3)/π³` | **proved** (`rungC0`, waves C6-L13 to C6-L16): Ramanujan's formula for `ζ(3)` at level six, the Mellin transform of `ĝ` continued to `s = 3`, `-192 (2π)⁻³ 2! ζ(3) ζ(0)` | `CuspA0`, `ZetaSigma`, `LSeriesG`, `MellinG` |
