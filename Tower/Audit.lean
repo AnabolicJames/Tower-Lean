@@ -125,6 +125,7 @@ import Tower.C6.ZetaSigma
 import Tower.C6.LSeriesG
 import Tower.C6.MellinG
 import Tower.C6.RungC0
+import Tower.C6.QFubini
 
 /-!
 # Axiom audit
@@ -1316,3 +1317,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.rungC0
 #print axioms Tower.C6.limQQ
 #print axioms Tower.C6.c6_of_R2_QQa_Gram
+#print axioms Tower.C6.ajF_eq_one_sub
+#print axioms Tower.C6.integrableOn_gF_rpow
+#print axioms Tower.C6.XF_eq_fubini
