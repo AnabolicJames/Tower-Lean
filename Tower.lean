@@ -129,4 +129,5 @@ import Tower.C6.BoundD7
 import Tower.C6.SplitB8
 import Tower.C6.QQLadder
 import Tower.C6.ZhouA
+import Tower.C6.PoleQ
 import Tower.Audit

@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L7).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L8).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -434,7 +434,7 @@ Wave C6-L7 (`Tower/C6/ZhouA.lean`): `zhouA` proved, so the target follows from `
 | └ QQ (`RungQQ`) | `R₈,₂ = (π⁶/64) Q₀₀ + 9ζ(7)/112` | `A_J[I₀K₀³] = (π³/8)𝒜₀` from `zhouF`; Mellin–Parseval, one contour shift, the residue at `w = 0` | the BP waves (`pairS`) |
 | ┊ └ QQa (`RungQQa`) | `X(s) - poleQ(s) → R₈,₂ - 9ζ(7)/112`, `X(s) = ∫ A(x)² x^{-s-1} dx`, `A = AJ[I₀K₀³]` | the Bessel side: Mellin–Parseval for `(F, F)`, one contour shift, the residue at `w = 0` (Theorem A of the proof) | the BP waves (`pairS`, `jS`, `kerS`) |
 | ┊ └ `ZhouA` | `A(xm y) = (π³/8) A₀(y)` | **proved** (`zhouA`, wave C6-L7): `A' = x HJ[I₀K₀³]`, `zhouF`, the chain rule | `ZhouG`, `AJ`, `XMod` |
-| ┊ └ `LimQQ` | `Y(s) - (256/π⁷) poleQ(s) → ∫ (P A₀² - ct)` | Fricke at the cusp `0` (`ln xm = πU + O(e^{-2πU})`), as `limBM` | `LimBM`, `BMBounds` |
+| ┊ └ `LimQQ` | `Y(s) - (256/π⁷) poleQ(s) → ∫ (P A₀² - ct)` | the pole is a Gamma integral, `∫ ct(y) e^{-πs/(6y)} dy = (256/π⁷) poleQ(s)` (`pole_ctQ`, wave C6-L8); then Fricke at the cusp `0` (`ln xm = πU + O(e^{-2πU})`, `A₀ = 8U³ + C₀ + O(e^{-2πU})`), as `limBM` | `LimBM`, `BMBounds`, `Eichler2` |
 | └ Gram (`RungGram`) | `Q₀₀ = (13824/(7π)) Λ(f,7) - (36/7) ζ(7)/π⁶` | a family of length-3 iterated Eisenstein integrals on the line `(0, t)`, `0 < t < 1/3`: the derivative formula, Fay's identity for the products, the line Rogers–Zudilin formula, the antiderivative, the anchor `t → 1/3` (expansion by regions, multiple zeta values of weight ≤ 7), the decomposition at `t = 1/6` | new |
 
 The Gram rung is most of the work: it needs iterated integrals of Eisenstein series with
