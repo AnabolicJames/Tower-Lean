@@ -126,6 +126,7 @@ import Tower.C6.LSeriesG
 import Tower.C6.MellinG
 import Tower.C6.RungC0
 import Tower.C6.QFubini
+import Tower.C6.QMin
 
 /-!
 # Axiom audit
@@ -1320,3 +1321,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.ajF_eq_one_sub
 #print axioms Tower.C6.integrableOn_gF_rpow
 #print axioms Tower.C6.XF_eq_fubini
+#print axioms Tower.C6.inner_min_integralF
+#print axioms Tower.C6.outer_min_integralF
+#print axioms Tower.C6.fubini_minF
