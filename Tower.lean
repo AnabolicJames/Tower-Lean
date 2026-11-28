@@ -133,4 +133,5 @@ import Tower.C6.PoleQ
 import Tower.C6.CuspA0
 import Tower.C6.CuspBounds
 import Tower.C6.QQDom
+import Tower.C6.LimQQ
 import Tower.Audit
