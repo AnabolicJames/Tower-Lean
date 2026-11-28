@@ -140,4 +140,5 @@ import Tower.C6.MellinG
 import Tower.C6.RungC0
 import Tower.C6.QFubini
 import Tower.C6.QMin
+import Tower.C6.QSplit
 import Tower.Audit
