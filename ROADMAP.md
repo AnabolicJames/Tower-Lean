@@ -400,12 +400,15 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L4).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L5).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
 convergent form, `R82 = (10/7) ∫ I₀² I₁ K₀⁷`.  **`Tower.C6.c6_of_R2_B8`** gives the target from the two
-remaining rungs `RungR2` and `RungB8`: rung D7 is proved.
+remaining rungs `RungR2` and `RungB8`: rung D7 is proved.  **`Tower.C6.c6_of_R2_QQ_Gram`** splits `RungB8`
+into Lemma QQ and the Gram rung (wave C6-L5, `Tower/C6/SplitB8.lean`), both about the modular number
+`Q₀₀ = (π/4) FP ∫₀^∞ P(iy) A₀(y)² dy`, `A₀(y) = ∫_y^∞ g₄`, defined (`Q00`) as the convergent integral of
+`P A₀² - ct` with the counterterm `ct(y) = (2/(3y²))(8U³ + C₀)²`, `U = 1/(6y)`, `C₀ = 4ζ(3)/π³`, as `D01` is in part 1.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
@@ -422,9 +425,9 @@ remaining rungs `RungR2` and `RungB8`: rung D7 is proved.
 | `RungD7` | `Λ(f,7) = (45/(8π⁷)) L(f,7)` | **proved** (`rungD7`, wave C6-L4): termwise Mellin transform and the bound `a66(n) = O(n^{23/4})` | `MellinSeries`, the `psiW` bounds of `PsiW` |
 | └ E66 | (135) `= f₄,₆ · P/4` | **proved** (`c66_eq_conv`, wave C6-L3) | `EtaRec`, `Level6` |
 | `RungR2` | `R₈,₂ = (128/35) det M₂` | Fresán–Sabbah–Yu's complete quadratic relations at `k = 8`; analytic route through Zhou's parametrisations of the four moments | `zhouF`, the Hankel calculus |
-| `RungB8` | `R₈,₂ = (216π⁵/7) Λ(f,7)` | two sub-rungs below | |
-| └ QQ | `R₈,₂ = (π⁶/64) Q₀₀ + 9ζ(7)/112` | `A_J[I₀K₀³] = (π³/8)𝒜₀` from `zhouF`; Mellin–Parseval, one contour shift, the residue at `w = 0` | the BP waves (`pairS`) |
-| └ Gram | `Q₀₀ = (13824/(7π)) Λ(f,7) - (36/7) ζ(7)/π⁶` | a family of length-3 iterated Eisenstein integrals on the line `(0, t)`, `0 < t < 1/3`: the derivative formula, Fay's identity for the products, the line Rogers–Zudilin formula, the antiderivative, the anchor `t → 1/3` (expansion by regions, multiple zeta values of weight ≤ 7), the decomposition at `t = 1/6` | new |
+| `RungB8` | `R₈,₂ = (216π⁵/7) Λ(f,7)` | the two sub-rungs below (`rungB8_of_QQ_Gram`) | |
+| └ QQ (`RungQQ`) | `R₈,₂ = (π⁶/64) Q₀₀ + 9ζ(7)/112` | `A_J[I₀K₀³] = (π³/8)𝒜₀` from `zhouF`; Mellin–Parseval, one contour shift, the residue at `w = 0` | the BP waves (`pairS`) |
+| └ Gram (`RungGram`) | `Q₀₀ = (13824/(7π)) Λ(f,7) - (36/7) ζ(7)/π⁶` | a family of length-3 iterated Eisenstein integrals on the line `(0, t)`, `0 < t < 1/3`: the derivative formula, Fay's identity for the products, the line Rogers–Zudilin formula, the antiderivative, the anchor `t → 1/3` (expansion by regions, multiple zeta values of weight ≤ 7), the decomposition at `t = 1/6` | new |
 
 The Gram rung is most of the work: it needs iterated integrals of Eisenstein series with
 characteristics and their derivative in the characteristic, which nothing in Mathlib or in this
