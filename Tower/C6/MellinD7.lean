@@ -17,7 +17,7 @@ open Real Tower.RV6
 
 theorem a66_zero : a66 0 = 0 := by
   unfold a66
-  simp [Polynomial.coeff_X_mul_zero, Polynomial.coeff_X_pow_mul']
+  simp
 
 theorem c66_zero : c66 0 = 0 := by
   unfold c66

@@ -124,4 +124,5 @@ import Tower.RV6.BPAsm
 import Tower.C6.Defs
 import Tower.C6.Ladder
 import Tower.C6.MellinD7
+import Tower.C6.E66
 import Tower.Audit

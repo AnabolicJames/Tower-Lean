@@ -111,6 +111,7 @@ import Tower.RV6.BPAsm
 import Tower.C6.Defs
 import Tower.C6.Ladder
 import Tower.C6.MellinD7
+import Tower.C6.E66
 
 /-!
 # Axiom audit
@@ -1249,3 +1250,7 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.c6_of_rungs
 #print axioms Tower.C6.lf7_eq_shift
 #print axioms Tower.C6.rungD7_of_bounds
+#print axioms Tower.C6.theta_TAs
+#print axioms Tower.C6.theta_TBs
+#print axioms Tower.C6.coeff_TAN_eq
+#print axioms Tower.C6.c66_eq_conv
