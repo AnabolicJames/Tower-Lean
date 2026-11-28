@@ -122,6 +122,7 @@ import Tower.C6.CuspBounds
 import Tower.C6.QQDom
 import Tower.C6.LimQQ
 import Tower.C6.ZetaSigma
+import Tower.C6.LSeriesG
 
 /-!
 # Axiom audit
@@ -1302,3 +1303,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.sig_eq_sigma
 #print axioms Tower.C6.LSeries_pow3
 #print axioms Tower.C6.LSeries_sigma3
+#print axioms Tower.C6.ghatE_eq_qa_bh
+#print axioms Tower.C6.LSeries_dil
+#print axioms Tower.C6.LSeries_bh
