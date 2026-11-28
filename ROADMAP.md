@@ -390,3 +390,30 @@ Every compile is a CI run.  What has cost a run so far, so that it does not cost
   with `π ^ 5 * (π ^ 5)⁻¹ = 1` as a hypothesis (`ring` normalises `(π ^ 5)⁻¹` and
   `12 / (5 * π ^ 5)` to the same atom); two `Tendsto` hypotheses about the same lambda give the
   equality of their limits by `tendsto_nhds_unique` with no further unfolding.
+
+---
+
+# Roadmap, part 2: Broadhurst's Conjecture 6
+
+Target: **`Tower.C6.c6 : Lf7 = 128 * π ^ 2 / 6075 * detM2`** with no hypotheses: Conjecture 6 of
+D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604.03057, (160)–(161)),
+`L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
+`M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
+
+**State (wave C6-L1).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+`detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
+series), `Lf7 = Σ a66(n)/n⁷`, `f66` on the imaginary axis from Mathlib's eta, `Lambda7 = ∫ f66 y⁶`,
+and the regularised moment in convergent form, `R82 = (10/7) ∫ I₀² I₁ K₀⁷`.
+**`Tower.C6.c6_of_rungs`** takes the three rungs below and gives the target.
+
+| rung | statement | route | infrastructure to reuse |
+|---|---|---|---|
+| `RungD7` | `Λ(f,7) = (45/(8π⁷)) L(f,7)` | termwise Mellin transform; needs `a66(n) = O(n^{5+ε})` from a divisor-sum formula for `f` (`f = f₄,₆ · θ(τ)θ(2τ)`, as rung E″ did for `f₄,₆`) | `MellinSeries`, `EtaRec`, `Level6` |
+| `RungR2` | `R₈,₂ = (128/35) det M₂` | Fresán–Sabbah–Yu's complete quadratic relations at `k = 8`; analytic route through Zhou's parametrisations of the four moments | `zhouF`, the Hankel calculus |
+| `RungB8` | `R₈,₂ = (216π⁵/7) Λ(f,7)` | two sub-rungs below | |
+| └ QQ | `R₈,₂ = (π⁶/64) Q₀₀ + 9ζ(7)/112` | `A_J[I₀K₀³] = (π³/8)𝒜₀` from `zhouF`; Mellin–Parseval, one contour shift, the residue at `w = 0` | the BP waves (`pairS`) |
+| └ Gram | `Q₀₀ = (13824/(7π)) Λ(f,7) - (36/7) ζ(7)/π⁶` | a family of length-3 iterated Eisenstein integrals on the line `(0, t)`, `0 < t < 1/3`: the derivative formula, Fay's identity for the products, the line Rogers–Zudilin formula, the antiderivative, the anchor `t → 1/3` (expansion by regions, multiple zeta values of weight ≤ 7), the decomposition at `t = 1/6` | new |
+
+The Gram rung is most of the work: it needs iterated integrals of Eisenstein series with
+characteristics and their derivative in the characteristic, which nothing in Mathlib or in this
+repository provides yet.

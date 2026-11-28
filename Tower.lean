@@ -121,4 +121,6 @@ import Tower.RV6.BPH
 import Tower.RV6.BPHm
 import Tower.RV6.BPD
 import Tower.RV6.BPAsm
+import Tower.C6.Defs
+import Tower.C6.Ladder
 import Tower.Audit
