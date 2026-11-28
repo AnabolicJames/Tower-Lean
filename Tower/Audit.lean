@@ -115,6 +115,7 @@ import Tower.C6.E66
 import Tower.C6.BoundD7
 import Tower.C6.SplitB8
 import Tower.C6.QQLadder
+import Tower.C6.ZhouA
 
 /-!
 # Axiom audit
@@ -1266,3 +1267,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.rungQQb_of
 #print axioms Tower.C6.rungQQ_of
 #print axioms Tower.C6.c6_of_R2_QQa_ZhouA_LimQQ_Gram
+#print axioms Tower.C6.hasDerivAt_ajF_xm
+#print axioms Tower.C6.zhouA
+#print axioms Tower.C6.c6_of_R2_QQa_LimQQ_Gram
