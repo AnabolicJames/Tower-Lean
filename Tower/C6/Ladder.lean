@@ -41,9 +41,8 @@ theorem rungBessel_of (hB : RungB8) (hD : RungD7) : R82 = 1215 / (7 * π ^ 2) * 
   unfold RungD7 at hD
   rw [hB, hD]
   have hπ : π ≠ 0 := Real.pi_ne_zero
-  first
-    | (field_simp; ring)
-    | field_simp
+  field_simp
+  ring
 
 /-- **Broadhurst's Conjecture 6, conditional on the rungs.**
 `L(f, 7) = (128 π² / 6075) det M₂`. -/
@@ -54,9 +53,7 @@ theorem c6_of_rungs (h2 : RungR2) (hB : RungB8) (hD : RungD7) :
   have hπ : π ≠ 0 := Real.pi_ne_zero
   have e : 1215 / (7 * π ^ 2) * Lf7 = 128 / 35 * detM2 := h.symm.trans h2
   calc Lf7 = 7 * π ^ 2 / 1215 * (1215 / (7 * π ^ 2) * Lf7) := by
-          first
-            | (field_simp; ring)
-            | field_simp
+          field_simp
     _ = 7 * π ^ 2 / 1215 * (128 / 35 * detM2) := by rw [e]
     _ = 128 * π ^ 2 / 6075 * detM2 := by ring
 

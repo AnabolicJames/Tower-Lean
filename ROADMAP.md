@@ -400,11 +400,14 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L1).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L2).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `f66` on the imaginary axis from Mathlib's eta, `Lambda7 = ∫ f66 y⁶`,
 and the regularised moment in convergent form, `R82 = (10/7) ∫ I₀² I₁ K₀⁷`.
-**`Tower.C6.c6_of_rungs`** takes the three rungs below and gives the target.
+**`Tower.C6.c6_of_rungs`** takes the three rungs below and gives the target.  `Lambda7` is the Mellin
+transform of the `q`-series of (135) on the axis (no eta function, as in part 1).  **Wave C6-L2:**
+`rungD7_of_bounds` reduces `RungD7` to `Σ |a66(n)|/n⁷ < ∞` (through `integral_qa`); the bound needs
+the divisor-sum form of (135), `f = f₄,₆ · P/4` with `P/4 = θ(q)θ(q²) = -(1/4)E₂ + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.
 
 | rung | statement | route | infrastructure to reuse |
 |---|---|---|---|

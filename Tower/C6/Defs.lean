@@ -1,5 +1,6 @@
 import Mathlib
 import Tower.RV6.Defs
+import Tower.RV6.QSeries
 
 /-!
 # Broadhurst's Conjecture 6: objects
@@ -72,19 +73,15 @@ noncomputable def a66 (n : ℕ) : ℤ :=
       ((1 - Polynomial.X ^ k) ^ 9 * (1 - Polynomial.X ^ (6 * k)) ^ 9 *
         geomTrunc n (2 * k) ^ 3 * geomTrunc n (3 * k) ^ 3)).coeff n
 
+/-- `a(n)` as a real sequence. -/
+noncomputable def c66 (n : ℕ) : ℝ := (a66 n : ℝ)
+
 /-- `L(f, 7) = Σ a(n) / n⁷`. -/
-noncomputable def Lf7 : ℝ := ∑' n : ℕ, (a66 n : ℝ) / (n : ℝ) ^ 7
+noncomputable def Lf7 : ℝ := ∑' n : ℕ, c66 n / (n : ℝ) ^ 7
 
-/-- `f(iy)` for Broadhurst's (135), with Mathlib's Dedekind eta function.  On the imaginary axis
-every eta value is a positive real number, so each one is replaced by its norm. -/
-noncomputable def f66 (y : ℝ) : ℝ :=
-  ‖ModularForm.eta (2 * y * Complex.I)‖ ^ 9 * ‖ModularForm.eta (3 * y * Complex.I)‖ ^ 9 /
-      (‖ModularForm.eta (y * Complex.I)‖ ^ 3 * ‖ModularForm.eta (6 * y * Complex.I)‖ ^ 3)
-    + ‖ModularForm.eta (y * Complex.I)‖ ^ 9 * ‖ModularForm.eta (6 * y * Complex.I)‖ ^ 9 /
-      (‖ModularForm.eta (2 * y * Complex.I)‖ ^ 3 * ‖ModularForm.eta (3 * y * Complex.I)‖ ^ 3)
-
-/-- The completed value `Λ(f, 7) = ∫₀^∞ f(iy) y⁶ dy`. -/
-noncomputable def Lambda7 : ℝ := ∫ y in Set.Ioi (0 : ℝ), f66 y * y ^ 6
+/-- The completed value `Λ(f, 7) = ∫₀^∞ f(iy) y⁶ dy`, with `f(iy) = Σ a(n) e^{-2πny}` the `q`-series
+of (135) on the imaginary axis (`Tower.RV6.qa`). -/
+noncomputable def Lambda7 : ℝ := ∫ y in Set.Ioi (0 : ℝ), Tower.RV6.qa c66 y * y ^ 6
 
 /-- `ζ(7)`, from Mathlib's Riemann zeta function. -/
 noncomputable def zeta7 : ℝ := (riemannZeta 7).re
