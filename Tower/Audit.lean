@@ -124,6 +124,7 @@ import Tower.C6.LimQQ
 import Tower.C6.ZetaSigma
 import Tower.C6.LSeriesG
 import Tower.C6.MellinG
+import Tower.C6.RungC0
 
 /-!
 # Axiom audit
@@ -1310,3 +1311,8 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.hasSum_ghC
 #print axioms Tower.C6.mellin_ghC
 #print axioms Tower.C6.mellin_ghC_eq
+#print axioms Tower.C6.ghatE_small
+#print axioms Tower.C6.mellin_ghC_eqOn
+#print axioms Tower.C6.rungC0
+#print axioms Tower.C6.limQQ
+#print axioms Tower.C6.c6_of_R2_QQa_Gram
