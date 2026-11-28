@@ -117,6 +117,7 @@ import Tower.C6.SplitB8
 import Tower.C6.QQLadder
 import Tower.C6.ZhouA
 import Tower.C6.PoleQ
+import Tower.C6.CuspA0
 
 /-!
 # Axiom audit
@@ -1273,3 +1274,7 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.c6_of_R2_QQa_LimQQ_Gram
 #print axioms Tower.C6.integral_exp_div_pow
 #print axioms Tower.C6.pole_ctQ
+#print axioms Tower.C6.ghatE_tail
+#print axioms Tower.C6.integrableOn_hU_Ioi
+#print axioms Tower.C6.imageA0
+#print axioms Tower.C6.A0_fricke
