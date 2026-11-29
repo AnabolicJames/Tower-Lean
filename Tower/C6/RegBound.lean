@@ -6,7 +6,7 @@ import Tower.C6.RegIBP
 
 `PPB f A B E κ N`: `f` has the pure-power expansions `A(1/y)` at `0` and `B(y)` at `∞` with both remainders bounded by
 `E e^{-κ/y}`, `E e^{-κy}`, the degrees at most `N` and every coefficient at most `E` in absolute value.  The size `E` is
-multiplicative for products (`PPB.mul`, constant `cmul`) and the regularised primitive is bounded (`PPB.rp`, constant `crp`),
+multiplicative for products (`PPB.mul`, constant `cmul`) and the regularised primitive is bounded (`PPB.isPPB_rp`, constant `crp`),
 so the regularised word is a bounded trilinear form: `|RI₃(a, b, c)| ≤ C E_a E_b E_c` (`RI3_bound`).  This is what makes a word
 along differentiable curves of letters differentiable.
 -/
@@ -86,16 +86,16 @@ theorem coeff_mul_le {P Q : Polynomial ℝ} {N N' : ℕ} {E E' : ℝ} (hd : P.na
   have hN0' : (0 : ℝ) ≤ N' := Nat.cast_nonneg N'
   by_cases hk : k ≤ N + N'
   · rw [Polynomial.coeff_mul]
-    have h1 : ∀ x ∈ Finset.antidiagonal k, |P.coeff x.1 * Q.coeff x.2| ≤ E * E' := fun x _ => by
+    have h1 : ∀ x ∈ Finset.HasAntidiagonal.antidiagonal k, |P.coeff x.1 * Q.coeff x.2| ≤ E * E' := fun x _ => by
       rw [abs_mul]
       exact mul_le_mul (hc _) (hc' _) (abs_nonneg _) hE
     have hkR : (k : ℝ) + 1 ≤ (N : ℝ) + N' + 1 := by
       have h2 : (k : ℝ) ≤ ((N + N' : ℕ) : ℝ) := Nat.cast_le.mpr hk
       push_cast at h2
       linarith
-    calc |∑ x ∈ Finset.antidiagonal k, P.coeff x.1 * Q.coeff x.2|
-        ≤ ∑ x ∈ Finset.antidiagonal k, |P.coeff x.1 * Q.coeff x.2| := Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ _x ∈ Finset.antidiagonal k, E * E' := Finset.sum_le_sum h1
+    calc |∑ x ∈ Finset.HasAntidiagonal.antidiagonal k, P.coeff x.1 * Q.coeff x.2|
+        ≤ ∑ x ∈ Finset.HasAntidiagonal.antidiagonal k, |P.coeff x.1 * Q.coeff x.2| := Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ _x ∈ Finset.HasAntidiagonal.antidiagonal k, E * E' := Finset.sum_le_sum h1
       _ = ((k : ℝ) + 1) * (E * E') := by
           rw [Finset.sum_const, Finset.Nat.card_antidiagonal, nsmul_eq_mul]
           push_cast
@@ -168,9 +168,8 @@ theorem PPB.mul {f g : ℝ → ℝ} {A B A' B' : Polynomial ℝ} {E E' κ κ' : 
       ring
     have e3 : 0 ≤ ((N : ℝ) + N' + 1) * (E * E') * Real.exp (-(min κ κ' / 2 * u)) :=
       mul_nonneg (mul_nonneg (by linarith) hEE) hX
-    first
-      | (rw [e1] at k0; linarith)
-      | linarith [e1, k0]
+    rw [e1] at k0
+    linarith
   have hle : ((N : ℝ) + N' + 1) * (E * E') ≤ cmul κ κ' N N' * E * E' := by
     have h1 := mul_le_mul_of_nonneg_right hcm hEE
     have e : cmul κ κ' N N' * E * E' = cmul κ κ' N N' * (E * E') := by ring
@@ -202,10 +201,10 @@ theorem PPB.mul {f g : ℝ → ℝ} {A B A' B' : Polynomial ℝ} {E E' κ κ' : 
 
 /-! ### The regularised primitive -/
 
-/-- The constant of `PPB.rp`. -/
+/-- The constant of `PPB.isPPB_rp`. -/
 noncomputable def crp (κ : ℝ) (N : ℕ) : ℝ := 2 / κ + 2 * N + 6
 
-theorem PPB.rp {f : ℝ → ℝ} {A B : Polynomial ℝ} {E κ : ℝ} {N : ℕ} (hf : PPB f A B E κ N) (hA0 : A.coeff 0 = 0)
+theorem PPB.isPPB_rp {f : ℝ → ℝ} {A B : Polynomial ℝ} {E κ : ℝ} {N : ℕ} (hf : PPB f A B E κ N) (hA0 : A.coeff 0 = 0)
     (hA1 : A.coeff 1 = 0) :
     PPB (rp f) (intA A + Polynomial.C (czero f A B)) (-intB B) (crp κ N * E) κ (N + 1) := by
   have hpp := hf.isPP
@@ -365,11 +364,11 @@ theorem RI3_bound (κ : ℝ) (N : ℕ) : ∃ C : ℝ, 0 ≤ C ∧
   have hEa : 0 ≤ Ea := ha.2.1
   have hEb : 0 ≤ Eb := hb.2.1
   have hEc : 0 ≤ Ec := hc.2.1
-  have r1 := hc.rp hc0 hc1
+  have r1 := hc.isPPB_rp hc0 hc1
   have m1 := hb.mul r1
-  have r2 := m1.rp (coeff_mul_zero_one hb0 hb1).1 (coeff_mul_zero_one hb0 hb1).2
+  have r2 := m1.isPPB_rp (coeff_mul_zero_one hb0 hb1).1 (coeff_mul_zero_one hb0 hb1).2
   have m2 := ha.mul r2
-  have r3 := m2.rp (coeff_mul_zero_one ha0 ha1).1 (coeff_mul_zero_one ha0 ha1).2
+  have r3 := m2.isPPB_rp (coeff_mul_zero_one ha0 ha1).1 (coeff_mul_zero_one ha0 ha1).2
   have hval := CTzero_eq r3.isPP.hasCTzero
   obtain ⟨-, -, -, -, -, -, -, hcA3, -⟩ := r3
   have h0 := hcA3 0

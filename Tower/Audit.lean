@@ -1590,6 +1590,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.intA_coeff_succ
 #print axioms Tower.C6.coeff_mul_le
 #print axioms Tower.C6.PPB.mul
-#print axioms Tower.C6.PPB.rp
+#print axioms Tower.C6.PPB.isPPB_rp
 #print axioms Tower.C6.coeff_mul_zero_one
 #print axioms Tower.C6.RI3_bound
