@@ -152,6 +152,7 @@ import Tower.C6.LemmaNb
 import Tower.C6.Mstar
 import Tower.C6.RegIBP
 import Tower.C6.RegBound
+import Tower.C6.RegDeriv
 
 /-!
 # Axiom audit
@@ -1593,3 +1594,19 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.PPB.isPPB_rp
 #print axioms Tower.C6.coeff_mul_zero_one
 #print axioms Tower.C6.RI3_bound
+#print axioms Tower.C6.PPB.mono
+#print axioms Tower.C6.PPB.add
+#print axioms Tower.C6.PPB.const_mul
+#print axioms Tower.C6.PPB.congr
+#print axioms Tower.C6.LB.isLetter
+#print axioms Tower.C6.LB.nonneg
+#print axioms Tower.C6.LB.mono
+#print axioms Tower.C6.LB.add
+#print axioms Tower.C6.LB.const_mul
+#print axioms Tower.C6.LB.congr
+#print axioms Tower.C6.RI3_le
+#print axioms Tower.C6.RI3_pert_left
+#print axioms Tower.C6.RI3_pert_mid
+#print axioms Tower.C6.RI3_pert_right
+#print axioms Tower.C6.hasDerivAt_of_sq_bound
+#print axioms Tower.C6.RI3_hasDerivAt
