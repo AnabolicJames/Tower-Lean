@@ -100,6 +100,15 @@ def wrap(terms, indent='  ', width=112):
     return '\n'.join(lines)
 
 
+CHUNK_OVER = 40
+CHUNK = 16
+CHUNKS = {}
+
+
+def unf_all(name):
+    return ' '.join([name] + CHUNKS.get(name, []))
+
+
 L = []
 w = L.append
 w('import Mathlib')
@@ -155,12 +164,26 @@ for name, expr, doc in [('RT7', RT7, 'The part of `RT` of degree at most 7.'),
                         ('wq1', wq[0], '`s⁶ w₁`.'),
                         ('wq2', wq[1], '`s⁶ w₂`.'),
                         ('wq3', wq[2], '`s⁶ w₃`.')]:
-    w('/-- %s -/' % doc)
-    w('noncomputable def %s (s : ℝ) : ℝ :=' % name)
-    w(wrap(lean_terms(expr)))
-    w('')
+    terms = lean_terms(expr)
+    if len(terms) > CHUNK_OVER:
+        # `fun_prop` times out on a 61-term sum (T220-L1 run 1): chunks of at most CHUNK terms.
+        parts = [terms[i:i + CHUNK] for i in range(0, len(terms), CHUNK)]
+        CHUNKS[name] = ['%s_%d' % (name, j) for j in range(len(parts))]
+        for j, part in enumerate(parts):
+            w('/-- Chunk %d of `%s`. -/' % (j, name))
+            w('noncomputable def %s_%d (s : ℝ) : ℝ :=' % (name, j))
+            w(wrap(part))
+            w('')
+        w('/-- %s -/' % doc)
+        w('noncomputable def %s (s : ℝ) : ℝ := %s' % (name, ' + '.join('%s s' % c for c in CHUNKS[name])))
+        w('')
+    else:
+        w('/-- %s -/' % doc)
+        w('noncomputable def %s (s : ℝ) : ℝ :=' % name)
+        w(wrap(terms))
+        w('')
 w('theorem RT_eq (s : ℝ) : RT s = RT7 s + s ^ 8 * Q1 s := by')
-w('  unfold RT T7 ellT RT7 Q1')
+w('  unfold RT T7 ellT RT7 ' + unf_all('Q1'))
 w('  ring')
 w('')
 w('theorem nodesT_eq {s : ℝ} (hs : s ≠ 0) : nodesT s = nT0 s + s * Q2 s := by')
@@ -171,7 +194,7 @@ w('')
 w('/-- **The assembly identity**: `RT7 (P₆ - nT0) - poleQ = -a₀⁷/7 - 9ζ(7)/112 + s Q3`. -/')
 w('theorem main_eq {s : ℝ} (hs : s ≠ 0) :')
 w('    RT7 s * (P6 s - nT0 s) - poleQ s = -a0 ^ 7 / 7 - 9 * zeta7 / 112 + s * Q3 s := by')
-w('  unfold RT7 P6 nT0 poleQ Q3')
+w('  unfold RT7 P6 nT0 poleQ ' + unf_all('Q3'))
 w('  field_simp')
 w('  all_goals ring')
 w('')
@@ -187,6 +210,21 @@ for i in (1, 2, 3):
     w('  all_goals ring')
     w('')
 for name in ('RT', 'RT7', 'Q1', 'Q2', 'Q3', 'PN', 'wq1', 'wq2', 'wq3'):
+    if name in CHUNKS:
+        for c in CHUNKS[name]:
+            w('theorem continuous_%s : Continuous %s := by' % (c, c))
+            w('  unfold %s' % c)
+            w('  fun_prop')
+            w('')
+        cs = CHUNKS[name]
+        term = 'continuous_%s' % cs[0]
+        for c in cs[1:]:
+            term = '(%s).add continuous_%s' % (term, c)
+        w('theorem continuous_%s : Continuous %s := by' % (name, name))
+        w('  unfold %s' % name)
+        w('  exact %s' % term)
+        w('')
+        continue
     unf = {'RT': 'RT T7 ellT'}.get(name, name)
     w('theorem continuous_%s : Continuous %s := by' % (name, name))
     w('  unfold %s' % unf)

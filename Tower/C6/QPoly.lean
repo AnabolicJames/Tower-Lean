@@ -51,8 +51,8 @@ noncomputable def RT7 (s : ℝ) : ℝ :=
     - (1 / 12) * s ^ 4 * a0 * zeta3 + (1 / 24) * s ^ 4 * a0 ^ 4 - (1 / 6) * s ^ 3 * a0 ^ 3
     + (1 / 12) * s ^ 3 * zeta3 + (1 / 2) * s ^ 2 * a0 ^ 2 - 1 * s * a0 + 1
 
-/-- `(RT - RT7)/s⁸`. -/
-noncomputable def Q1 (s : ℝ) : ℝ :=
+/-- Chunk 0 of `Q1`. -/
+noncomputable def Q1_0 (s : ℝ) : ℝ :=
   -(1 / 2023096320) * s ^ 13 * a0 ^ 7 * zeta7 ^ 2 + (1 / 289013760) * s ^ 12 * a0 ^ 6 * zeta7 ^ 2
     - (1 / 48168960) * s ^ 11 * a0 ^ 5 * zeta7 ^ 2 - (1 / 180633600) * s ^ 11 * a0 ^ 7 * zeta5 * zeta7
     + (1 / 9633792) * s ^ 10 * a0 ^ 4 * zeta7 ^ 2 + (1 / 25804800) * s ^ 10 * a0 ^ 6 * zeta5 * zeta7
@@ -61,7 +61,10 @@ noncomputable def Q1 (s : ℝ) : ℝ :=
     + (1 / 802816) * s ^ 8 * a0 ^ 2 * zeta7 ^ 2 + (1 / 860160) * s ^ 8 * a0 ^ 4 * zeta5 * zeta7
     + (1 / 3870720) * s ^ 8 * a0 ^ 6 * zeta3 * zeta7 + (1 / 9216000) * s ^ 8 * a0 ^ 6 * zeta5 ^ 2
     - (1 / 215040) * s ^ 7 * a0 ^ 3 * zeta5 * zeta7 - (1 / 645120) * s ^ 7 * a0 ^ 5 * zeta3 * zeta7
-    - (1 / 1536000) * s ^ 7 * a0 ^ 5 * zeta5 ^ 2 - (1 / 4838400) * s ^ 7 * a0 ^ 7 * zeta3 * zeta5
+
+/-- Chunk 1 of `Q1`. -/
+noncomputable def Q1_1 (s : ℝ) : ℝ :=
+  -(1 / 1536000) * s ^ 7 * a0 ^ 5 * zeta5 ^ 2 - (1 / 4838400) * s ^ 7 * a0 ^ 7 * zeta3 * zeta5
     - (1 / 401408) * s ^ 7 * a0 * zeta7 ^ 2 - (1 / 2257920) * s ^ 6 * a0 ^ 7 * zeta7
     + (1 / 71680) * s ^ 6 * a0 ^ 2 * zeta5 * zeta7 + (1 / 129024) * s ^ 6 * a0 ^ 4 * zeta3 * zeta7
     + (1 / 307200) * s ^ 6 * a0 ^ 4 * zeta5 ^ 2 + (1 / 691200) * s ^ 6 * a0 ^ 6 * zeta3 * zeta5
@@ -69,7 +72,10 @@ noncomputable def Q1 (s : ℝ) : ℝ :=
     - (1 / 76800) * s ^ 5 * a0 ^ 3 * zeta5 ^ 2 - (1 / 115200) * s ^ 5 * a0 ^ 5 * zeta3 * zeta5
     - (1 / 1451520) * s ^ 5 * a0 ^ 7 * zeta3 ^ 2 - (1 / 35840) * s ^ 5 * a0 * zeta5 * zeta7
     + (1 / 322560) * s ^ 5 * a0 ^ 6 * zeta7 - (1 / 53760) * s ^ 4 * a0 ^ 5 * zeta7
-    - (1 / 403200) * s ^ 4 * a0 ^ 7 * zeta5 + (1 / 10752) * s ^ 4 * a0 ^ 2 * zeta3 * zeta7
+
+/-- Chunk 2 of `Q1`. -/
+noncomputable def Q1_2 (s : ℝ) : ℝ :=
+  -(1 / 403200) * s ^ 4 * a0 ^ 7 * zeta5 + (1 / 10752) * s ^ 4 * a0 ^ 2 * zeta3 * zeta7
     + (1 / 25600) * s ^ 4 * a0 ^ 2 * zeta5 ^ 2 + (1 / 23040) * s ^ 4 * a0 ^ 4 * zeta3 * zeta5
     + (1 / 207360) * s ^ 4 * a0 ^ 6 * zeta3 ^ 2 + (1 / 35840) * s ^ 4 * zeta5 * zeta7
     - (1 / 5760) * s ^ 3 * a0 ^ 3 * zeta3 * zeta5 - (1 / 34560) * s ^ 3 * a0 ^ 5 * zeta3 ^ 2
@@ -77,11 +83,17 @@ noncomputable def Q1 (s : ℝ) : ℝ :=
     + (1 / 10752) * s ^ 3 * a0 ^ 4 * zeta7 + (1 / 57600) * s ^ 3 * a0 ^ 6 * zeta5
     - (1 / 2688) * s ^ 2 * a0 ^ 3 * zeta7 - (1 / 9600) * s ^ 2 * a0 ^ 5 * zeta5
     - (1 / 60480) * s ^ 2 * a0 ^ 7 * zeta3 + (1 / 1920) * s ^ 2 * a0 ^ 2 * zeta3 * zeta5
-    + (1 / 6912) * s ^ 2 * a0 ^ 4 * zeta3 ^ 2 + (1 / 5376) * s ^ 2 * zeta3 * zeta7
-    + (1 / 12800) * s ^ 2 * zeta5 ^ 2 - (1 / 1728) * s * a0 ^ 3 * zeta3 ^ 2 - (1 / 960) * s * a0 * zeta3 * zeta5
-    + (1 / 896) * s * a0 ^ 2 * zeta7 + (1 / 1920) * s * a0 ^ 4 * zeta5 + (1 / 8640) * s * a0 ^ 6 * zeta3
-    - (1 / 480) * a0 ^ 3 * zeta5 - (1 / 1440) * a0 ^ 5 * zeta3 - (1 / 448) * a0 * zeta7
-    + (1 / 576) * a0 ^ 2 * zeta3 ^ 2 + (1 / 960) * zeta3 * zeta5
+
+/-- Chunk 3 of `Q1`. -/
+noncomputable def Q1_3 (s : ℝ) : ℝ :=
+  (1 / 6912) * s ^ 2 * a0 ^ 4 * zeta3 ^ 2 + (1 / 5376) * s ^ 2 * zeta3 * zeta7 + (1 / 12800) * s ^ 2 * zeta5 ^ 2
+    - (1 / 1728) * s * a0 ^ 3 * zeta3 ^ 2 - (1 / 960) * s * a0 * zeta3 * zeta5 + (1 / 896) * s * a0 ^ 2 * zeta7
+    + (1 / 1920) * s * a0 ^ 4 * zeta5 + (1 / 8640) * s * a0 ^ 6 * zeta3 - (1 / 480) * a0 ^ 3 * zeta5
+    - (1 / 1440) * a0 ^ 5 * zeta3 - (1 / 448) * a0 * zeta7 + (1 / 576) * a0 ^ 2 * zeta3 ^ 2
+    + (1 / 960) * zeta3 * zeta5
+
+/-- `(RT - RT7)/s⁸`. -/
+noncomputable def Q1 (s : ℝ) : ℝ := Q1_0 s + Q1_1 s + Q1_2 s + Q1_3 s
 
 /-- The part of `nodesT` of degree at most 0. -/
 noncomputable def nT0 (s : ℝ) : ℝ :=
@@ -108,8 +120,8 @@ noncomputable def Q2 (s : ℝ) : ℝ :=
     + (27 / 32) * s * a0 ^ 2 * zeta7 + (9 / 32) * s * a0 ^ 4 * zeta5 - (9 / 8) * a0 ^ 2 * zeta3 ^ 2
     - (9 / 16) * zeta3 * zeta5 + (27 / 16) * a0 * zeta7 + (9 / 8) * a0 ^ 3 * zeta5
 
-/-- `(RT7 (P₆ - nT0) - poleQ - target)/s`. -/
-noncomputable def Q3 (s : ℝ) : ℝ :=
+/-- Chunk 0 of `Q3`. -/
+noncomputable def Q3_0 (s : ℝ) : ℝ :=
   -(19 / 640) * s ^ 6 * a0 ^ 6 * zeta3 * zeta5 - (27 / 7168) * s ^ 6 * zeta7 ^ 2
     - (369 / 17920) * s ^ 6 * a0 ^ 2 * zeta5 * zeta7 - (37 / 4480) * s ^ 6 * a0 ^ 8 * zeta3 ^ 2
     - (39 / 3584) * s ^ 6 * a0 ^ 4 * zeta3 * zeta7 - (9 / 320) * s ^ 6 * a0 ^ 4 * zeta5 ^ 2
@@ -118,23 +130,36 @@ noncomputable def Q3 (s : ℝ) : ℝ :=
     + (1 / 2240) * s ^ 6 * a0 ^ 11 * zeta3 + (1 / 64) * s ^ 6 * a0 ^ 5 * zeta3 ^ 3
     + (1 / 1120) * s ^ 6 * a0 ^ 9 * zeta5 - (3 / 3584) * s ^ 5 * zeta3 ^ 2 * zeta7
     - (1 / 5040) * s ^ 5 * a0 ^ 13 - (1 / 8960) * s ^ 5 * a0 ^ 6 * zeta7
-    - (1 / 1260) * s ^ 5 * a0 ^ 7 * zeta3 ^ 2 + (3 / 896) * s ^ 5 * a0 ^ 3 * zeta3 * zeta7
+
+/-- Chunk 1 of `Q3`. -/
+noncomputable def Q3_1 (s : ℝ) : ℝ :=
+  -(1 / 1260) * s ^ 5 * a0 ^ 7 * zeta3 ^ 2 + (3 / 896) * s ^ 5 * a0 ^ 3 * zeta3 * zeta7
     + (43 / 20160) * s ^ 5 * a0 ^ 10 * zeta3 + (9 / 8960) * s ^ 5 * a0 * zeta5 * zeta7
     + (1 / 640) * s ^ 5 * a0 ^ 2 * zeta3 ^ 2 * zeta5 + (1 / 320) * s ^ 5 * a0 ^ 5 * zeta3 * zeta5
     + (1 / 560) * s ^ 5 * a0 ^ 8 * zeta5 - (117 / 896) * s ^ 4 * a0 ^ 2 * zeta3 * zeta7
     - (369 / 8960) * s ^ 4 * zeta5 * zeta7 - (55 / 576) * s ^ 4 * a0 ^ 6 * zeta3 ^ 2
     - (57 / 320) * s ^ 4 * a0 ^ 4 * zeta3 * zeta5 + (123 / 4480) * s ^ 4 * a0 ^ 5 * zeta7
     + (187 / 10080) * s ^ 4 * a0 ^ 9 * zeta3 + (29 / 560) * s ^ 4 * a0 ^ 7 * zeta5
-    + (1 / 5040) * s ^ 4 * a0 ^ 12 + (1 / 8) * s ^ 4 * a0 ^ 3 * zeta3 ^ 3 + (1 / 128) * s ^ 4 * zeta3 ^ 4
-    - (3 / 896) * s ^ 3 * a0 ^ 4 * zeta7 - (1 / 168) * s ^ 3 * a0 ^ 11 - (1 / 120) * s ^ 3 * a0 ^ 5 * zeta3 ^ 2
-    - (1 / 320) * s ^ 3 * zeta3 ^ 2 * zeta5 + (19 / 1120) * s ^ 3 * a0 ^ 8 * zeta3
-    + (9 / 448) * s ^ 3 * a0 * zeta3 * zeta7 + (1 / 80) * s ^ 3 * a0 ^ 3 * zeta3 * zeta5
-    - (117 / 448) * s ^ 2 * zeta3 * zeta7 - (19 / 32) * s ^ 2 * a0 ^ 4 * zeta3 ^ 2
-    - (9 / 80) * s ^ 2 * zeta5 ^ 2 + (123 / 224) * s ^ 2 * a0 ^ 3 * zeta7 + (55 / 168) * s ^ 2 * a0 ^ 7 * zeta3
+    + (1 / 5040) * s ^ 4 * a0 ^ 12 + (1 / 8) * s ^ 4 * a0 ^ 3 * zeta3 ^ 3
+
+/-- Chunk 2 of `Q3`. -/
+noncomputable def Q3_2 (s : ℝ) : ℝ :=
+  (1 / 128) * s ^ 4 * zeta3 ^ 4 - (3 / 896) * s ^ 3 * a0 ^ 4 * zeta7 - (1 / 168) * s ^ 3 * a0 ^ 11
+    - (1 / 120) * s ^ 3 * a0 ^ 5 * zeta3 ^ 2 - (1 / 320) * s ^ 3 * zeta3 ^ 2 * zeta5
+    + (19 / 1120) * s ^ 3 * a0 ^ 8 * zeta3 + (9 / 448) * s ^ 3 * a0 * zeta3 * zeta7
+    + (1 / 80) * s ^ 3 * a0 ^ 3 * zeta3 * zeta5 - (117 / 448) * s ^ 2 * zeta3 * zeta7
+    - (19 / 32) * s ^ 2 * a0 ^ 4 * zeta3 ^ 2 - (9 / 80) * s ^ 2 * zeta5 ^ 2
+    + (123 / 224) * s ^ 2 * a0 ^ 3 * zeta7 + (55 / 168) * s ^ 2 * a0 ^ 7 * zeta3
     + (9 / 10) * s ^ 2 * a0 ^ 5 * zeta5 + (1 / 105) * s ^ 2 * a0 ^ 10 - (9 / 224) * s * a0 ^ 2 * zeta7
-    - (1 / 12) * s * a0 ^ 3 * zeta3 ^ 2 - (1 / 14) * s * a0 ^ 9 + (1 / 24) * s * a0 ^ 6 * zeta3
+
+/-- Chunk 3 of `Q3`. -/
+noncomputable def Q3_3 (s : ℝ) : ℝ :=
+  -(1 / 12) * s * a0 ^ 3 * zeta3 ^ 2 - (1 / 14) * s * a0 ^ 9 + (1 / 24) * s * a0 ^ 6 * zeta3
     - (19 / 8) * a0 ^ 2 * zeta3 ^ 2 - (57 / 40) * zeta3 * zeta5 + (19 / 20) * a0 ^ 5 * zeta3
     + 3 * a0 ^ 3 * zeta5 + (3 / 28) * a0 ^ 8 + (369 / 112) * a0 * zeta7
+
+/-- `(RT7 (P₆ - nT0) - poleQ - target)/s`. -/
+noncomputable def Q3 (s : ℝ) : ℝ := Q3_0 s + Q3_1 s + Q3_2 s + Q3_3 s
 
 /-- `s⁷ (P₆ - nT0)`. -/
 noncomputable def PN (s : ℝ) : ℝ :=
@@ -159,7 +184,7 @@ noncomputable def wq3 (s : ℝ) : ℝ :=
     + (6656 / 5)
 
 theorem RT_eq (s : ℝ) : RT s = RT7 s + s ^ 8 * Q1 s := by
-  unfold RT T7 ellT RT7 Q1
+  unfold RT T7 ellT RT7 Q1 Q1_0 Q1_1 Q1_2 Q1_3
   ring
 
 theorem nodesT_eq {s : ℝ} (hs : s ≠ 0) : nodesT s = nT0 s + s * Q2 s := by
@@ -170,7 +195,7 @@ theorem nodesT_eq {s : ℝ} (hs : s ≠ 0) : nodesT s = nT0 s + s * Q2 s := by
 /-- **The assembly identity**: `RT7 (P₆ - nT0) - poleQ = -a₀⁷/7 - 9ζ(7)/112 + s Q3`. -/
 theorem main_eq {s : ℝ} (hs : s ≠ 0) :
     RT7 s * (P6 s - nT0 s) - poleQ s = -a0 ^ 7 / 7 - 9 * zeta7 / 112 + s * Q3 s := by
-  unfold RT7 P6 nT0 poleQ Q3
+  unfold RT7 P6 nT0 poleQ Q3 Q3_0 Q3_1 Q3_2 Q3_3
   field_simp
   all_goals ring
 
@@ -202,17 +227,49 @@ theorem continuous_RT7 : Continuous RT7 := by
   unfold RT7
   fun_prop
 
+theorem continuous_Q1_0 : Continuous Q1_0 := by
+  unfold Q1_0
+  fun_prop
+
+theorem continuous_Q1_1 : Continuous Q1_1 := by
+  unfold Q1_1
+  fun_prop
+
+theorem continuous_Q1_2 : Continuous Q1_2 := by
+  unfold Q1_2
+  fun_prop
+
+theorem continuous_Q1_3 : Continuous Q1_3 := by
+  unfold Q1_3
+  fun_prop
+
 theorem continuous_Q1 : Continuous Q1 := by
   unfold Q1
-  fun_prop
+  exact (((continuous_Q1_0).add continuous_Q1_1).add continuous_Q1_2).add continuous_Q1_3
 
 theorem continuous_Q2 : Continuous Q2 := by
   unfold Q2
   fun_prop
 
+theorem continuous_Q3_0 : Continuous Q3_0 := by
+  unfold Q3_0
+  fun_prop
+
+theorem continuous_Q3_1 : Continuous Q3_1 := by
+  unfold Q3_1
+  fun_prop
+
+theorem continuous_Q3_2 : Continuous Q3_2 := by
+  unfold Q3_2
+  fun_prop
+
+theorem continuous_Q3_3 : Continuous Q3_3 := by
+  unfold Q3_3
+  fun_prop
+
 theorem continuous_Q3 : Continuous Q3 := by
   unfold Q3
-  fun_prop
+  exact (((continuous_Q3_0).add continuous_Q3_1).add continuous_Q3_2).add continuous_Q3_3
 
 theorem continuous_PN : Continuous PN := by
   unfold PN
