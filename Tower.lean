@@ -164,4 +164,5 @@ import Tower.C6.RegLin
 import Tower.C6.LemmaNb
 import Tower.C6.Mstar
 import Tower.C6.RegIBP
+import Tower.C6.RegBound
 import Tower.Audit
