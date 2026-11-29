@@ -30,7 +30,12 @@ theorem lipschitz_char' {k : ℕ} (hk : 2 ≤ k) {z : ℂ} (hz : 0 < z.im) {x : 
     have : (z - n).im = 0 := by rw [h, Complex.zero_im]
     simp at this
     linarith
-  rw [show -(2 * π * Complex.I * (z - n)) = (-2 * π * Complex.I) * (z - n) by ring, mul_pow]
+  rw [show (-(2 * π * Complex.I * (z - n))) ^ k = (-2 * π * Complex.I) ^ k * (z - n) ^ k by
+    rw [← mul_pow]
+    congr 1
+    ring]
+  have hc1 : ((-2 * π * Complex.I) ^ k : ℂ) ≠ 0 := pow_ne_zero _ h2
+  have hw : ((z - n) ^ k : ℂ) ≠ 0 := pow_ne_zero _ hzn
   first
     | (field_simp; done)
     | (field_simp; ring)
@@ -64,7 +69,8 @@ theorem col_zero {k : ℕ} (hk : 2 ≤ k) {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤
   refine tsum_congr (fun n => ?_)
   have hm : ((-1 : ℂ) ^ k)⁻¹ = (-1) ^ k := by rw [← inv_pow, inv_neg, inv_one]
   rw [Int.cast_neg, Int.cast_natCast, neg_pow, fourier_coe_apply, fourier_coe_apply]
-  simp only [Complex.ofReal_one, div_one, one_div, mul_inv, hm, Int.cast_neg, Int.cast_natCast]
+  simp only [Complex.ofReal_one, div_one, Int.cast_neg, Int.cast_natCast]
+  simp only [div_eq_mul_inv, one_mul, mul_inv, hm]
   ring
 
 /-- The point `z = i(b+1)/y` of the upper half plane. -/
