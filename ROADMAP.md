@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L34).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L35).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -497,6 +497,11 @@ functions with `f(y) = A(1/y) + O(e^{-κ/y})` on `(0, 1]` and `f(y) = B(y) + O(e
 primitive `rp f (y) = CT_∞(∫₁^Y f) - ∫₁^y f`, i.e. `Reg ∫_y^{→∞} f`: its expansions (`rp_eq_of_one_le`, `rp_eq_of_le_one`,
 through the polynomial antiderivatives `intB`, `intA`), **`IsPP.isPP_rp`** (for `A₀ = A₁ = 0` the primitive is again `IsPP`),
 linearity on `(0, ∞)` and `rp f(y) = ∫_y^∞ f` for `B = 0`.  The length-one value `CT₀(rp f)` is `M*(f, 1)`.
+Wave C6-L35 (`Tower/C6/RegWord.lean`): `IsPP` is an algebra (`IsPP.add`, `IsPP.const_mul`, **`IsPP.mul`**, through
+`prod_rem_bound`); letters (`IsLetter`: no constant and no `1/y` term at `0`) times `IsPP` functions are letters, and the
+regularised words `RI₁ f = CT₀(rp f)`, `RI₂ f g = CT₀(rp(f · rp g))`, `RI₃ f g h = CT₀(rp(f · rp(g · rp h)))` are multilinear
+(`RI3_add_left`, …, `RI2_const_mul_right`) and depend only on the letters on `(0, ∞)` (`RI3_congr`, `RI2_congr`).  Numerically
+(`T230-N1`) `-i RI₃` is Brunault–Zudilin's `Λ` word by word.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

@@ -144,6 +144,7 @@ import Tower.C6.GTwoLimit
 import Tower.C6.GTwoSigma
 import Tower.C6.GLettersSix
 import Tower.C6.RegInt
+import Tower.C6.RegWord
 
 /-!
 # Axiom audit
@@ -1453,3 +1454,35 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.IsPP.rp_add
 #print axioms Tower.C6.IsPP.rp_const_mul
 #print axioms Tower.C6.IsPP.rp_eq_integral_Ioi
+#print axioms Tower.C6.IsPP.add
+#print axioms Tower.C6.IsPP.const_mul
+#print axioms Tower.C6.IsPP.congr
+#print axioms Tower.C6.isPP_zero
+#print axioms Tower.C6.IsPP.bound_top
+#print axioms Tower.C6.IsPP.bound_zero
+#print axioms Tower.C6.prod_rem_bound
+#print axioms Tower.C6.IsPP.mul
+#print axioms Tower.C6.IsLetter.hasPP
+#print axioms Tower.C6.IsLetter.hasPP_rp
+#print axioms Tower.C6.HasPP.hasCTzero
+#print axioms Tower.C6.HasPP.rp_add
+#print axioms Tower.C6.HasPP.rp_const_mul
+#print axioms Tower.C6.IsLetter.mul
+#print axioms Tower.C6.IsLetter.add
+#print axioms Tower.C6.IsLetter.const_mul
+#print axioms Tower.C6.IsLetter.congr
+#print axioms Tower.C6.CTzero_add'
+#print axioms Tower.C6.CTzero_const_mul'
+#print axioms Tower.C6.RI1_eq
+#print axioms Tower.C6.RI3_congr
+#print axioms Tower.C6.RI2_congr
+#print axioms Tower.C6.RI3_add_left
+#print axioms Tower.C6.RI3_add_mid
+#print axioms Tower.C6.RI3_add_right
+#print axioms Tower.C6.RI3_const_mul_left
+#print axioms Tower.C6.RI3_const_mul_mid
+#print axioms Tower.C6.RI3_const_mul_right
+#print axioms Tower.C6.RI2_add_left
+#print axioms Tower.C6.RI2_add_right
+#print axioms Tower.C6.RI2_const_mul_left
+#print axioms Tower.C6.RI2_const_mul_right

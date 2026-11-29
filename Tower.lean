@@ -157,4 +157,5 @@ import Tower.C6.GTwoLimit
 import Tower.C6.GTwoSigma
 import Tower.C6.GLettersSix
 import Tower.C6.RegInt
+import Tower.C6.RegWord
 import Tower.Audit
