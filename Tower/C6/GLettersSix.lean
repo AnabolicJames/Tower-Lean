@@ -52,10 +52,8 @@ theorem sum_cos_div {d : ℕ} (hd : 0 < d) (m : ℕ) :
 theorem lc_one_sub (k : ℕ) (x y : ℝ) : lc k (1 - x) y = lc k x y := by
   unfold lc
   refine tsum_congr (fun p => ?_)
-  congr 2
   rw [show 2 * π * ((p.1 : ℝ) + 1) * (1 - x) = ((p.1 + 1 : ℕ) : ℝ) * (2 * π) - 2 * π * ((p.1 : ℝ) + 1) * x by
-    push_cast; ring]
-  exact Real.cos_nat_mul_two_pi_sub _ _
+    push_cast; ring, Real.cos_nat_mul_two_pi_sub]
 
 /-- **The distribution relation**: `Σ_{j<d} lc_k(j/d, y) = d·lc_k(0, d y)`. -/
 theorem lc_distribution (k : ℕ) {d : ℕ} (hd : 0 < d) {y : ℝ} (hy : 0 < y) :
@@ -64,7 +62,8 @@ theorem lc_distribution (k : ℕ) {d : ℕ} (hd : 0 < d) {y : ℝ} (hy : 0 < y) 
       = ∑' p : ℕ × ℕ, ((p.2 : ℝ) + 1) ^ (k - 1) * ew y p
           * ∑ j ∈ Finset.range d, Real.cos (2 * π * ((p.1 : ℝ) + 1) * ((j : ℝ) / d)) := by
     unfold lc
-    rw [← Summable.tsum_finsetSum (fun j _ => summable_lc_term (k - 1) hy ((j : ℝ) / d))]
+    rw [← Summable.tsum_finsetSum (s := Finset.range d)
+      (fun (j : ℕ) _ => summable_lc_term (k - 1) hy ((j : ℝ) / d))]
     refine tsum_congr (fun p => ?_)
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun j _ => ?_)
