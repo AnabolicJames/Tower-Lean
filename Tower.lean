@@ -148,4 +148,5 @@ import Tower.C6.QNodes
 import Tower.C6.QEll
 import Tower.C6.QPoly
 import Tower.C6.QAsm
+import Tower.C6.GLetters
 import Tower.Audit

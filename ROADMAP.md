@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L25).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L26).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -462,6 +462,9 @@ the nodes with `e^W - 1` replaced by `W + W²/2` (`nodesT`) and `RT = T₇(s)(1 
 **`tendsto_main`**: `R(s)(P₆(s) - nodes(s)) - poleQ(s) → -a₀⁷/7 - 9ζ(7)/112`, and with the waves C6-L17 to C6-L24,
 **`rungQQa`**: Lemma QQ, the Bessel side, and with `rungQQb`, **`rungQQ`**: `R₈,₂ = (π⁶/64) Q₀₀ + 9ζ(7)/112`.  So
 **`c6_of_R2_Gram`**: the target follows from `RungR2` and `RungGram`.
+Wave C6-L26 (`Tower/C6/GLetters.lean`), the first step of the Gram rung (plan below): the line letters `lc`, `ls`, the towers `hT`,
+their convergence (`summable_mn`, `summable_hT_term`) and the heat equation `∂ₓ lc_{k+1} = ∂_y ls_k`, `∂ₓ ls_{k+1} = -∂_y lc_k`
+(`hasDerivAt_lc_x`, `hasDerivAt_ls_y`, `hasDerivAt_ls_x`, `hasDerivAt_lc_y`).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
@@ -489,3 +492,35 @@ the nodes with `e^W - 1` replaced by `W + W²/2` (`nodesT`) and `RT = T₇(s)(1 
 The Gram rung is most of the work: it needs iterated integrals of Eisenstein series with
 characteristics and their derivative in the characteristic, which nothing in Mathlib or in this
 repository provides yet.
+
+### The Gram rung: plan
+
+Everything stays on the imaginary axis `τ = iy`, in real variables.  Letters with characteristic `(0, x)`
+("line letters") are the double series
+`lc k x y = Σ_{m,n ≥ 1} n^{k-1} cos(2πmx) e^{-2πmny}`, `ls k x y = Σ_{m,n ≥ 1} n^{k-1} sin(2πmx) e^{-2πmny}`,
+so that Brunault–Zudilin's `E^(k)_(0,x)(iy)` is `B_k/k - 2 lc k x y` for even `k` and `-2i ls k x y` for odd `k`.
+Letters with characteristic `(x, 0)` are the towers `hT k x Y = Σ_{m ≥ 1, J ≥ 0} (J + x)^{k-1} e^{-2πm(J+x)Y}`.
+The steps, in order (wave numbers are estimates):
+
+1. **Letters** (C6-L26): `lc`, `ls`, `hT`, their bounds, and the heat equation
+   `∂ₓ lc_{k+1} = ∂_y ls_k`, `∂ₓ ls_{k+1} = -∂_y lc_k`.
+2. **Lipschitz with a characteristic** (C6-L27): `Σ_{m ∈ ℤ} e(mx)/(z + m)^k` for `0 < x < 1`, `Im z > 0`, `k ≥ 2`,
+   by Mathlib's Poisson summation and Fourier inversion of `ξ ↦ ξ^{k-1} e(ξz) 1_{ξ>0}`.
+3. **The σ-map** (C6-L28): for `0 < x < 1`, `B_k/k - 2 lc_k(x,y) = (-1)^{k/2} y^{-k} (B_k(x)/k - hT_k(x, 1/y) - hT_k(1-x, 1/y))`
+   (`k` even) and `-2 ls_k(x,y) = (-1)^{(k-1)/2} y^{-k} (B_k(x)/k - hT_k(x, 1/y) + hT_k(1-x, 1/y))` (`k` odd): for `k ≥ 3` from
+   Mathlib's `EisensteinSeries.qExpansion_identity`, step 2 and the Fourier series of the Bernoulli polynomials, through the
+   absolutely convergent lattice sum; for `k = 2` from `k = 3` by the heat equation.
+4. **The letters at `t = 1/6`** (C6-L29): `P(iy) = 4 - 48 (lc₂(1/6, y) + lc₂(1/2, y))` and
+   `g₄(iy) = 96 lc₄(1/6, y) - 96 lc₄(1/3, y) + 32 lc₄(1/2, y) - 32 lc₄(0, y)` (finite Fourier sums on `ℤ/6`).
+5. **Regularised iterated integrals** of length `≤ 3` (split at `y = 1`, tangential base points at both ends,
+   no logarithms since every weight is `≥ 2`), `M*`, the integral member `f_L(t)` (128 words), and Lemma N:
+   `Q₀₀ = (π/2) f_L(1/6)`.
+6. **Fay's identity** for the products of letters that the derivative formula needs, proved for the towers
+   (where Kronecker's single-sum formula converges) and carried to the line by the σ-map.
+7. **Theorem B**: `f_L' = Ψ_line' + ρ_int` on `(0, 1/3)`: the derivative formula (heat equation, integration by parts),
+   the linearisations of step 6, the line Rogers–Zudilin formula (Lemma R) for the length-2 values, differentiation
+   under `M*` (Lemma D), the antiderivative, and the remainder `ρ_int = (864/(5π))(1 - 4t) log(2 sin 3πt)`.
+8. **Theorem A**: the constant term of `f_L - Ψ_line` at `t = 1/3 - s`, by the expansion by regions (Lemma A1) and the
+   exact values of the regions (multiple zeta values of weight `≤ 7`, `L(χ₋₃, 2)`, the two hard pairs by Lemma R).
+9. **The decomposition at `t = 1/6`**: `Σ_q d_q G G = (128/(7π²)) f₆,₆ + (Eisenstein)` in the quasi-modular forms of
+   weight 6 on `Γ₀(6)`, the Eisenstein `L`-values, and the assembly `rungGram`.

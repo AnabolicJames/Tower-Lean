@@ -135,6 +135,7 @@ import Tower.C6.QNodes
 import Tower.C6.QEll
 import Tower.C6.QPoly
 import Tower.C6.QAsm
+import Tower.C6.GLetters
 
 /-!
 # Axiom audit
@@ -1360,3 +1361,9 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.rungQQa
 #print axioms Tower.C6.rungQQ
 #print axioms Tower.C6.c6_of_R2_Gram
+#print axioms Tower.C6.summable_mn
+#print axioms Tower.C6.hasDerivAt_lc_x
+#print axioms Tower.C6.hasDerivAt_ls_y
+#print axioms Tower.C6.hasDerivAt_ls_x
+#print axioms Tower.C6.hasDerivAt_lc_y
+#print axioms Tower.C6.summable_hT_term
