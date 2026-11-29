@@ -146,4 +146,6 @@ import Tower.C6.QHM
 import Tower.C6.QHD
 import Tower.C6.QNodes
 import Tower.C6.QEll
+import Tower.C6.QPoly
+import Tower.C6.QAsm
 import Tower.Audit
