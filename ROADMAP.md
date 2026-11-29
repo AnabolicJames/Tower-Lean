@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L36).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L37).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -507,6 +507,13 @@ Wave C6-L36 (`Tower/C6/GLetterPP.lean`): the real line letters `lE k x = B_k/k -
 lcA_k e^{-πy}`; at `0` the σ-map leaves `(-1)^⌊k/2⌋ (B_k(x)/k) y^{-k}` plus towers `≤ hT_k(x, 1/2) e^{-πx/y}`), the weight-four
 letter at `x = 0` is a letter through `E₄(i/y) = y⁴ E₄(iy)` (**`isPP_lE_four_zero`**), and so are the Gram letters
 `P = 24 (lE₂(1/6) + lE₂(1/2))` and `g₄ = -48 lE₄(1/6) + 48 lE₄(1/3) - 16 lE₄(1/2) + 16 lE₄(0)` (`isLetter_Pax`, `isLetter_g4`).
+Wave C6-L37 (`Tower/C6/LemmaNa.lean`), Lemma N, analytic half: an `IsPP` function tending to `0` at infinity has `B = 0`
+(`IsPP.B_eq_zero`), so its regularised primitive is `∫_y^∞`; `g₄, A₀ → 0` and `P → 4` (`tendsto_g4_atTop`, `tendsto_A0_atTop`,
+`tendsto_Pax_atTop`); the inner primitives are `rp g₄ = A₀` and `rp(g₄ · rp g₄) = A₀²/2` (`rp_g4`, `rp_g4_A0`, by the
+improper fundamental theorem with `-A₀²/2`); the counterterm integrates to `∫_y^∞ ct = 2/(15309 y⁷) + C₀/(81 y⁴) + 2C₀²/(3y)`
+(`integral_ctQ_Ioi`), which has no constant term, and `|∫₀^y (P A₀² - ct)| ≤ K y` (`fQ_bound_Ioc`, `rungC0`), so
+**`RI3_Pax_g4_g4`**: `RI₃(P, g₄, g₄) = (2/π) Q₀₀`.  Numerically (`T232-N1`) the 71 words of the integral member at `t = 1/6`
+give the same value, `f_L(1/6) = (2/π) Q₀₀` to `1e-14`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
