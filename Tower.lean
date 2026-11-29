@@ -152,4 +152,5 @@ import Tower.C6.GLetters
 import Tower.C6.GLipschitz
 import Tower.C6.GLattice
 import Tower.C6.GSigma
+import Tower.C6.GSigmaReal
 import Tower.Audit

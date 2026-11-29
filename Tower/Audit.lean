@@ -139,6 +139,7 @@ import Tower.C6.GLetters
 import Tower.C6.GLipschitz
 import Tower.C6.GLattice
 import Tower.C6.GSigma
+import Tower.C6.GSigmaReal
 
 /-!
 # Axiom audit
@@ -1387,3 +1388,10 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.col_neg
 #print axioms Tower.C6.lattice_cols
 #print axioms Tower.C6.sigma_map
+#print axioms Tower.C6.phase_pos
+#print axioms Tower.C6.phase_neg
+#print axioms Tower.C6.row_sum_even
+#print axioms Tower.C6.row_sum_odd
+#print axioms Tower.C6.sigma_map_norm
+#print axioms Tower.C6.sigma_map_even
+#print axioms Tower.C6.sigma_map_odd
