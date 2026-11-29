@@ -141,6 +141,7 @@ import Tower.C6.GLattice
 import Tower.C6.GSigma
 import Tower.C6.GSigmaReal
 import Tower.C6.GTwoLimit
+import Tower.C6.GTwoSigma
 
 /-!
 # Axiom audit
@@ -1407,3 +1408,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.hasSum_inv_sq_two_pi
 #print axioms Tower.C6.sq_mul_hT_two
 #print axioms Tower.C6.tendsto_sq_mul_hT_two
+#print axioms Tower.C6.summable_tower_bound
+#print axioms Tower.C6.norm_tY2_le
+#print axioms Tower.C6.summable_tY2
+#print axioms Tower.C6.hasDerivAt_hT2_Y
+#print axioms Tower.C6.hasDerivAt_sq_mul_hT2
+#print axioms Tower.C6.hasDerivAt_hT3_x
+#print axioms Tower.C6.deriv_sigma_three
+#print axioms Tower.C6.tendsto_lc_atTop
+#print axioms Tower.C6.hasDerivAt_Fk
+#print axioms Tower.C6.Fk_eq_zero
+#print axioms Tower.C6.sigma_map_two
+#print axioms Tower.C6.sigma_map_even_two_le

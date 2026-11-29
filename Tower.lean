@@ -154,4 +154,5 @@ import Tower.C6.GLattice
 import Tower.C6.GSigma
 import Tower.C6.GSigmaReal
 import Tower.C6.GTwoLimit
+import Tower.C6.GTwoSigma
 import Tower.Audit

@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L31).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L32).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -482,6 +482,11 @@ Wave C6-L30 (`Tower/C6/GSigmaReal.lean`): the row sum is `2 lc_k` for even `k` a
 Wave C6-L31 (`Tower/C6/GTwoLimit.lean`), the constant of the case `k = 2`: `Σ_{J ≥ 0} (J+x) e^{-a(J+x)}` in closed form
 (`tsum_tower_one`), `Y² hT₂(x,Y) = Σ_m φ(2π(m+1)Y)/(2π(m+1))²` (`sq_mul_hT_two`) with `φ → 1` at `0⁺` and `0 ≤ φ ≤ 3 + 2/x`, and by
 dominated convergence and `ζ(2) = π²/6`, **`tendsto_sq_mul_hT_two`**: `Y² hT₂(x, Y) → 1/24` as `Y → 0⁺` (`0 < x ≤ 1`).
+Wave C6-L32 (`Tower/C6/GTwoSigma.lean`), the case `k = 2`: `∂ₓ hT₃ = 2 hT₂ + Y ∂_Y hT₂` and `∂_Y (Y² hT₂) = Y ∂ₓ hT₃`
+(`hasDerivAt_hT3_x`, `hasDerivAt_sq_mul_hT2`), the `k = 3` σ-map differentiated in `x` (`deriv_sigma_three`), the heat equation
+`∂_y lc₂ = -dC₂`, so `F(y) = 2 lc₂ + y⁻² hT₂(x,1/y) + y⁻² hT₂(1-x,1/y) - y⁻² B₂(x)/2 - 1/12` is constant on `y > 0` and tends to `0`
+(`tendsto_lc_atTop`, `tendsto_sq_mul_hT_two`): **`sigma_map_two`**, and **`sigma_map_even_two_le`**, the even σ-map for every
+even `k ≥ 2`.  Step 3 of the plan is complete.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
