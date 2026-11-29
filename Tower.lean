@@ -150,4 +150,5 @@ import Tower.C6.QPoly
 import Tower.C6.QAsm
 import Tower.C6.GLetters
 import Tower.C6.GLipschitz
+import Tower.C6.GLattice
 import Tower.Audit
