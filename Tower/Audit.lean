@@ -145,6 +145,7 @@ import Tower.C6.GTwoSigma
 import Tower.C6.GLettersSix
 import Tower.C6.RegInt
 import Tower.C6.RegWord
+import Tower.C6.GLetterPP
 
 /-!
 # Axiom audit
@@ -1486,3 +1487,28 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.RI2_add_right
 #print axioms Tower.C6.RI2_const_mul_left
 #print axioms Tower.C6.RI2_const_mul_right
+#print axioms Tower.C6.continuousOn_lc
+#print axioms Tower.C6.continuousOn_ls
+#print axioms Tower.C6.ew_le_half
+#print axioms Tower.C6.lcA_nonneg
+#print axioms Tower.C6.summable_absTerm
+#print axioms Tower.C6.tsum_absTerm_le
+#print axioms Tower.C6.abs_lc_le
+#print axioms Tower.C6.abs_ls_le
+#print axioms Tower.C6.hT_nonneg
+#print axioms Tower.C6.hT_le
+#print axioms Tower.C6.isPP_of_bounds
+#print axioms Tower.C6.isLetter_of_isPP_mono
+#print axioms Tower.C6.tower_rem_le
+#print axioms Tower.C6.isPP_lE
+#print axioms Tower.C6.isPP_lO
+#print axioms Tower.C6.bernoulli_four_div
+#print axioms Tower.C6.bernoulli_two_div
+#print axioms Tower.C6.isPP_lE_four_zero
+#print axioms Tower.C6.isLetter_lE
+#print axioms Tower.C6.isLetter_lO
+#print axioms Tower.C6.isLetter_lE_four_zero
+#print axioms Tower.C6.Pax_eq_lE
+#print axioms Tower.C6.g4_eq_lE
+#print axioms Tower.C6.isLetter_Pax
+#print axioms Tower.C6.isLetter_g4
