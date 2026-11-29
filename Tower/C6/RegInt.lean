@@ -159,7 +159,7 @@ theorem pow_mul_exp_neg_le (N : ℕ) {κ : ℝ} (hκ : 0 < κ) {y : ℝ} (hy : 0
   have hκ0 : κ ≠ 0 := hκ.ne'
   have hf : (0 : ℝ) < N.factorial := by exact_mod_cast Nat.factorial_pos N
   have hz : 0 ≤ κ / 2 * y := by positivity
-  have h1 := Real.pow_div_factorial_le_exp hz N
+  have h1 := Real.pow_div_factorial_le_exp (κ / 2 * y) hz N
   rw [div_le_iff₀ hf] at h1
   have hA : (κ / 2 * y) ^ N * Real.exp (-(κ / 2 * y)) ≤ N.factorial := by
     have he : Real.exp (κ / 2 * y) * Real.exp (-(κ / 2 * y)) = 1 := by
@@ -199,13 +199,13 @@ noncomputable def intA (A : Polynomial ℝ) : Polynomial ℝ :=
     Polynomial.C (A.coeff (j + 1 + 1) / ((j : ℝ) + 1)) * Polynomial.X ^ (j + 1)
 
 theorem intB_coeff_zero (B : Polynomial ℝ) : (intB B).coeff 0 = 0 := by
-  rw [intB, Polynomial.finset_sum_coeff]
+  rw [intB, Polynomial.finsetSum_coeff]
   refine Finset.sum_eq_zero (fun j _ => ?_)
   rw [Polynomial.coeff_C_mul_X_pow]
   exact if_neg (by omega)
 
 theorem intA_coeff_zero (A : Polynomial ℝ) : (intA A).coeff 0 = 0 := by
-  rw [intA, Polynomial.finset_sum_coeff]
+  rw [intA, Polynomial.finsetSum_coeff]
   refine Finset.sum_eq_zero (fun j _ => ?_)
   rw [Polynomial.coeff_C_mul_X_pow]
   exact if_neg (by omega)
@@ -215,13 +215,13 @@ theorem intB_zero : intB 0 = 0 := by
 
 theorem eval_intB (B : Polynomial ℝ) (y : ℝ) :
     (intB B).eval y = ∑ j ∈ Finset.range (B.natDegree + 1), B.coeff j / ((j : ℝ) + 1) * y ^ (j + 1) := by
-  rw [intB, Polynomial.eval_finset_sum]
+  rw [intB, Polynomial.eval_finsetSum]
   simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
 
 theorem eval_intA (A : Polynomial ℝ) (u : ℝ) :
     (intA A).eval u
       = ∑ j ∈ Finset.range (A.natDegree + 1), A.coeff (j + 1 + 1) / ((j : ℝ) + 1) * u ^ (j + 1) := by
-  rw [intA, Polynomial.eval_finset_sum]
+  rw [intA, Polynomial.eval_finsetSum]
   simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
 
 theorem hasDerivAt_intB (B : Polynomial ℝ) (y : ℝ) :
@@ -525,7 +525,7 @@ theorem IsPP.rp_eq_integral_Ioi {f : ℝ → ℝ} {A : Polynomial ℝ} (hf : IsP
   have hI1 : IntegrableOn f (Ioi 1) := by
     have h1 := hf.integrableOn_rinf
     rwa [hr] at h1
-  rcases le_or_lt 1 y with h1 | h1
+  rcases le_or_gt 1 y with h1 | h1
   · rw [hf.rp_eq_of_one_le h1, hr, intB_zero, Polynomial.eval_zero, sub_zero]
   · have hc := hf.continuousOn
     have hsub : Icc y 1 ⊆ Ioi 0 := fun t ht => lt_of_lt_of_le hy ht.1
