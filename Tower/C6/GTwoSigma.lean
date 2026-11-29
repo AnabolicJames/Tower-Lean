@@ -124,8 +124,15 @@ theorem hasDerivAt_hT2_Y {x : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1) {Y : ℝ} (hY :
   have hmem : Y ∈ Set.Ioi (Y / 2) := by
     show Y / 2 < Y
     linarith
-  exact hasDerivAt_tsum_of_isPreconnected hu isOpen_Ioi isPreconnected_Ioi hg hg' hmem
+  have key := hasDerivAt_tsum_of_isPreconnected hu isOpen_Ioi isPreconnected_Ioi hg hg' hmem
     (summable_hT_term 2 hx0 hx1 hY) hmem
+  have hf : (fun Y => hT 2 x Y) = fun Y => ∑' p : ℕ × ℕ, ((p.2 : ℝ) + x) ^ (2 - 1)
+      * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + x) * Y)) := by
+    funext Y
+    rfl
+  rw [hf]
+  unfold dYT2
+  exact key
 
 /-- **`∂_Y (Y² hT₂(x, Y)) = Y ∂ₓ hT₃(x, Y)`**. -/
 theorem hasDerivAt_sq_mul_hT2 {x : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1) {Y : ℝ} (hY : 0 < Y) :
@@ -232,7 +239,7 @@ theorem deriv_sigma_three {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) {y : ℝ} (hy : 
     (hasDerivAt_ls_x 2 hy x).const_mul (-2)
   have hB : HasDerivAt (bernoulliFun 3) (3 * bernoulliFun 2 x) x := by
     convert hasDerivAt_bernoulliFun 3 x using 1
-    norm_num
+    all_goals norm_num
   have hA : HasDerivAt (fun x' => hT 3 x' y⁻¹) (dxT3 x y⁻¹) x := hasDerivAt_hT3_x hx0 hx1 hY
   have hC : HasDerivAt (fun x' => hT 3 (1 - x') y⁻¹) (dxT3 (1 - x) y⁻¹ * -1) x :=
     (hasDerivAt_hT3_x h1x0 h1x1 hY).comp x ((hasDerivAt_id' x).const_sub 1)
