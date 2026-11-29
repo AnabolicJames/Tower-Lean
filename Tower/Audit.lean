@@ -143,6 +143,7 @@ import Tower.C6.GSigmaReal
 import Tower.C6.GTwoLimit
 import Tower.C6.GTwoSigma
 import Tower.C6.GLettersSix
+import Tower.C6.RegInt
 
 /-!
 # Axiom audit
@@ -1430,3 +1431,25 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.lc_six_relations
 #print axioms Tower.C6.Pax_eq_lc
 #print axioms Tower.C6.g4_eq_lc
+#print axioms Tower.C6.HasCTtop.unique
+#print axioms Tower.C6.CTtop_eq
+#print axioms Tower.C6.CTtop_congr
+#print axioms Tower.C6.CTzero_eq
+#print axioms Tower.C6.CTzero_congr
+#print axioms Tower.C6.intB_zero
+#print axioms Tower.C6.eval_intB
+#print axioms Tower.C6.eval_intA
+#print axioms Tower.C6.hasDerivAt_intB
+#print axioms Tower.C6.hasDerivAt_intA
+#print axioms Tower.C6.continuousOn_eval_inv
+#print axioms Tower.C6.IsPP.continuousOn
+#print axioms Tower.C6.IsPP.integral_eq
+#print axioms Tower.C6.IsPP.hasCTtop_integral
+#print axioms Tower.C6.IsPP.hasCTzero
+#print axioms Tower.C6.hasDerivAt_rp
+#print axioms Tower.C6.IsPP.rp_eq_of_one_le
+#print axioms Tower.C6.IsPP.rp_eq_of_le_one
+#print axioms Tower.C6.IsPP.isPP_rp
+#print axioms Tower.C6.IsPP.rp_add
+#print axioms Tower.C6.IsPP.rp_const_mul
+#print axioms Tower.C6.IsPP.rp_eq_integral_Ioi
