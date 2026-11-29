@@ -69,7 +69,7 @@ theorem row_pos {k : ℕ} (hk : 3 ≤ k) {y : ℝ} (hy : 0 < y) (n : ℕ) :
     * Complex.exp (2 * π * Complex.I * (((n : ℂ) + 1) * ((y : ℂ) * Complex.I))) ^ j)]
   congr 1
   refine tsum_congr (fun j => ?_)
-  dsimp only
+  beta_reduce
   have harg : 2 * π * Complex.I * (((n : ℂ) + 1) * ((y : ℂ) * Complex.I)) = -(2 * π * ((n : ℂ) + 1) * y) := by
     linear_combination (2 * π * ((n : ℂ) + 1) * (y : ℂ)) * Complex.I_sq
   rw [harg, ← Complex.exp_nat_mul]
