@@ -233,9 +233,7 @@ theorem abs_R_sub_RT_le {s : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1) :
     rw [abs_le] at hT ⊢
     constructor <;> linarith [hT.1, hT.2]
   have hR : Real.exp (ellQ s - a0 * s) = Real.exp (ellQ s) * Real.exp (-(a0 * s)) := by
-    rw [← Real.exp_add]
-    congr 1
-    ring
+    rw [sub_eq_add_neg, Real.exp_add]
   have e : Real.exp (ellQ s - a0 * s) - RT s
       = Real.exp (ellQ s) * (Real.exp (-(a0 * s)) - T7 s)
         + T7 s * ((Real.exp (ellQ s) - 1) - (ellT s + ellT s ^ 2 / 2)) := by
