@@ -211,7 +211,7 @@ theorem hasDerivAt_ew (p : ℕ × ℕ) (y : ℝ) :
   unfold ew
   have h1 : HasDerivAt (fun y : ℝ => -(2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1) * y))
       (-(2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1))) y := by
-    simpa using ((hasDerivAt_id y).const_mul (2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1))).neg
+    simpa using ((hasDerivAt_id y).const_mul (2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1))).fun_neg
   exact h1.exp
 
 /-- **`∂_y ls_{k+1}(x, y) = dS_{k+1}(x, y)`** for `y > 0`. -/
