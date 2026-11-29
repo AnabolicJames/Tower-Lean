@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L38).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L39).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -522,6 +522,11 @@ letter vanishing on `(0, ∞)` kills a regularised word in any position (`RI3_eq
 are the expansion of `RI₃(P, g₄, g₄)` (`RI3_Pax_g4_g4_expand`): **`fL_one_sixth`** (C1a), and with `RI3_Pax_g4_g4`,
 **`lemmaN`**: `Q₀₀ = (π/2) f_L(1/6)`.  Of step 5 only `M*` remains (71 of the 128 words of the family carry a
 nonzero coefficient in the integral member).
+Wave C6-L39 (`Tower/C6/Mstar.lean`), the regularised Mellin transform: the expansions of an `IsPP` function are unique
+(`IsPP.A_unique`, `IsPP.B_unique`), so `M*(f, w) = ∫₁^∞ (f - B) y^{w-1} + ∫₀¹ (f - A(1/y)) y^{w-1} - Σ b_j/(j + w) + Σ a_j/(w - j)`
+(terms with a zero denominator omitted: the constant term at a pole) is well defined for integer `w` (`Mstar`, `IsPP.Mstar_eq`);
+it is linear (`Mstar_add`, `Mstar_const_mul`), vanishes on constants (`Mstar_const`), is the Mellin transform when there are no
+pure powers (`IsPP.Mstar_eq_integral`), and `M*(f, 1) = RI₁ f` for letters (`IsPP.Mstar_one`).  Step 5 of the plan is complete.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
