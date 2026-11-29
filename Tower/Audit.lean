@@ -142,6 +142,7 @@ import Tower.C6.GSigma
 import Tower.C6.GSigmaReal
 import Tower.C6.GTwoLimit
 import Tower.C6.GTwoSigma
+import Tower.C6.GLettersSix
 
 /-!
 # Axiom audit
@@ -1420,3 +1421,12 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.Fk_eq_zero
 #print axioms Tower.C6.sigma_map_two
 #print axioms Tower.C6.sigma_map_even_two_le
+#print axioms Tower.C6.sum_cos_div
+#print axioms Tower.C6.lc_one_sub
+#print axioms Tower.C6.lc_distribution
+#print axioms Tower.C6.tsum_sig_eq_lc
+#print axioms Tower.C6.E2im_eq_lc
+#print axioms Tower.C6.E4im_eq_lc
+#print axioms Tower.C6.lc_six_relations
+#print axioms Tower.C6.Pax_eq_lc
+#print axioms Tower.C6.g4_eq_lc

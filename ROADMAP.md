@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L32).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L33).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -487,6 +487,10 @@ Wave C6-L32 (`Tower/C6/GTwoSigma.lean`), the case `k = 2`: `∂ₓ hT₃ = 2 hT�
 `∂_y lc₂ = -dC₂`, so `F(y) = 2 lc₂ + y⁻² hT₂(x,1/y) + y⁻² hT₂(1-x,1/y) - y⁻² B₂(x)/2 - 1/12` is constant on `y > 0` and tends to `0`
 (`tendsto_lc_atTop`, `tendsto_sq_mul_hT_two`): **`sigma_map_two`**, and **`sigma_map_even_two_le`**, the even σ-map for every
 even `k ≥ 2`.  Step 3 of the plan is complete.
+Wave C6-L33 (`Tower/C6/GLettersSix.lean`), step 4: the characters of `ℤ/d` (`sum_cos_div`), the distribution relation
+`Σ_{j<d} lc_k(j/d, y) = d lc_k(0, dy)` (`lc_distribution`), `E₂(iy) = 1 - 24 lc₂(0,y)` and `E₄(iy) = 1 + 240 lc₄(0,y)` (Mathlib's
+`tsum_prod_pow_eq_tsum_sigma`), and the Gram letters at `t = 1/6`: **`Pax_eq_lc`** `P(iy) = 4 - 48 (lc₂(1/6,y) + lc₂(1/2,y))` and
+**`g4_eq_lc`** `g₄(iy) = 96 lc₄(1/6,y) - 96 lc₄(1/3,y) + 32 lc₄(1/2,y) - 32 lc₄(0,y)`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
