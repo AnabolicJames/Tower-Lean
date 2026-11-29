@@ -140,6 +140,7 @@ import Tower.C6.GLipschitz
 import Tower.C6.GLattice
 import Tower.C6.GSigma
 import Tower.C6.GSigmaReal
+import Tower.C6.GTwoLimit
 
 /-!
 # Axiom audit
@@ -1395,3 +1396,14 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.sigma_map_norm
 #print axioms Tower.C6.sigma_map_even
 #print axioms Tower.C6.sigma_map_odd
+#print axioms Tower.C6.tsum_tower_one
+#print axioms Tower.C6.hT_two_eq
+#print axioms Tower.C6.qd_bounds
+#print axioms Tower.C6.tendsto_qd
+#print axioms Tower.C6.phiT_eq
+#print axioms Tower.C6.tendsto_phiT
+#print axioms Tower.C6.phiT_bounds
+#print axioms Tower.C6.tendsto_mul_nhdsGT
+#print axioms Tower.C6.hasSum_inv_sq_two_pi
+#print axioms Tower.C6.sq_mul_hT_two
+#print axioms Tower.C6.tendsto_sq_mul_hT_two
