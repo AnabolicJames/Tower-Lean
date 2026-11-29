@@ -160,4 +160,6 @@ import Tower.C6.RegInt
 import Tower.C6.RegWord
 import Tower.C6.GLetterPP
 import Tower.C6.LemmaNa
+import Tower.C6.RegLin
+import Tower.C6.LemmaNb
 import Tower.Audit

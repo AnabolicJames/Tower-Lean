@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L37).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L38).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -514,6 +514,14 @@ improper fundamental theorem with `-A₀²/2`); the counterterm integrates to `�
 (`integral_ctQ_Ioi`), which has no constant term, and `|∫₀^y (P A₀² - ct)| ≤ K y` (`fQ_bound_Ioc`, `rungC0`), so
 **`RI3_Pax_g4_g4`**: `RI₃(P, g₄, g₄) = (2/π) Q₀₀`.  Numerically (`T232-N1`) the 71 words of the integral member at `t = 1/6`
 give the same value, `f_L(1/6) = (2/π) Q₀₀` to `1e-14`.
+Wave C6-L38 (`Tower/C6/RegLin.lean`, and `Tower/C6/LemmaNb.lean` written by `tools/gen_lemma_nb.py`), C1a and Lemma N: a
+letter vanishing on `(0, ∞)` kills a regularised word in any position (`RI3_eq_zero_left`, …), the odd line letters vanish at
+`x = 1/2` (`lO_half`), and `RI₃` is linear in each slot for combinations of letters (`RI3_lin2_left`, `RI3_lin4_mid`,
+`RI3_lin4_right`).  `fL t` is the integral member of the admissible line family, 71 regularised words in the real letters at
+`x = t, 2t, 3t, 0` with coefficients `φ_w s_w`; at `t = 1/6` the 39 words with an odd letter at `x = 1/2` vanish and the 32 others
+are the expansion of `RI₃(P, g₄, g₄)` (`RI3_Pax_g4_g4_expand`): **`fL_one_sixth`** (C1a), and with `RI3_Pax_g4_g4`,
+**`lemmaN`**: `Q₀₀ = (π/2) f_L(1/6)`.  Of step 5 only `M*` remains (71 of the 128 words of the family carry a
+nonzero coefficient in the integral member).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
