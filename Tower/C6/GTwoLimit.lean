@@ -21,7 +21,7 @@ noncomputable def tw (x a : ℝ) : ℝ :=
 theorem tsum_tower_one {a : ℝ} (ha : 0 < a) (x : ℝ) :
     ∑' J : ℕ, ((J : ℝ) + x) * Real.exp (-(a * ((J : ℝ) + x))) = tw x a := by
   have hr0 : 0 ≤ Real.exp (-a) := (Real.exp_pos _).le
-  have hr1 : Real.exp (-a) < 1 := Real.exp_lt_one.mpr (by linarith)
+  have hr1 : Real.exp (-a) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
   have hn : ‖Real.exp (-a)‖ < 1 := by rw [Real.norm_eq_abs, abs_of_nonneg hr0]; exact hr1
   have h1 : HasSum (fun n : ℕ => (n : ℝ) * Real.exp (-a) ^ n) (Real.exp (-a) * ((1 - Real.exp (-a))⁻¹) ^ 2) := by
     have h := hasSum_coe_mul_geometric_of_norm_lt_one hn
@@ -64,7 +64,7 @@ theorem hT_two_eq {x : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1) {Y : ℝ} (hY : 0 < Y)
 noncomputable def qd (a : ℝ) : ℝ := a * (1 - Real.exp (-a))⁻¹
 
 theorem qd_bounds {a : ℝ} (ha : 0 < a) : 1 ≤ qd a ∧ qd a ≤ 1 + a := by
-  have hr1 : Real.exp (-a) < 1 := Real.exp_lt_one.mpr (by linarith)
+  have hr1 : Real.exp (-a) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
   have hd : 0 < 1 - Real.exp (-a) := by linarith
   have hl := Real.add_one_le_exp (-a)
   have h3 := mul_le_mul_of_nonneg_right (Real.add_one_le_exp a) (Real.exp_pos (-a)).le
