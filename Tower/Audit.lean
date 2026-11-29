@@ -136,6 +136,7 @@ import Tower.C6.QEll
 import Tower.C6.QPoly
 import Tower.C6.QAsm
 import Tower.C6.GLetters
+import Tower.C6.GLipschitz
 
 /-!
 # Axiom audit
@@ -1367,3 +1368,8 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.hasDerivAt_ls_x
 #print axioms Tower.C6.hasDerivAt_lc_y
 #print axioms Tower.C6.summable_hT_term
+#print axioms Tower.C6.integral_pow_mul_cexp_Ioi
+#print axioms Tower.C6.fourier_gz
+#print axioms Tower.C6.gz_isBigO
+#print axioms Tower.C6.fourier_gz_isBigO
+#print axioms Tower.C6.lipschitz_char
