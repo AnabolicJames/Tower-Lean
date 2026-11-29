@@ -138,6 +138,7 @@ import Tower.C6.QAsm
 import Tower.C6.GLetters
 import Tower.C6.GLipschitz
 import Tower.C6.GLattice
+import Tower.C6.GSigma
 
 /-!
 # Axiom audit
@@ -1380,3 +1381,9 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.row_zero
 #print axioms Tower.C6.lattice_rows
 #print axioms Tower.C6.ofReal_lc
+#print axioms Tower.C6.lipschitz_char'
+#print axioms Tower.C6.col_zero
+#print axioms Tower.C6.col_pos
+#print axioms Tower.C6.col_neg
+#print axioms Tower.C6.lattice_cols
+#print axioms Tower.C6.sigma_map

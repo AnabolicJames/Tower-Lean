@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L28).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L29).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -472,6 +472,9 @@ Wave C6-L28 (`Tower/C6/GLattice.lean`): for `k ≥ 3` the lattice sum `Σ_{(n,b)
 (`summable_latT`, from `EisensteinSeries.summable_norm_eisSummand`); summed by rows (`row_pos`, `row_neg`, `row_zero`, the first by
 `EisensteinSeries.qExpansion_identity_pnat`) it is **`lattice_rows`**: `-(2πi)^k B_k/k! + ((-2πi)^k/(k-1)!) Σ_n (e((n+1)x) + (-1)^k e(-(n+1)x)) S_{n+1}(y)`,
 i.e. `B_k`-term plus the letter `2 lc_k` or `2i ls_k` (`ofReal_lc`, `ofReal_ls`).
+Wave C6-L29 (`Tower/C6/GSigma.lean`): the same sum by columns (`col_zero` from the Bernoulli Fourier series, `col_pos`, `col_neg` from
+the Lipschitz formula), **`lattice_cols`**: `(iy)^{-k} (-(2πi)^k B_k(x)/k! + ((-2πi)^k/(k-1)!) ((-1)^k hT_k(x, 1/y) + hT_k(1-x, 1/y)))`,
+and **`sigma_map`** (rows = columns), Brunault–Zudilin's `E^(k)_(0,x)(iy) = i^k y^{-k} E^(k)_(x,0)(i/y)` for `k ≥ 3`, in complex form.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
