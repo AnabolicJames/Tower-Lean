@@ -110,6 +110,8 @@ import Tower.RV6.BPD
 import Tower.RV6.BPAsm
 import Tower.C6.Defs
 import Tower.C6.Ladder
+import Tower.C6.TwCas8
+import Tower.C6.TwMax
 import Tower.C6.MellinD7
 import Tower.C6.E66
 import Tower.C6.BoundD7
@@ -1378,6 +1380,76 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.rungQQa
 #print axioms Tower.C6.rungQQ
 #print axioms Tower.C6.c6_of_R2_Gram
+#print axioms Tower.C6.twP1_refl
+#print axioms Tower.C6.twP2_refl
+#print axioms Tower.C6.twP3_refl
+#print axioms Tower.C6.twP4_refl
+#print axioms Tower.C6.twRec_of_ladder
+#print axioms Tower.C6.twCas_eq_reg
+#print axioms Tower.C6.twUhat_eq
+#print axioms Tower.C6.twVhat_eq
+#print axioms Tower.C6.twCas_shift
+#print axioms Tower.C6.twCas_left
+#print axioms Tower.C6.twCas_right
+#print axioms Tower.C6.twCasReg_zero
+#print axioms Tower.C6.twStrip_eq
+#print axioms Tower.C6.isOpen_twStrip
+#print axioms Tower.C6.convex_twStrip
+#print axioms Tower.C6.isPreconnected_twStrip
+#print axioms Tower.C6.mem_twStrip_of_abs_re_le
+#print axioms Tower.C6.summable_inv_succ_pow
+#print axioms Tower.C6.norm_inv_pow7_le
+#print axioms Tower.C6.norm_inv_pow7_le'
+#print axioms Tower.C6.twLp_lower
+#print axioms Tower.C6.twLq_lower
+#print axioms Tower.C6.twLp_ne
+#print axioms Tower.C6.twLq_ne
+#print axioms Tower.C6.twLp_norm_le
+#print axioms Tower.C6.twLq_norm_le
+#print axioms Tower.C6.summable_twLp
+#print axioms Tower.C6.summable_twLq
+#print axioms Tower.C6.differentiableOn_twLat
+#print axioms Tower.C6.twLat_zero
+#print axioms Tower.C6.twLat_shift
+#print axioms Tower.C6.twLat_decay
+#print axioms Tower.C6.norm_poly7_le
+#print axioms Tower.C6.twP1_growth
+#print axioms Tower.C6.twP2_growth
+#print axioms Tower.C6.twP3_growth
+#print axioms Tower.C6.twP4_growth
+#print axioms Tower.C6.twP_bound
+#print axioms Tower.C6.tw_boot
+#print axioms Tower.C6.differentiableOn_twUhat_comp
+#print axioms Tower.C6.differentiableOn_twVhat_comp
+#print axioms Tower.C6.differentiableOn_twCasReg_comp
+#print axioms Tower.C6.differentiableOn_twHval_comp
+#print axioms Tower.C6.diffOn_shift
+#print axioms Tower.C6.diffOn_neg_shift
+#print axioms Tower.C6.TwHyp.shiftA
+#print axioms Tower.C6.TwHyp.shiftB
+#print axioms Tower.C6.TwHyp.diffAr'
+#print axioms Tower.C6.TwHyp.diffBr'
+#print axioms Tower.C6.differentiableOn_twU
+#print axioms Tower.C6.differentiableOn_twV
+#print axioms Tower.C6.differentiableOn_twCr
+#print axioms Tower.C6.differentiableOn_twH
+#print axioms Tower.C6.differentiableOn_twG
+#print axioms Tower.C6.one_mem_twStrip
+#print axioms Tower.C6.neg_one_mem_twStrip
+#print axioms Tower.C6.twU_eq
+#print axioms Tower.C6.twV_eq
+#print axioms Tower.C6.twU_mul_twV
+#print axioms Tower.C6.twG_right
+#print axioms Tower.C6.twC_shift
+#print axioms Tower.C6.twG_left
+#print axioms Tower.C6.twG_periodic
+#print axioms Tower.C6.twG_decay
+#print axioms Tower.C6.twG_eq_zero_of_abs_re_le
+#print axioms Tower.C6.twG_eq_zero
+#print axioms Tower.C6.twG_zero
+#print axioms Tower.C6.twC_eq
+#print axioms Tower.C6.twCasReg_zero_eq
+#print axioms Tower.C6.tw_R2_abstract
 #print axioms Tower.C6.summable_mn
 #print axioms Tower.C6.hasDerivAt_lc_x
 #print axioms Tower.C6.hasDerivAt_ls_y
