@@ -173,4 +173,6 @@ import Tower.C6.Mstar
 import Tower.C6.RegIBP
 import Tower.C6.RegBound
 import Tower.C6.RegDeriv
+import Tower.C6.CurveTop
+import Tower.C6.CurveBot
 import Tower.Audit

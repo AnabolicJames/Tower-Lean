@@ -160,6 +160,8 @@ import Tower.C6.Mstar
 import Tower.C6.RegIBP
 import Tower.C6.RegBound
 import Tower.C6.RegDeriv
+import Tower.C6.CurveTop
+import Tower.C6.CurveBot
 
 /-!
 # Axiom audit
@@ -1834,3 +1836,30 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.RI3_pert_right
 #print axioms Tower.C6.hasDerivAt_of_sq_bound
 #print axioms Tower.C6.RI3_hasDerivAt
+#print axioms Tower.C6.taylor2
+#print axioms Tower.C6.cos_taylor
+#print axioms Tower.C6.sin_taylor
+#print axioms Tower.C6.mnS_nonneg
+#print axioms Tower.C6.mnS_le
+#print axioms Tower.C6.dS_term_le
+#print axioms Tower.C6.dC_term_le
+#print axioms Tower.C6.summable_dS_term
+#print axioms Tower.C6.summable_dC_term
+#print axioms Tower.C6.abs_dS_le
+#print axioms Tower.C6.abs_dC_le
+#print axioms Tower.C6.lc_taylor
+#print axioms Tower.C6.ls_taylor
+#print axioms Tower.C6.phi_taylor
+#print axioms Tower.C6.hT_eq_tw
+#print axioms Tower.C6.summable_twU
+#print axioms Tower.C6.twU_nonneg
+#print axioms Tower.C6.twU_le
+#print axioms Tower.C6.tw_term_le
+#print axioms Tower.C6.twx_term_le
+#print axioms Tower.C6.tw_term_taylor
+#print axioms Tower.C6.summable_tw
+#print axioms Tower.C6.summable_twx
+#print axioms Tower.C6.abs_tw_le
+#print axioms Tower.C6.abs_twx_le
+#print axioms Tower.C6.tw_taylor
+#print axioms Tower.C6.hasDerivAt_tw
