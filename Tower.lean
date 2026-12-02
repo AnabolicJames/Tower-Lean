@@ -130,6 +130,10 @@ import Tower.C6.TwMellin
 import Tower.C6.TwLadder
 import Tower.C6.TwPole
 import Tower.C6.RungR2
+import Tower.C6.Tw6Cas
+import Tower.C6.Tw6Max
+import Tower.C6.Tw6Ladder
+import Tower.C6.Tw6Det
 import Tower.C6.MellinD7
 import Tower.C6.E66
 import Tower.C6.BoundD7

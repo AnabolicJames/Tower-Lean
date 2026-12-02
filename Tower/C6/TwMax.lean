@@ -21,7 +21,7 @@ This file has no Bessel functions.  It takes two functions `A`, `B` of a complex
 For `A`, `B` the Mellin transforms of `I₀²K₀⁶`, `K₀⁸` this is `R₈,₂ = (128/35) det M₂`.
 
 The proof: the function `twG = twCr + twH + 6!·8!·twLat` is differentiable on the strip `|Re s| < 3/2`
-(`differentiableOn_twG`; `twU_eq`, `twV_eq` are the identity theorem), it is `2`-periodic (`twG_periodic`, from the
+(`differentiableOn_twG`; `twUA_eq`, `twVB_eq` are the identity theorem), it is `2`-periodic (`twG_periodic`, from the
 discrete Lagrange identity in its two continued forms and the lattice sum `twLat_shift`), and it tends to `0` at both
 ends of the strip (`twG_decay`: boundedness and two uses of the recurrence, `tw_boot`).  By the maximum modulus
 principle it vanishes on the strip (`twG_eq_zero`).  On `0 < Re s < 3/2` this is the Casoratian identity itself,
@@ -449,11 +449,11 @@ structure TwHyp (A B Ar Br : ℂ → ℂ) (κ : ℂ) : Prop where
   poleB : ∀ s : ℂ, 0 < s.re → B s = Br s + 40320 * Complex.exp (κ * s) / s ^ 9
 
 /-- `Û(s) = ∑_{l ≥ 1} Pₗ(s) A(s + 2l)`. -/
-noncomputable def twU (A : ℂ → ℂ) (s : ℂ) : ℂ :=
+noncomputable def twUA (A : ℂ → ℂ) (s : ℂ) : ℂ :=
   twUhat s (A (s + 2)) (A (s + 4)) (A (s + 6)) (A (s + 8))
 
 /-- `V̂(s) = ∑_{l ≥ 1} Pₗ(s - 2l) B(2l - s)`. -/
-noncomputable def twV (B : ℂ → ℂ) (s : ℂ) : ℂ :=
+noncomputable def twVB (B : ℂ → ℂ) (s : ℂ) : ℂ :=
   twVhat s (B (-s + 2)) (B (-s + 4)) (B (-s + 6)) (B (-s + 8))
 
 /-- The part of the Casoratian without `A(s)`. -/
@@ -542,11 +542,11 @@ lemma TwHyp.diffBr' (h : TwHyp A B Ar Br κ) : DifferentiableOn ℂ (fun s => Br
     simp only [Complex.neg_re]
     linarith)
 
-lemma differentiableOn_twU (h : TwHyp A B Ar Br κ) : DifferentiableOn ℂ (twU A) twStrip :=
+lemma differentiableOn_twUA (h : TwHyp A B Ar Br κ) : DifferentiableOn ℂ (twUA A) twStrip :=
   differentiableOn_twUhat_comp (h.shiftA 2 (by norm_num)) (h.shiftA 4 (by norm_num))
     (h.shiftA 6 (by norm_num)) (h.shiftA 8 (by norm_num))
 
-lemma differentiableOn_twV (h : TwHyp A B Ar Br κ) : DifferentiableOn ℂ (twV B) twStrip :=
+lemma differentiableOn_twVB (h : TwHyp A B Ar Br κ) : DifferentiableOn ℂ (twVB B) twStrip :=
   differentiableOn_twVhat_comp (h.shiftB 2 (by norm_num)) (h.shiftB 4 (by norm_num))
     (h.shiftB 6 (by norm_num)) (h.shiftB 8 (by norm_num))
 
@@ -572,10 +572,10 @@ lemma one_mem_twStrip : (1 : ℂ) ∈ twStrip := by
 lemma neg_one_mem_twStrip : (-1 : ℂ) ∈ twStrip := by
   refine ⟨?_, ?_⟩ <;> norm_num
 
-lemma twU_eq (h : TwHyp A B Ar Br κ) {s : ℂ} (hs : s ∈ twStrip) :
-    twU A s = s ^ 9 * Ar s + 720 * s ^ 2 * Complex.exp (κ * s) := by
-  have hf : AnalyticOnNhd ℂ (twU A) twStrip :=
-    (differentiableOn_twU h).analyticOnNhd isOpen_twStrip
+lemma twUA_eq (h : TwHyp A B Ar Br κ) {s : ℂ} (hs : s ∈ twStrip) :
+    twUA A s = s ^ 9 * Ar s + 720 * s ^ 2 * Complex.exp (κ * s) := by
+  have hf : AnalyticOnNhd ℂ (twUA A) twStrip :=
+    (differentiableOn_twUA h).analyticOnNhd isOpen_twStrip
   have hgd : DifferentiableOn ℂ (fun s => s ^ 9 * Ar s + 720 * s ^ 2 * Complex.exp (κ * s))
       twStrip := by
     have := h.diffAr'
@@ -591,14 +591,14 @@ lemma twU_eq (h : TwHyp A B Ar Br κ) {s : ℂ} (hs : s ∈ twStrip) :
   have hp := h.poleA z hz
   have e : z ^ 9 / z ^ 7 = z ^ 2 := by
     rw [div_eq_iff (pow_ne_zero 7 hz0)]; ring
-  show twU A z = z ^ 9 * Ar z + 720 * z ^ 2 * Complex.exp (κ * z)
-  rw [twU, twUhat_eq z (A z), hr, hp]
+  show twUA A z = z ^ 9 * Ar z + 720 * z ^ 2 * Complex.exp (κ * z)
+  rw [twUA, twUhat_eq z (A z), hr, hp]
   linear_combination (720 * Complex.exp (κ * z)) * e
 
-lemma twV_eq (h : TwHyp A B Ar Br κ) {s : ℂ} (hs : s ∈ twStrip) :
-    twV B s = s ^ 9 * Br (-s) - 40320 * Complex.exp (-(κ * s)) := by
-  have hf : AnalyticOnNhd ℂ (twV B) twStrip :=
-    (differentiableOn_twV h).analyticOnNhd isOpen_twStrip
+lemma twVB_eq (h : TwHyp A B Ar Br κ) {s : ℂ} (hs : s ∈ twStrip) :
+    twVB B s = s ^ 9 * Br (-s) - 40320 * Complex.exp (-(κ * s)) := by
+  have hf : AnalyticOnNhd ℂ (twVB B) twStrip :=
+    (differentiableOn_twVB h).analyticOnNhd isOpen_twStrip
   have hgd : DifferentiableOn ℂ (fun s => s ^ 9 * Br (-s) - 40320 * Complex.exp (-(κ * s)))
       twStrip := by
     have h1 := h.diffBr'
@@ -621,14 +621,14 @@ lemma twV_eq (h : TwHyp A B Ar Br κ) {s : ℂ} (hs : s ∈ twStrip) :
   have e9 : (-z) ^ 9 = -(z ^ 9) := by ring
   have e : z ^ 9 / -(z ^ 9) = -1 := by
     rw [div_neg, div_self (pow_ne_zero 9 hz0)]
-  show twV B z = z ^ 9 * Br (-z) - 40320 * Complex.exp (-(κ * z))
-  rw [twV, twVhat_eq z (B (-z)), hr, hp, e9, mul_neg]
+  show twVB B z = z ^ 9 * Br (-z) - 40320 * Complex.exp (-(κ * z))
+  rw [twVB, twVhat_eq z (B (-z)), hr, hp, e9, mul_neg]
   linear_combination (40320 * Complex.exp (-(κ * z))) * e
 
 /-- `Û V̂ = s⁹ H - 6!·8! s²`: the exponentials cancel. -/
-lemma twU_mul_twV (h : TwHyp A B Ar Br κ) {s : ℂ} (hs : s ∈ twStrip) :
-    twU A s * twV B s = s ^ 9 * twH Ar Br κ s - 29030400 * s ^ 2 := by
-  rw [twU_eq h hs, twV_eq h hs, twH, twHval]
+lemma twUA_mul_twVB (h : TwHyp A B Ar Br κ) {s : ℂ} (hs : s ∈ twStrip) :
+    twUA A s * twVB B s = s ^ 9 * twH Ar Br κ s - 29030400 * s ^ 2 := by
+  rw [twUA_eq h hs, twVB_eq h hs, twH, twHval]
   have he : Complex.exp (κ * s) * Complex.exp (-(κ * s)) = 1 := by
     rw [← Complex.exp_add]; simp
   linear_combination (-29030400 * s ^ 2) * he
@@ -642,8 +642,8 @@ lemma twG_right (h : TwHyp A B Ar Br κ) {s : ℂ} (hs : s ∈ twStrip) (hs0 : 0
     simp at hs0
   have h1 := twCas_right s (A s) (A (s + 2)) (A (s + 4)) (A (s + 6)) (A (s + 8)) (B (-s + 2))
     (B (-s + 4)) (B (-s + 6)) (B (-s + 8)) (h.recA s hs0)
-  have h2 := twU_mul_twV h hs
-  simp only [twU, twV] at h2
+  have h2 := twUA_mul_twVB h hs
+  simp only [twUA, twVB] at h2
   rw [h2] at h1
   have key : twCr A B s + twH Ar Br κ s - twC A B s = 29030400 / s ^ 7 := by
     rw [eq_div_iff (pow_ne_zero 7 hs')]
@@ -672,8 +672,8 @@ lemma twG_left (h : TwHyp A B Ar Br κ) {s : ℂ} (hs : s ∈ twStrip) (hs0 : s.
     exact neg_pos.mpr hs0
   have h1 := twCas_left s (A (s + 2)) (A (s + 4)) (A (s + 6)) (A (s + 8)) (B (-s)) (B (-s + 2))
     (B (-s + 4)) (B (-s + 6)) (B (-s + 8)) (h.recB (-s) hneg)
-  have h2 := twU_mul_twV h hs
-  simp only [twU, twV] at h2
+  have h2 := twUA_mul_twVB h hs
+  simp only [twUA, twVB] at h2
   rw [h2] at h1
   have key : twCr A B s + twH Ar Br κ s - twC A B (s + 2) = 29030400 / s ^ 7 := by
     rw [eq_div_iff (pow_ne_zero 7 hs')]
@@ -785,7 +785,7 @@ lemma twG_decay (h : TwHyp A B Ar Br κ) :
     have h3 : ‖P * a * b‖ * |s.im| * |s.im| ^ 7 ≤ c * CA * CB * |s.im| ^ 7 := by
       rw [h1]; linarith
     exact le_of_mul_le_mul_right h3 (pow_pos ht0 7)
-  -- a product `P a` of `twU` or `twV`
+  -- a product `P a` of `twUA` or `twVB`
   have q2 : ∀ (P a : ℂ) (D : ℝ), ‖P‖ ≤ c * |s.im| ^ 7 → ‖a‖ * |s.im| ^ 4 ≤ D →
       ‖P * a‖ * |s.im| ^ 4 ≤ c * D * |s.im| ^ 7 := by
     intro P a D hP ha
@@ -818,10 +818,10 @@ lemma twG_decay (h : TwHyp A B Ar Br κ) :
     rw [e]
     linarith [mul_le_mul_of_nonneg_right tri ht0.le, mul_le_mul_of_nonneg_right tri2 ht0.le,
       mul_le_mul_of_nonneg_right tri3 ht0.le]
-  have hU : ‖twU A s‖ * |s.im| ^ 4 ≤ 4 * (c * CA * |s.im| ^ 7) := by
-    have e : twU A s = twP1 s * A (s + 2) + twP2 s * A (s + 4) + twP3 s * A (s + 6)
+  have hU : ‖twUA A s‖ * |s.im| ^ 4 ≤ 4 * (c * CA * |s.im| ^ 7) := by
+    have e : twUA A s = twP1 s * A (s + 2) + twP2 s * A (s + 4) + twP3 s * A (s + 6)
         + twP4 s * A (s + 8) := by
-      simp only [twU, twUhat]
+      simp only [twUA, twUhat]
     have n1 := q2 _ _ _ p10 a1
     have n2 := q2 _ _ _ p20 a2
     have n3 := q2 _ _ _ p30 a3
@@ -830,10 +830,10 @@ lemma twG_decay (h : TwHyp A B Ar Br κ) :
       (c := twP3 s * A (s + 6)) (d := twP4 s * A (s + 8))
     rw [e]
     linarith [mul_le_mul_of_nonneg_right tri t4]
-  have hV : ‖twV B s‖ * |s.im| ^ 4 ≤ 4 * (c * CB * |s.im| ^ 7) := by
-    have e : twV B s = twP1 (s - 2) * B (-s + 2) + twP2 (s - 4) * B (-s + 4)
+  have hV : ‖twVB B s‖ * |s.im| ^ 4 ≤ 4 * (c * CB * |s.im| ^ 7) := by
+    have e : twVB B s = twP1 (s - 2) * B (-s + 2) + twP2 (s - 4) * B (-s + 4)
         + twP3 (s - 6) * B (-s + 6) + twP4 (s - 8) * B (-s + 8) := by
-      simp only [twV, twVhat]
+      simp only [twVB, twVhat]
     have n1 := q2 _ _ _ p12 b1
     have n2 := q2 _ _ _ p24 b2
     have n3 := q2 _ _ _ p36 b3
@@ -843,38 +843,38 @@ lemma twG_decay (h : TwHyp A B Ar Br κ) :
     rw [e]
     linarith [mul_le_mul_of_nonneg_right tri t4]
   -- `Û V̂ / s⁹`
-  have hUV : ‖twU A s * twV B s / s ^ 9‖ * |s.im| ≤ 16 * (c * CA) * (c * CB) := by
+  have hUV : ‖twUA A s * twVB B s / s ^ 9‖ * |s.im| ≤ 16 * (c * CA) * (c * CB) := by
     have hn9 : |s.im| ^ 9 ≤ ‖s‖ ^ 9 := pow_le_pow_left₀ ht0.le (Complex.abs_im_le_norm s) 9
     have hs9 : 0 < ‖s‖ ^ 9 := by positivity
-    have h1 : ‖twU A s * twV B s / s ^ 9‖ * ‖s‖ ^ 9 = ‖twU A s‖ * ‖twV B s‖ := by
+    have h1 : ‖twUA A s * twVB B s / s ^ 9‖ * ‖s‖ ^ 9 = ‖twUA A s‖ * ‖twVB B s‖ := by
       rw [norm_div, norm_mul, norm_pow, div_mul_cancel₀ _ (pow_ne_zero 9 hsn)]
-    have h2 : (‖twU A s‖ * |s.im| ^ 4) * (‖twV B s‖ * |s.im| ^ 4)
+    have h2 : (‖twUA A s‖ * |s.im| ^ 4) * (‖twVB B s‖ * |s.im| ^ 4)
         ≤ (4 * (c * CA * |s.im| ^ 7)) * (4 * (c * CB * |s.im| ^ 7)) :=
       mul_le_mul hU hV (by positivity)
         (by have := mul_nonneg (mul_nonneg hc0 hCA0') t7; linarith)
     -- `‖UV/s⁹‖ t⁹ ≤ ‖U‖‖V‖` and `‖U‖‖V‖ t⁸ ≤ 16 c² CA CB t¹⁴`
-    have h3 : ‖twU A s * twV B s / s ^ 9‖ * |s.im| ^ 9 ≤ ‖twU A s‖ * ‖twV B s‖ := by
+    have h3 : ‖twUA A s * twVB B s / s ^ 9‖ * |s.im| ^ 9 ≤ ‖twUA A s‖ * ‖twVB B s‖ := by
       rw [← h1]
       exact mul_le_mul_of_nonneg_left hn9 (norm_nonneg _)
-    have h4 : ‖twU A s * twV B s / s ^ 9‖ * |s.im| ^ 3 * |s.im| ^ 14
+    have h4 : ‖twUA A s * twVB B s / s ^ 9‖ * |s.im| ^ 3 * |s.im| ^ 14
         ≤ 16 * (c * CA) * (c * CB) * |s.im| ^ 14 := by
-      calc ‖twU A s * twV B s / s ^ 9‖ * |s.im| ^ 3 * |s.im| ^ 14
-          = (‖twU A s * twV B s / s ^ 9‖ * |s.im| ^ 9) * |s.im| ^ 8 := by ring
-        _ ≤ (‖twU A s‖ * ‖twV B s‖) * |s.im| ^ 8 :=
+      calc ‖twUA A s * twVB B s / s ^ 9‖ * |s.im| ^ 3 * |s.im| ^ 14
+          = (‖twUA A s * twVB B s / s ^ 9‖ * |s.im| ^ 9) * |s.im| ^ 8 := by ring
+        _ ≤ (‖twUA A s‖ * ‖twVB B s‖) * |s.im| ^ 8 :=
             mul_le_mul_of_nonneg_right h3 (by positivity)
-        _ = (‖twU A s‖ * |s.im| ^ 4) * (‖twV B s‖ * |s.im| ^ 4) := by ring
+        _ = (‖twUA A s‖ * |s.im| ^ 4) * (‖twVB B s‖ * |s.im| ^ 4) := by ring
         _ ≤ (4 * (c * CA * |s.im| ^ 7)) * (4 * (c * CB * |s.im| ^ 7)) := h2
         _ = 16 * (c * CA) * (c * CB) * |s.im| ^ 14 := by ring
-    have h5 : ‖twU A s * twV B s / s ^ 9‖ * |s.im| ^ 3 ≤ 16 * (c * CA) * (c * CB) :=
+    have h5 : ‖twUA A s * twVB B s / s ^ 9‖ * |s.im| ^ 3 ≤ 16 * (c * CA) * (c * CB) :=
       le_of_mul_le_mul_right h4 (pow_pos ht0 14)
     have h6 : |s.im| ≤ |s.im| ^ 3 := le_self_pow₀ him (by norm_num)
-    calc ‖twU A s * twV B s / s ^ 9‖ * |s.im| ≤ ‖twU A s * twV B s / s ^ 9‖ * |s.im| ^ 3 :=
+    calc ‖twUA A s * twVB B s / s ^ 9‖ * |s.im| ≤ ‖twUA A s * twVB B s / s ^ 9‖ * |s.im| ^ 3 :=
           mul_le_mul_of_nonneg_left h6 (norm_nonneg _)
       _ ≤ 16 * (c * CA) * (c * CB) := h5
   -- assemble
-  have hG : twG A B Ar Br κ s = twCr A B s + twU A s * twV B s / s ^ 9
+  have hG : twG A B Ar Br κ s = twCr A B s + twUA A s * twVB B s / s ^ 9
       + 29030400 * ((s ^ 7)⁻¹ + twLat s) := by
-    have h2 := twU_mul_twV h hs
+    have h2 := twUA_mul_twVB h hs
     have e7 : (s ^ 7)⁻¹ * s ^ 9 = s ^ 2 := by
       rw [inv_mul_eq_div, div_eq_iff (pow_ne_zero 7 hs0)]; ring
     have e9 : (s ^ 9 * twH Ar Br κ s - 29030400 * s ^ 2) / s ^ 9
@@ -886,7 +886,7 @@ lemma twG_decay (h : TwHyp A B Ar Br κ) :
     ring
   have hF := hCF s hre him
   rw [hG]
-  have tri := norm_add₃_le (a := twCr A B s) (b := twU A s * twV B s / s ^ 9)
+  have tri := norm_add₃_le (a := twCr A B s) (b := twUA A s * twVB B s / s ^ 9)
     (c := 29030400 * ((s ^ 7)⁻¹ + twLat s))
   have e3 : ‖(29030400 : ℂ) * ((s ^ 7)⁻¹ + twLat s)‖ = 29030400 * ‖(s ^ 7)⁻¹ + twLat s‖ := by
     rw [norm_mul]; simp
