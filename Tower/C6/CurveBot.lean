@@ -4,11 +4,11 @@ import Tower.C6.CurveTop
 /-!
 # The Gram rung, step 7 (part 4): the towers, termwise Taylor bounds and the `x`-derivative
 
-With `m = p.1 + 1`, `J = p.2`: `tw a b x Y = Σ m^a (J + x)^b e^{-2πmY(J + x)}` (so `hT k = tw 0 (k - 1)`, `hT_eq_tw`), its termwise
-`x`-derivative `twx`, and the majorant `twU a b x₀ Y = Σ m^a (J + 1)^b e^{-2πmY(J + x₀)}` for `x ∈ [x₀, 1]`, which decays like
+With `m = p.1 + 1`, `J = p.2`: `twr a b x Y = Σ m^a (J + x)^b e^{-2πmY(J + x)}` (so `hT k = twr 0 (k - 1)`, `hT_eq_tw`), its termwise
+`x`-derivative `twrx`, and the majorant `twU a b x₀ Y = Σ m^a (J + 1)^b e^{-2πmY(J + x₀)}` for `x ∈ [x₀, 1]`, which decays like
 `e^{-πx₀Y}` (`twU_le`).  For `x₁, x₂ ∈ [x₀, 1]`:
-`|tw(x₂) - tw(x₁) - (x₂ - x₁) twx(x₁)| ≤ (b + 2πY)² twU_{a+2,b}(x₀, Y) (x₂ - x₁)²` (`tw_taylor`), hence `∂ₓ tw = twx`
-(`hasDerivAt_tw`), and `|twx| ≤ (b + 2πY) twU_{a+1,b}` (`abs_twx_le`).
+`|twr(x₂) - twr(x₁) - (x₂ - x₁) twrx(x₁)| ≤ (b + 2πY)² twU_{a+2,b}(x₀, Y) (x₂ - x₁)²` (`tw_taylor`), hence `∂ₓ twr = twrx`
+(`hasDerivAt_tw`), and `|twrx| ≤ (b + 2πY) twU_{a+1,b}` (`abs_twx_le`).
 -/
 
 namespace Tower.C6
@@ -79,19 +79,18 @@ theorem phi_taylor (b : ℕ) {c J α x0 x1 x2 : ℝ} (hc : 0 ≤ c) (hJ : 0 ≤ 
 
 /-! ### The tower sums -/
 
-/-- `tw a b x Y = Σ m^a (J + x)^b e^{-2πmY(J + x)}`. -/
-noncomputable def tw (a b : ℕ) (x Y : ℝ) : ℝ := ∑' p : ℕ × ℕ, ((p.1 : ℝ) + 1) ^ a * (((p.2 : ℝ) + x) ^ b * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x))))
+/-- `twr a b x Y = Σ m^a (J + x)^b e^{-2πmY(J + x)}`. -/
+noncomputable def twr (a b : ℕ) (x Y : ℝ) : ℝ := ∑' p : ℕ × ℕ, ((p.1 : ℝ) + 1) ^ a * (((p.2 : ℝ) + x) ^ b * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x))))
 
-/-- The termwise `x`-derivative of `tw`. -/
-noncomputable def twx (a b : ℕ) (x Y : ℝ) : ℝ := ∑' p : ℕ × ℕ, ((p.1 : ℝ) + 1) ^ a * (((b : ℝ) * ((p.2 : ℝ) + x) ^ (b - 1) - 2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x) ^ b) * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x))))
+/-- The termwise `x`-derivative of `twr`. -/
+noncomputable def twrx (a b : ℕ) (x Y : ℝ) : ℝ := ∑' p : ℕ × ℕ, ((p.1 : ℝ) + 1) ^ a * (((b : ℝ) * ((p.2 : ℝ) + x) ^ (b - 1) - 2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x) ^ b) * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x))))
 
 /-- The majorant `twU a b x₀ Y = Σ m^a (J + 1)^b e^{-2πmY(J + x₀)}`. -/
 noncomputable def twU (a b : ℕ) (x0 Y : ℝ) : ℝ := ∑' p : ℕ × ℕ, ((p.1 : ℝ) + 1) ^ a * (((p.2 : ℝ) + 1) ^ b * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x0))))
 
-theorem hT_eq_tw (k : ℕ) (x Y : ℝ) : hT k x Y = tw 0 (k - 1) x Y := by
-  unfold hT tw
+theorem hT_eq_tw (k : ℕ) (x Y : ℝ) : hT k x Y = twr 0 (k - 1) x Y := by
+  unfold hT twr
   refine tsum_congr (fun p => ?_)
-  beta_reduce
   have e : 2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + x) * Y = 2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x) := by ring
   rw [e, pow_zero, one_mul]
 
@@ -232,14 +231,14 @@ theorem summable_twx (a b : ℕ) {x0 x Y : ℝ} (hx0 : 0 < x0) (hx : x ∈ Icc x
     (fun p => (Real.norm_eq_abs _).le.trans (twx_term_le a b hx0 hx hY p))
 
 theorem abs_tw_le (a b : ℕ) {x0 x Y : ℝ} (hx0 : 0 < x0) (hx : x ∈ Icc x0 1) (hY : 0 < Y) :
-    |tw a b x Y| ≤ twU a b x0 Y := by
+    |twr a b x Y| ≤ twU a b x0 Y := by
   have h := tsum_of_norm_bounded (summable_twU a b hx0 hY).hasSum
     (fun p => (Real.norm_eq_abs _).le.trans (tw_term_le a b hx0 hx hY p))
   rw [Real.norm_eq_abs] at h
   exact h
 
 theorem abs_twx_le (a b : ℕ) {x0 x Y : ℝ} (hx0 : 0 < x0) (hx : x ∈ Icc x0 1) (hY : 0 < Y) :
-    |twx a b x Y| ≤ ((b : ℝ) + 2 * π * Y) * twU (a + 1) b x0 Y := by
+    |twrx a b x Y| ≤ ((b : ℝ) + 2 * π * Y) * twU (a + 1) b x0 Y := by
   have h := tsum_of_norm_bounded ((summable_twU (a + 1) b hx0 hY).hasSum.mul_left ((b : ℝ) + 2 * π * Y))
     (fun p => (Real.norm_eq_abs _).le.trans (twx_term_le a b hx0 hx hY p))
   rw [Real.norm_eq_abs] at h
@@ -247,11 +246,11 @@ theorem abs_twx_le (a b : ℕ) {x0 x Y : ℝ} (hx0 : 0 < x0) (hx : x ∈ Icc x0 
 
 theorem tw_taylor (a b : ℕ) {x0 x1 x2 Y : ℝ} (hx0 : 0 < x0) (h1 : x1 ∈ Icc x0 1) (h2 : x2 ∈ Icc x0 1)
     (hY : 0 < Y) :
-    |tw a b x2 Y - tw a b x1 Y - (x2 - x1) * twx a b x1 Y|
+    |twr a b x2 Y - twr a b x1 Y - (x2 - x1) * twrx a b x1 Y|
       ≤ ((b : ℝ) + 2 * π * Y) ^ 2 * twU (a + 2) b x0 Y * (x2 - x1) ^ 2 := by
-  have e2 : HasSum (fun p : ℕ × ℕ => ((p.1 : ℝ) + 1) ^ a * (((p.2 : ℝ) + x2) ^ b * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x2))))) (tw a b x2 Y) := (summable_tw a b hx0 h2 hY).hasSum
-  have e1 : HasSum (fun p : ℕ × ℕ => ((p.1 : ℝ) + 1) ^ a * (((p.2 : ℝ) + x1) ^ b * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x1))))) (tw a b x1 Y) := (summable_tw a b hx0 h1 hY).hasSum
-  have hd : HasSum (fun p : ℕ × ℕ => ((p.1 : ℝ) + 1) ^ a * (((b : ℝ) * ((p.2 : ℝ) + x1) ^ (b - 1) - 2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x1) ^ b) * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x1))))) (twx a b x1 Y) := (summable_twx a b hx0 h1 hY).hasSum
+  have e2 : HasSum (fun p : ℕ × ℕ => ((p.1 : ℝ) + 1) ^ a * (((p.2 : ℝ) + x2) ^ b * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x2))))) (twr a b x2 Y) := (summable_tw a b hx0 h2 hY).hasSum
+  have e1 : HasSum (fun p : ℕ × ℕ => ((p.1 : ℝ) + 1) ^ a * (((p.2 : ℝ) + x1) ^ b * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x1))))) (twr a b x1 Y) := (summable_tw a b hx0 h1 hY).hasSum
+  have hd : HasSum (fun p : ℕ × ℕ => ((p.1 : ℝ) + 1) ^ a * (((b : ℝ) * ((p.2 : ℝ) + x1) ^ (b - 1) - 2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x1) ^ b) * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x1))))) (twrx a b x1 Y) := (summable_twx a b hx0 h1 hY).hasSum
   have hsum := (e2.sub e1).sub (hd.mul_left (x2 - x1))
   have hB : HasSum (fun p : ℕ × ℕ => ((b : ℝ) + 2 * π * Y) ^ 2 * (((p.1 : ℝ) + 1) ^ (a + 2) * (((p.2 : ℝ) + 1) ^ b * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x0))))) * (x2 - x1) ^ 2)
       (((b : ℝ) + 2 * π * Y) ^ 2 * twU (a + 2) b x0 Y * (x2 - x1) ^ 2) :=
@@ -259,9 +258,9 @@ theorem tw_taylor (a b : ℕ) {x0 x1 x2 Y : ℝ} (hx0 : 0 < x0) (h1 : x1 ∈ Icc
   refine (Real.norm_eq_abs _).symm.trans_le (hsum.norm_le_of_bounded hB (fun p => ?_))
   exact (Real.norm_eq_abs _).le.trans (tw_term_taylor a b hx0 h1 h2 hY p)
 
-/-- **`∂ₓ tw = twx`** on `0 < x < 1`. -/
+/-- **`∂ₓ twr = twrx`** on `0 < x < 1`. -/
 theorem hasDerivAt_tw (a b : ℕ) {x Y : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hY : 0 < Y) :
-    HasDerivAt (fun x => tw a b x Y) (twx a b x Y) x := by
+    HasDerivAt (fun x => twr a b x Y) (twrx a b x Y) x := by
   have hδ : 0 < min (x / 2) (1 - x) := lt_min (by linarith) (by linarith)
   refine hasDerivAt_of_sq_bound (M := ((b : ℝ) + 2 * π * Y) ^ 2 * twU (a + 2) b (x / 2) Y) hδ (fun s hs => ?_)
   have hs1 : |s - x| < x / 2 := lt_of_lt_of_le hs (min_le_left _ _)

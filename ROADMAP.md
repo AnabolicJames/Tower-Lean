@@ -585,10 +585,10 @@ series: `|lc_{k+1}(x₂, y) - lc_{k+1}(x₁, y) - (x₂ - x₁) dS_k(x₁, y)| �
 with `dC` (`ls_taylor`), with `S_{a,b}(y) = Σ m^a n^b e^{-2πmny} ≤ S_{a,b}(1/2) e^{-πy}` for `y ≥ 1` (`mnS`, `mnS_le`), and
 `|dS_k|, |dC_k| ≤ 2π S_{1,k}` (`abs_dS_le`, `abs_dC_le`).  This is the side at infinity of the letters as `LD` curves; the towers
 (the side at `0`) are next.
-Wave C6-L44 (`Tower/C6/CurveBot.lean`), step 7, part 4: the general tower sums `tw a b x Y = Σ m^a (J + x)^b e^{-2πmY(J + x)}`
-(`hT k = tw 0 (k - 1)`), their termwise `x`-derivative `twx` and the majorant `twU a b x₀ Y` on `x ∈ [x₀, 1]`, which decays like
-`e^{-πx₀Y}` (`twU_le`); `|tw(x₂) - tw(x₁) - (x₂ - x₁) twx(x₁)| ≤ (b + 2πY)² twU_{a+2,b}(x₀, Y) (x₂ - x₁)²` (`tw_taylor`), hence
-`∂ₓ tw = twx` (`hasDerivAt_tw`), and `|twx| ≤ (b + 2πY) twU_{a+1,b}` (`abs_twx_le`).  Next: the `x`-derivative of the σ-map (the
+Wave C6-L44 (`Tower/C6/CurveBot.lean`), step 7, part 4: the general tower sums `twr a b x Y = Σ m^a (J + x)^b e^{-2πmY(J + x)}`
+(`hT k = twr 0 (k - 1)`), their termwise `x`-derivative `twrx` and the majorant `twU a b x₀ Y` on `x ∈ [x₀, 1]`, which decays like
+`e^{-πx₀Y}` (`twU_le`); `|twr(x₂) - twr(x₁) - (x₂ - x₁) twrx(x₁)| ≤ (b + 2πY)² twU_{a+2,b}(x₀, Y) (x₂ - x₁)²` (`tw_taylor`), hence
+`∂ₓ twr = twrx` (`hasDerivAt_tw`), and `|twrx| ≤ (b + 2πY) twU_{a+1,b}` (`abs_twx_le`).  Next: the `x`-derivative of the σ-map (the
 expansion at `0` of `dS`, `dC`) and the letters `lE k (c t)`, `lO k (c t)` as `LD` curves.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
