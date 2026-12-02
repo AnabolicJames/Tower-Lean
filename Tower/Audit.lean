@@ -155,6 +155,7 @@ import Tower.C6.RegBound
 import Tower.C6.RegDeriv
 import Tower.C6.CurveTop
 import Tower.C6.CurveBot
+import Tower.C6.CurveSigma
 
 /-!
 # Axiom audit
@@ -1639,3 +1640,26 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.abs_twx_le
 #print axioms Tower.C6.tw_taylor
 #print axioms Tower.C6.hasDerivAt_tw
+#print axioms Tower.C6.PPB.mono_rate
+#print axioms Tower.C6.PPB.mono_deg
+#print axioms Tower.C6.coeff_abs_le_sum
+#print axioms Tower.C6.IsPP.exists_PPB
+#print axioms Tower.C6.LB.rate_pos
+#print axioms Tower.C6.LB.mono_rate
+#print axioms Tower.C6.LB.mono_deg
+#print axioms Tower.C6.IsLetter.exists_LB
+#print axioms Tower.C6.ppb_zero
+#print axioms Tower.C6.lb_zero
+#print axioms Tower.C6.LD.rate_pos
+#print axioms Tower.C6.LD.mono
+#print axioms Tower.C6.RI3_hasDerivAt'
+#print axioms Tower.C6.ldx_const
+#print axioms Tower.C6.continuous_ew
+#print axioms Tower.C6.continuousOn_dS
+#print axioms Tower.C6.continuousOn_dC
+#print axioms Tower.C6.hasDerivAt_bernoulliFun_div
+#print axioms Tower.C6.hasDerivAt_hT_x
+#print axioms Tower.C6.hasDerivAt_hT_one_sub
+#print axioms Tower.C6.dsigma_even
+#print axioms Tower.C6.dsigma_odd
+#print axioms Tower.C6.ppb_of_bounds
