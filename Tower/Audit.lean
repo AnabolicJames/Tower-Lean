@@ -196,6 +196,7 @@ import Tower.C6.PiDeriv0
 import Tower.C6.DFayInt
 import Tower.C6.ProductPart
 import Tower.C6.WordSplit
+import Tower.C6.FourierMellin
 
 /-!
 # Axiom audit
@@ -2195,3 +2196,17 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.rhoT
 #print axioms Tower.C6.fL_deriv_split
 #print axioms Tower.C6.thmB_struct
+#print axioms Tower.C6.zr
+#print axioms Tower.C6.fS
+#print axioms Tower.C6.fC
+#print axioms Tower.C6.summable_inv_succ_pow
+#print axioms Tower.C6.summable_bdd_div_succ_pow
+#print axioms Tower.C6.integrableOn_pow_mul_exp_neg
+#print axioms Tower.C6.integral_pow_mul_exp_neg
+#print axioms Tower.C6.term_alg
+#print axioms Tower.C6.mellin_gen
+#print axioms Tower.C6.mellin_qc
+#print axioms Tower.C6.mellin_qs
+#print axioms Tower.C6.mellin_qs_pair
+#print axioms Tower.C6.Ifay3_eq
+#print axioms Tower.C6.Ifay5_eq

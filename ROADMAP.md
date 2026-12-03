@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L78).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L79).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -794,6 +794,11 @@ Wave C6-L78 (`Tower/C6/WordSplit.lean`, written by `tools/gen_wordsplit.py`), st
 Lemma R′ into its product part and its single-letter part, `RI2 = (ε_k c_L)/(2π) Π̃(K, bt; L, at) + sw_i t` (`word_1` … `word_37`), hence
 `fL2_split` (`fL2 = Wprod/(2π) + Single`) and **Theorem B′ in structural form**, **`thmB_struct`**: `d/dt (f_L - Ψ̃_H) = ρ̃` on `(0, 1/3)`,
 `ρ̃ = Single + (165888/π) I₃ - (110592/π) I₅` an explicit combination of single-letter integrals `∫ Z^n H_K(x)`, `κ_K(x)` and `M*` of letters.
+
+Wave C6-L79 (`Tower/C6/FourierMellin.lean`), step 14, part 2: Mellin transforms of the single series.  `∫₀^∞ Z^n e^{-cZ} = n!/c^{n+1}`
+(`integral_pow_mul_exp_neg`); **`mellin_gen`**: `∫₀^∞ Z^n Σ_{m,ν} m^a ν^b T(m) e^{-2πmνZ} dZ = n!/(2π)^{n+1} zr(n+1-b) Σ_m T(m)/m^{n+1-a}` for bounded `T`
+(`a + 2, b + 2 ≤ n + 1`; termwise by `integral_tsum_of_summable_integral_norm`), hence `mellin_qc`, `mellin_qs` (Fourier series `fC`, `fS`)
+and the Fay columns in closed form, `Ifay3_eq`, `Ifay5_eq` (`I_j = (j+1)!/(2π)^{j+2} ζ(j+1) · 2 (S₂(3t) + S₂(2t))`).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
