@@ -183,6 +183,7 @@ import Tower.C6.PiDeriv
 import Tower.C6.T1Terms
 import Tower.C6.T1Sums
 import Tower.C6.T1Tonelli
+import Tower.C6.S2Letter
 
 /-!
 # Axiom audit
@@ -1991,3 +1992,19 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.t1Maj_le
 #print axioms Tower.C6.summable_integral_abs_t1Phi
 #print axioms Tower.C6.tonelli_T1
+#print axioms Tower.C6.SBs_eq_ew
+#print axioms Tower.C6.abs_SBs_term_le
+#print axioms Tower.C6.summable_SBs_term
+#print axioms Tower.C6.sbs_alg
+#print axioms Tower.C6.hasDerivAt_SBs
+#print axioms Tower.C6.SBd_of_odd
+#print axioms Tower.C6.SBd_of_even
+#print axioms Tower.C6.tendsto_SBs_atTop
+#print axioms Tower.C6.hasCTtop_lin
+#print axioms Tower.C6.hasCTtop_SBs
+#print axioms Tower.C6.pi_alg
+#print axioms Tower.C6.pi_alg'
+#print axioms Tower.C6.rp_lE_SBs
+#print axioms Tower.C6.rp_lO_SBs
+#print axioms Tower.C6.RF_lE
+#print axioms Tower.C6.RF_lO
