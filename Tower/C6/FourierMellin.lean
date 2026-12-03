@@ -68,7 +68,6 @@ theorem term_alg (a b n : ℕ) (ha : a ≤ n + 1) (hb : b ≤ n + 1) {u v w T N 
   have h3 := hw.ne'
   rw [mul_pow, mul_pow, hu', hv']
   field_simp
-  ring
 
 /-- **Termwise Mellin transform** of a double series with a bounded coefficient. -/
 theorem mellin_gen (a b n : ℕ) (ha : a + 2 ≤ n + 1) (hb : b + 2 ≤ n + 1) {T : ℕ → ℝ} {C : ℝ}
@@ -209,7 +208,7 @@ theorem mellin_qs_pair (j n : ℕ) (hj : j + 2 ≤ n + 1) (hn : 3 ≤ n + 1) (x1
           + 2 * (((p.1 : ℝ) + 1) ^ j * ((p.2 : ℝ) + 1) ^ 1 * Real.sin (2 * π * ((p.1 : ℝ) + 1) * x2) * ew Z p) := by
       intro p
       ring
-    rw [tsum_congr e, tsum_add (hs1.mul_left 2) (hs2.mul_left 2), tsum_mul_left, tsum_mul_left]
+    rw [tsum_congr e, Summable.tsum_add (hs1.mul_left 2) (hs2.mul_left 2), tsum_mul_left, tsum_mul_left]
     unfold qs
     ring
   have hS1 := summable_bdd_div_succ_pow (s := n + 1 - j) (by omega)
@@ -225,7 +224,7 @@ theorem mellin_qs_pair (j n : ℕ) (hj : j + 2 ≤ n + 1) (hn : 3 ≤ n + 1) (x1
           + 2 * (Real.sin (2 * π * ((m : ℝ) + 1) * x2) / ((m : ℝ) + 1) ^ (n + 1 - j)) := by
       intro m
       ring
-    rw [tsum_congr e, tsum_add (hS1.mul_left 2) (hS2.mul_left 2), tsum_mul_left, tsum_mul_left]
+    rw [tsum_congr e, Summable.tsum_add (hS1.mul_left 2) (hS2.mul_left 2), tsum_mul_left, tsum_mul_left]
     rfl
   rw [hL, h, hR, show n + 1 - 1 = n by omega]
 
