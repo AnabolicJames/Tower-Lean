@@ -182,8 +182,8 @@ theorem abs_mul_axS_le {j : ℕ} (hj : 2 ≤ j) {u : ℝ} (hu : 1 ≤ u) :
 theorem integrableOn_inv_sq_Ioi_one : IntegrableOn (fun u : ℝ => (u ^ 2)⁻¹) (Ioi 1) := by
   have h := integrableOn_Ioi_one_zpow (m := -2) (by norm_num)
   refine h.congr_fun (fun u _ => ?_) measurableSet_Ioi
-  rw [zpow_neg]
-  norm_cast
+  show u ^ (-2 : ℤ) = (u ^ 2)⁻¹
+  rw [show (-2 : ℤ) = -((2 : ℕ) : ℤ) by norm_num, zpow_neg, zpow_natCast]
 
 /-- `u axS k u` is integrable on `(0, ∞)` for `k ≥ 3`. -/
 theorem integrableOn_mul_axS {k : ℕ} (hk : 3 ≤ k) : IntegrableOn (fun u => u * axS k u) (Ioi 0) := by
