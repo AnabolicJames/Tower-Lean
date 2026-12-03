@@ -391,6 +391,35 @@ Every compile is a CI run.  What has cost a run so far, so that it does not cost
   `12 / (5 * π ^ 5)` to the same atom); two `Tendsto` hypotheses about the same lambda give the
   equality of their limits by `tendsto_nhds_unique` with no further unfolding.
 
+## Five steps: rung A
+
+Wave RV5-A (`Tower/RV5/`, sixteen files: `Defs.lean` by hand, the other fifteen written by `tools/gen_rv5.py` from the
+six-step files, with the declarations of `tools/rv5_replace/` taken verbatim). **`Tower.RV5.mu5_eq_bessel`**:
+`m(1 + x₁ + x₂ + x₃ + x₄) = (42/π⁴) ∫₀^∞ I₀(t) I₁(t) K₀(t)⁵ dt`, with no hypotheses; in the form of the ladder,
+`Tower.RV5.rungA : μ₅ = (30/π⁴) R₅,₁` with `R₅,₁ = FP ∫ I₀ K₀⁴ dt/t = (7/5) ∫₀^∞ I₀ I₁ K₀⁵ dt`. This is rung A of the
+six-step ladder with one step fewer, and nothing more: no statement about `L(f, 4)` is made or used.
+
+* The generator selects in each six-step file the declarations that depend on the number of steps (seed tokens, then
+  closure under use), rewrites them (`Fin 5 → Fin 4`, `J₀⁶ → J₀⁵`, `I₀² I₁ K₀⁵ → I₀ I₁ K₀⁵`, the first index of the
+  Mellin transforms `M_{a,b}` lowered by one, `8/5 → 7/5`, `48 → 42`) and uses everything else from `Tower.RV6`
+  through a selective `open`. 145 declarations are restated; none of `TrigA2` and `PoleM` (sub-rung A2T is the same
+  statement for five and six steps, because the three poles are the same).
+* Written by hand, because substitution does not give it:
+  - the odd power: `J₀⁵` has no sign, so the bounds are `|J₀⁵| ≤ J₀²` and `|J₀⁵| ≤ 1`, and the Mellin transform of
+    `J₀⁵` is shown to exist for `0 < s < 2` only (decay `t⁻²` from the energy bound), which is all that the limit
+    `s → 0+` needs;
+  - the pole of the moment with no factor `I₀`: `mellK_sub_pole_bounded` for `M₀,₅`, from the algebraic core
+    `core_sub_pow_le` of `PoleM` with `I = 1`;
+  - the rotation polynomial `G₅(J, H) = (3/8) H⁵ - (15/8) J H⁴ + (5/2) J² H³`, with `Re G₅(J, H) = J⁵` for real
+    `J = Re H`; `J · G₅` is the six-step polynomial, so the two `linear_combination` certificates are those of
+    `GPoly` divided by `J`;
+  - `I₀² K₀³ (e^u) ≤ κ e^{-3u}` in place of `(I₀ K₀)³ ≤ t⁻³`.
+* The rotation formula, for `0 < s < 1`:
+  `N(s) = (12/π⁵) sin(πs/2) M₀,₅(s) - (30/π⁴) cos(πs/2) M₁,₄(s) - (20/π³) sin(πs/2) M₂,₃(s)`, with
+  `M₁,₄ = (7/5) P + (s/5) M₂,₅` (the Wronskian) and the poles `120/s⁶`, `6/s⁴`, `120/s⁶`.
+* Every step was checked numerically from the definitions before it was stated.
+* To regenerate: `python3 tools/gen_rv5.py . .` from the root of the repository.
+
 ---
 
 # Roadmap, part 2: Broadhurst's Conjecture 6
