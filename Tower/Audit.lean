@@ -206,6 +206,7 @@ import Tower.C6.AxisMellin
 import Tower.C6.MstarOddTwo
 import Tower.C6.WordClosed
 import Tower.C6.RhoClosed
+import Tower.C6.LogMellin
 
 /-!
 # Axiom audit
@@ -2461,3 +2462,9 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.bernoulli_six_real
 #print axioms Tower.C6.Single_closed
 #print axioms Tower.C6.rhoT_closed
+#print axioms Tower.C6.hasDerivAt_mellinHq
+#print axioms Tower.C6.IH_3_3
+#print axioms Tower.C6.hasDerivAt_fS_two
+#print axioms Tower.C6.hasDerivAt_fS_two'
+#print axioms Tower.C6.Mlg4_eq
+#print axioms Tower.C6.rhoT_closed2
