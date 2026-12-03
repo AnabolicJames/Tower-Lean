@@ -195,6 +195,7 @@ import Tower.C6.DFay
 import Tower.C6.PiDeriv0
 import Tower.C6.DFayInt
 import Tower.C6.ProductPart
+import Tower.C6.WordSplit
 
 /-!
 # Axiom audit
@@ -2147,3 +2148,50 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.hasDerivAt_PsiH
 #print axioms Tower.C6.product_match
 #print axioms Tower.C6.product_part
+#print axioms Tower.C6.cL_two
+#print axioms Tower.C6.cL_three
+#print axioms Tower.C6.cL_four
+#print axioms Tower.C6.cL_five
+#print axioms Tower.C6.cL_six
+#print axioms Tower.C6.word_1
+#print axioms Tower.C6.word_2
+#print axioms Tower.C6.word_3
+#print axioms Tower.C6.word_4
+#print axioms Tower.C6.word_5
+#print axioms Tower.C6.word_6
+#print axioms Tower.C6.word_7
+#print axioms Tower.C6.word_8
+#print axioms Tower.C6.word_9
+#print axioms Tower.C6.word_10
+#print axioms Tower.C6.word_11
+#print axioms Tower.C6.word_12
+#print axioms Tower.C6.word_13
+#print axioms Tower.C6.word_14
+#print axioms Tower.C6.word_15
+#print axioms Tower.C6.word_16
+#print axioms Tower.C6.word_17
+#print axioms Tower.C6.word_18
+#print axioms Tower.C6.word_19
+#print axioms Tower.C6.word_20
+#print axioms Tower.C6.word_21
+#print axioms Tower.C6.word_22
+#print axioms Tower.C6.word_23
+#print axioms Tower.C6.word_24
+#print axioms Tower.C6.word_25
+#print axioms Tower.C6.word_26
+#print axioms Tower.C6.word_27
+#print axioms Tower.C6.word_28
+#print axioms Tower.C6.word_29
+#print axioms Tower.C6.word_30
+#print axioms Tower.C6.word_31
+#print axioms Tower.C6.word_32
+#print axioms Tower.C6.word_33
+#print axioms Tower.C6.word_34
+#print axioms Tower.C6.word_35
+#print axioms Tower.C6.word_36
+#print axioms Tower.C6.word_37
+#print axioms Tower.C6.Single
+#print axioms Tower.C6.fL2_split
+#print axioms Tower.C6.rhoT
+#print axioms Tower.C6.fL_deriv_split
+#print axioms Tower.C6.thmB_struct

@@ -208,4 +208,5 @@ import Tower.C6.DFay
 import Tower.C6.PiDeriv0
 import Tower.C6.DFayInt
 import Tower.C6.ProductPart
+import Tower.C6.WordSplit
 import Tower.Audit
