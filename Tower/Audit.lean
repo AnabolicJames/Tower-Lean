@@ -171,6 +171,8 @@ import Tower.C6.FayLam
 import Tower.C6.GeomPow
 import Tower.C6.LetterRows
 import Tower.C6.LamLetters
+import Tower.C6.LetterParity
+import Tower.C6.FayGroups
 
 /-!
 # Axiom audit
@@ -1815,3 +1817,19 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.BS_cFd_unit
 #print axioms Tower.C6.half_add_eC
 #print axioms Tower.C6.LamC_one_eq
+#print axioms Tower.C6.lc_neg
+#print axioms Tower.C6.ls_neg
+#print axioms Tower.C6.ls_zero
+#print axioms Tower.C6.lE_neg
+#print axioms Tower.C6.lO_neg
+#print axioms Tower.C6.lO_zero
+#print axioms Tower.C6.cot_pi_neg
+#print axioms Tower.C6.eC_re
+#print axioms Tower.C6.eC_ne_one_of_abs
+#print axioms Tower.C6.eC_ne_one
+#print axioms Tower.C6.eC_neg_ne_one
+#print axioms Tower.C6.fayGroup_w4
+#print axioms Tower.C6.fayGroup_w5
+#print axioms Tower.C6.fayGroup_w6a
+#print axioms Tower.C6.fayGroup_w6b
+#print axioms Tower.C6.fayGroup_w6c

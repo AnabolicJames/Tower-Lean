@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L57).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L58).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -639,6 +639,18 @@ reflection `p_k(1-u) = (-1)^k p_k(u)`), hence **`LamC_two`, `LamC_four`, `LamC_s
 (`BS_cFd_unit`) and `1/2 + e(x)/(1 - e(x)) = (i/2) cot(πx)` (`half_add_eC`): **`LamC_one_eq`**:
 `LamC 1 q x = -i (lO 1 x y - cot(πx)/2)` for `e(x) ≠ 1`.  Next: the five product identities of the groups of `fLd`
 between the real letters (generated from the certificates), then the regrouped derivative of `fL`.
+
+Wave C6-L58 (`Tower/C6/LetterParity.lean`, `Tower/C6/FayGroups.lean`, the latter written by `tools/gen_fay_groups.py`),
+step 9, part 8: the product identities of the groups of `fLd`.  Parity of the letters (`lE_neg`, `lO_neg`, `lO_zero`,
+`cot_pi_neg`) and `eC_ne_one`, `eC_neg_ne_one` (`e(±x) ≠ 1` for `0 < x < 1`).  The products of a primitive with a letter
+in `fLd` collect into fifteen groups (by the fixed last or first letter of the two-letter word); five vanish identically
+and the other ten fall into five classes up to a factor.  With `X_1(p) = lO 1 (pt) - cone (pt)`, `X_k(p) = lE k (pt)`
+(`k` even), `X_k(p) = lO k (pt)` (`k` odd), for `0 < t < 1/3` and `y > 0`: **`fayGroup_w4`** (2 products of weight 4
+`=` letters `lE 4` at `0, 3t`), **`fayGroup_w5`** (15 products `=` letters `lO 5` at `t, 2t, 3t`), **`fayGroup_w6a`**
+(3 products `=` `lE 6` at `0, 3t`), **`fayGroup_w6b`** (15 products `=` `lE 6` at `0, t, 2t, 3t`), **`fayGroup_w6c`**
+(16 products `= 0`).  Each is a rational combination of instances of `fayL_i_j` at `(p₁t, p₂t)` and `fayLreg_i_j` at
+`(pt, -pt)`, found by exact elimination and checked symbolically by the generator, with the limits `LamC` replaced by
+the letters.  Next: the regrouped derivative of `fL` (two-letter words in line letters only).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
