@@ -82,18 +82,6 @@ theorem hasSum_fS_odd {i : ℕ} (hi : 1 ≤ i) {x : ℝ} (hx0 : 0 ≤ x) (hx1 : 
 
 /-! ### The rows of an odd letter -/
 
-theorem summable_ls_term (k : ℕ) (x : ℝ) {y : ℝ} (hy : 0 < y) :
-    Summable (fun p : ℕ × ℕ => ((p.2 : ℝ) + 1) ^ (k - 1) * Real.sin (2 * π * ((p.1 : ℝ) + 1) * x) * ew y p) := by
-  refine Summable.of_norm_bounded (summable_absTerm k hy) (fun p => ?_)
-  have h1 : 0 ≤ ((p.2 : ℝ) + 1) ^ (k - 1) := by positivity
-  have h2 : 0 < ew y p := ew_pos y p
-  rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg h1, abs_of_pos h2]
-  have hs := Real.abs_sin_le_one (2 * π * ((p.1 : ℝ) + 1) * x)
-  calc ((p.2 : ℝ) + 1) ^ (k - 1) * |Real.sin (2 * π * ((p.1 : ℝ) + 1) * x)| * ew y p
-      ≤ ((p.2 : ℝ) + 1) ^ (k - 1) * 1 * ew y p := by
-        apply mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hs h1) h2.le
-    _ = ((p.2 : ℝ) + 1) ^ (k - 1) * ew y p := by ring
-
 theorem ls_row (k : ℕ) (x y : ℝ) (m : ℕ) :
     ∑' n : ℕ, ((n : ℝ) + 1) ^ (k - 1) * Real.sin (2 * π * ((m : ℝ) + 1) * x) * ew y (m, n)
       = Real.sin (2 * π * ((m : ℝ) + 1) * x) * PhiS (k - 1) (2 * π * ((m : ℝ) + 1) * y) := by
@@ -110,12 +98,12 @@ theorem ls_row (k : ℕ) (x y : ℝ) (m : ℕ) :
 theorem ls_eq_rows (k : ℕ) (x : ℝ) {y : ℝ} (hy : 0 < y) :
     ls k x y = ∑' m : ℕ, Real.sin (2 * π * ((m : ℝ) + 1) * x) * PhiS (k - 1) (2 * π * ((m : ℝ) + 1) * y) := by
   unfold ls
-  rw [(summable_ls_term k x hy).tsum_prod]
+  rw [(summable_ls_term (k - 1) hy x).tsum_prod]
   exact tsum_congr (fun m => ls_row k x y m)
 
 theorem summable_rows (k : ℕ) (x : ℝ) {y : ℝ} (hy : 0 < y) :
     Summable (fun m : ℕ => Real.sin (2 * π * ((m : ℝ) + 1) * x) * PhiS (k - 1) (2 * π * ((m : ℝ) + 1) * y)) := by
-  have h := (summable_ls_term k x hy).prod
+  have h := (summable_ls_term (k - 1) hy x).prod
   refine h.congr (fun m => ?_)
   exact ls_row k x y m
 
@@ -154,8 +142,10 @@ theorem lO_rem_rows {i : ℕ} (hi : 1 ≤ i) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 
         = fun m : ℕ => ((2 * i).factorial : ℝ) / (2 * π * y) ^ (2 * i + 1)
           * (Real.sin (2 * π * ((m : ℝ) + 1) * x) / ((m : ℝ) + 1) ^ (2 * i + 1)) := by
       funext m
+      have hm : (m : ℝ) + 1 ≠ 0 := by positivity
+      have hy' : y ≠ 0 := hy.ne'
       rw [show 2 * π * ((m : ℝ) + 1) * y = (2 * π * y) * ((m : ℝ) + 1) by ring, mul_pow]
-      ring
+      first | (field_simp; done) | (field_simp; ring)
     rw [ef]
     exact hB
   -- the `axS` part
@@ -187,9 +177,16 @@ theorem lO_rem_rows {i : ℕ} (hi : 1 ≤ i) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 
   have hfac : ((2 * i).factorial : ℝ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos _).ne'
   have hk : ((2 * i + 1 : ℕ) : ℝ) ≠ 0 := by positivity
   have hpow : (-1 : ℝ) ^ (i + 1) = -(-1) ^ i := by rw [pow_succ]; ring
-  rw [hpow]
-  field_simp
-  ring
+  have key : ((2 * i).factorial : ℝ) / (2 * π * y) ^ (2 * i + 1)
+      * ((-1) ^ (i + 1) * (2 * π) ^ (2 * i + 1) / 2 / (((2 * i + 1 : ℕ) : ℝ) * ((2 * i).factorial : ℝ))
+        * bernoulliFun (2 * i + 1) x)
+      = -((-1) ^ i * (bernoulliFun (2 * i + 1) x / ((2 * i + 1 : ℕ) : ℝ)) * y⁻¹ ^ (2 * i + 1)) / 2 := by
+    rw [hpow, mul_pow (2 * π) y (2 * i + 1), inv_pow]
+    have hpy : y ^ (2 * i + 1) ≠ 0 := pow_ne_zero _ hy'
+    have hpp : (2 * π) ^ (2 * i + 1) ≠ 0 := by positivity
+    field_simp
+    ring
+  linear_combination (-2) * key
 
 /-! ### The integral of a row -/
 
@@ -213,10 +210,11 @@ theorem integral_mul_scale (g : ℝ → ℝ) {c : ℝ} (hc : 0 < c) :
 theorem integrableOn_mul_scale {g : ℝ → ℝ} (hg : IntegrableOn (fun u => u * g u) (Ioi 0)) {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun y => y * g (c * y)) (Ioi 0) := by
   have h := (integrableOn_Ioi_comp_mul_left_iff (fun u => u * g u) 0 hc).mpr (by rwa [mul_zero])
-  have h2 := h.const_mul c⁻¹
-  refine h2.congr_fun (fun y _ => ?_) measurableSet_Ioi
+  have h2 : IntegrableOn (fun y => c⁻¹ * ((c * y) * g (c * y))) (Ioi 0) := h.const_mul c⁻¹
+  refine IntegrableOn.congr_fun h2 (fun y _ => ?_) measurableSet_Ioi
   have hc' : c ≠ 0 := hc.ne'
-  first | (field_simp; done) | (field_simp; ring)
+  show c⁻¹ * ((c * y) * g (c * y)) = y * g (c * y)
+  rw [← mul_assoc, ← mul_assoc, inv_mul_cancel₀ hc', one_mul]
 
 /-- **`M*` of an odd letter at `w = 2`.** -/
 theorem Mstar_lO_two {i : ℕ} (hi : 1 ≤ i) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
@@ -316,8 +314,7 @@ theorem Mstar_lO_three_two {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) : Mstar (lO 3 x
   refine tsum_congr (fun m => ?_)
   have hm : (0 : ℝ) < (m : ℝ) + 1 := by positivity
   have hpi : (0 : ℝ) < π := Real.pi_pos
-  field_simp
-  ring
+  first | (field_simp; done) | (field_simp; ring)
 
 /-- **`M*(lO 5 x, 2) = 0`.** -/
 theorem Mstar_lO_five_two {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) : Mstar (lO 5 x) 2 = 0 := by

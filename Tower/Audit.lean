@@ -2298,7 +2298,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.integral_mul_axS_five
 #print axioms Tower.C6.Mstar_sigmaZ
 #print axioms Tower.C6.hasSum_fS_odd
-#print axioms Tower.C6.summable_ls_term
 #print axioms Tower.C6.ls_row
 #print axioms Tower.C6.ls_eq_rows
 #print axioms Tower.C6.summable_rows
