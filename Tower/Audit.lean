@@ -202,6 +202,7 @@ import Tower.C6.MstarSigma
 import Tower.C6.MstarOdd0
 import Tower.C6.MstarLevel1
 import Tower.C6.AxisLipschitz
+import Tower.C6.AxisMellin
 
 /-!
 # Axiom audit
@@ -2276,3 +2277,19 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.hasDerivAt_factorial_div_pow
 #print axioms Tower.C6.lipschitz_axis
 #print axioms Tower.C6.abs_axS_le
+#print axioms Tower.C6.PhiS_le
+#print axioms Tower.C6.PhiS_nonneg
+#print axioms Tower.C6.axS_succ_eq
+#print axioms Tower.C6.abs_axS_succ_le
+#print axioms Tower.C6.tendsto_exp_half
+#print axioms Tower.C6.tendsto_mul_exp_half
+#print axioms Tower.C6.tendsto_one_div_pow
+#print axioms Tower.C6.tendsto_axS_one
+#print axioms Tower.C6.tendsto_axS_succ
+#print axioms Tower.C6.axS_one_zero
+#print axioms Tower.C6.axT_three_zero
+#print axioms Tower.C6.axS_three_zero
+#print axioms Tower.C6.continuous_axS
+#print axioms Tower.C6.integrableOn_mul_axS
+#print axioms Tower.C6.integral_mul_axS_three
+#print axioms Tower.C6.integral_mul_axS_five
