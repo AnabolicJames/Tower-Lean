@@ -180,7 +180,7 @@ theorem mellin_hT_pair (l r : ℕ) (hl : 1 ≤ l) (hr : 1 ≤ r) {x1 x2 : ℝ} (
           ≤ ‖Z ^ n * (((p.2 : ℝ) + x1) ^ (l - 1) * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + x1) * Z)))‖
             + ‖σ * (Z ^ n * (((p.2 : ℝ) + x2) ^ (l - 1) * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + x2) * Z))))‖ :=
             norm_add_le _ _
-        _ = _ := by rw [norm_mul, Real.norm_eq_abs σ]
+        _ = _ := by rw [norm_mul σ, Real.norm_eq_abs σ]
     have hnorm : ∀ x : ℝ, 0 < x → ∫ Z in Ioi (0 : ℝ), ‖Z ^ n * (((p.2 : ℝ) + x) ^ (l - 1)
         * Real.exp (-(2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + x) * Z)))‖
         = ((p.2 : ℝ) + x) ^ (l - 1) * ((n.factorial : ℝ) / (2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + x)) ^ (n + 1)) := by
