@@ -1910,6 +1910,7 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.kapP_one
 #print axioms Tower.C6.kapP_succ_succ
 #print axioms Tower.C6.kap_one
+#print axioms Tower.C6.kap_succ_succ
 #print axioms Tower.C6.hasDerivAt_kap
 #print axioms Tower.C6.twrx_zero
 #print axioms Tower.C6.hasDerivAt_GTw

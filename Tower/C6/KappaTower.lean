@@ -55,17 +55,11 @@ noncomputable def kapP : ℕ → Polynomial ℝ
   | (K + 2) =>
     Polynomial.C (sK (K + 1) * (-1 / 2)) * (1 + Polynomial.X ^ 2) * Polynomial.derivative (kapP (K + 1))
 
-theorem kapP_one : kapP 1 = Polynomial.C (1 / 2) * Polynomial.X := by
-  first
-    | rfl
-    | rw [kapP]
+theorem kapP_one : kapP 1 = Polynomial.C (1 / 2) * Polynomial.X := rfl
 
 theorem kapP_succ_succ (K : ℕ) : kapP (K + 1 + 1)
     = Polynomial.C (sK (K + 1) * (-1 / 2)) * (1 + Polynomial.X ^ 2) * Polynomial.derivative (kapP (K + 1)) := by
-  show kapP (K + 2) = _
-  first
-    | rfl
-    | rw [kapP]
+  rfl
 
 /-- `κ_K(x) = (kapP K)(cot(πx))`. -/
 noncomputable def kap (K : ℕ) (x : ℝ) : ℝ := (kapP K).eval (Real.cot (π * x))
@@ -76,6 +70,19 @@ theorem kap_one (x : ℝ) : kap 1 x = Real.cot (π * x) / 2 := by
   simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
   ring
 
+/-- The recursion of `κ_K` in evaluated form. -/
+theorem kap_succ_succ (j : ℕ) (x : ℝ) :
+    kap (j + 1 + 1) x = sK (j + 1) * (-1 / 2) * (1 + Real.cot (π * x) ^ 2)
+      * Polynomial.eval (Real.cot (π * x)) (Polynomial.derivative (kapP (j + 1))) := by
+  have h : kap (j + 1 + 1) x = Polynomial.eval (Real.cot (π * x))
+      (Polynomial.C (sK (j + 1) * (-1 / 2)) * (1 + Polynomial.X ^ 2)
+        * Polynomial.derivative (kapP (j + 1))) :=
+    congrArg (Polynomial.eval (Real.cot (π * x))) (kapP_succ_succ j)
+  rw [h]
+  simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_add, Polynomial.eval_one,
+    Polynomial.eval_pow, Polynomial.eval_X] <;> ring
+
+set_option maxHeartbeats 800000 in
 /-- **`∂ₓ κ_K = sK K · 2π · κ_{K+1}`** (`K = j + 1`), where `sin(πx) ≠ 0`. -/
 theorem hasDerivAt_kap (j : ℕ) {x : ℝ} (hx : Real.sin (π * x) ≠ 0) :
     HasDerivAt (fun x => kap (j + 1) x) (sK (j + 1) * (2 * π) * kap (j + 1 + 1) x) x := by
@@ -83,14 +90,10 @@ theorem hasDerivAt_kap (j : ℕ) {x : ℝ} (hx : Real.sin (π * x) ≠ 0) :
   have hp := (kapP (j + 1)).hasDerivAt (Real.cot (π * x))
   have h := hp.comp x hc
   have hs2 := sK_mul_self (j + 1)
-  have h' : HasDerivAt (fun x => kap (j + 1) x)
-      (Polynomial.eval (Real.cot (π * x)) (Polynomial.derivative (kapP (j + 1)))
-        * (-π * (1 + Real.cot (π * x) ^ 2))) x := h
-  refine h'.congr_deriv ?_
-  unfold kap
-  rw [kapP_succ_succ]
-  simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_add, Polynomial.eval_one,
-    Polynomial.eval_pow, Polynomial.eval_X]
+  -- the value of the derivative is matched by `linear_combination` (atoms up to reducible
+  -- defeq), not by a unification through `Polynomial.derivative` under two instance paths
+  refine h.congr_deriv ?_
+  rw [kap_succ_succ]
   linear_combination (π * (1 + Real.cot (π * x) ^ 2)
     * Polynomial.eval (Real.cot (π * x)) (Polynomial.derivative (kapP (j + 1)))) * hs2
 
@@ -157,16 +160,10 @@ noncomputable def cL : ℕ → ℝ
   | 1 => 1
   | (L + 2) => -sK (L + 1) * cL (L + 1)
 
-theorem cL_one : cL 1 = 1 := by
-  first
-    | rfl
-    | rw [cL]
+theorem cL_one : cL 1 = 1 := rfl
 
 theorem cL_succ_succ (L : ℕ) : cL (L + 1 + 1) = -sK (L + 1) * cL (L + 1) := by
-  show cL (L + 2) = _
-  first
-    | rfl
-    | rw [cL]
+  rfl
 
 theorem cL_mul_self (L : ℕ) : cL (L + 1) * cL (L + 1) = 1 := by
   induction L with
