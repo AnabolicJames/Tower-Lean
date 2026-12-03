@@ -185,6 +185,7 @@ import Tower.C6.T1Sums
 import Tower.C6.T1Tonelli
 import Tower.C6.S2Letter
 import Tower.C6.LemmaI1
+import Tower.C6.LemmaI2
 
 /-!
 # Axiom audit
@@ -2025,3 +2026,12 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.I1_core
 #print axioms Tower.C6.I1_consts
 #print axioms Tower.C6.RI2_eq_T1
+#print axioms Tower.C6.isPP_rp_C
+#print axioms Tower.C6.i2_hasDerivAt_Ar
+#print axioms Tower.C6.i2_hasDerivAt_top
+#print axioms Tower.C6.i2_hasDerivAt_bot
+#print axioms Tower.C6.i2_tendsto_top
+#print axioms Tower.C6.i2_tendsto_bot
+#print axioms Tower.C6.i2_top
+#print axioms Tower.C6.i2_bot
+#print axioms Tower.C6.MsAB_rp_ibp

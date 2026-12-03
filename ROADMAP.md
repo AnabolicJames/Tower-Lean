@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L68).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L69).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -739,6 +739,13 @@ at `0` (`k ≥ 2`) and `bf` at `∞`, and `g` has `A_g(1/y)` at `0` (no constant
 integrals are matched on `(0, 1]` and `(1, ∞)` by two pointwise identities (`I1_core`), and the polar constants cancel
 identically (`I1_consts`: `polZero_shift` moves the pole of `cf X^k A_r` at `1` to the pole of `A_r` at `1 - k`, and the two
 `(2-k)`-poles cancel).
+
+Wave C6-L69 (`Tower/C6/LemmaI2.lean`), step 11, part 6: **`MsAB_rp_ibp`** ((I2) integrated by parts): for `g` as above, `r = rp g`
+(`A_r = intA A_g + C cz`, `B_r = C(-cg) X`) and every integer `w ≤ 0`,
+`w MsAB r A_r B_r w = MsAB g A_g (C cg) (w+1) + polInf (C cg) (w+1) - polZero A_g (w+1) - cg - A_r(1) - w polInf B_r w + w polZero A_r w`,
+by the fundamental theorem of calculus for `Φ = (r + cg y) y^w` on `(1, ∞)` (`integral_Ioi_of_hasDerivAt_of_tendsto`) and
+`Ψ = (r - A_r(1/y)) y^w` on `(0, 1]` (`integral_eq_sub_of_hasDerivAt_of_tendsto`), with the limits from the exponential
+remainders of `IsPP`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

@@ -198,4 +198,5 @@ import Tower.C6.T1Sums
 import Tower.C6.T1Tonelli
 import Tower.C6.S2Letter
 import Tower.C6.LemmaI1
+import Tower.C6.LemmaI2
 import Tower.Audit
