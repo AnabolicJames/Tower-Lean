@@ -509,6 +509,21 @@ Wave RV5-Q2 (`Tower/RV5/Tw5Zeta.lean`, `Tw5Lat4.lean` and `Tw5Lat2.lean` written
 * Checked numerically from the definitions first: both Casoratian identities at `s = 0.7` (23 and 24 digits), the
   two constant terms, `detM5` and the sum rule by quadrature (40 digits).
 
+### Five steps: `L(f, 4)` and the conjecture as a statement
+
+Wave RV5-L (`Tower/RV5/LF.lean`). `f = (η(3τ)η(5τ))³ + (η(τ)η(15τ))³`, weight 3, level 15.
+
+* The definition. `fCoef N = ∑_{3x²+5y²=8N} χ(x)χ(y)xy + ∑_{x²+15y²=8N} χ(x)χ(y)xy` (`χ` the character mod 4), which is
+  the coefficient of `q^N` in `f` by Jacobi's identity for `η³`; `Lf4 = ∑_{N ≥ 1} fCoef N / N⁴`. Jacobi's identity is
+  NOT proved here: the definition is the theta form. Proved about it: `fCoef 1..6 = 1, 1, -3, -3, 5, -3` (kernel
+  `decide`), the range of summation is complete (`theta_range`), `|fCoef N| ≤ 16N(N+1)` (`abs_fCoef_le`), and the
+  series converges (`summable_Lf4`). Checked outside Lean: equality with the eta quotient for `N ≤ 300` (exact), and
+  the partial sum to `N = 20000` against a 31-digit value of `L(f, 4)` (difference `4.9e-13`).
+* The statements, as propositions and NOT as theorems: `RV5Conj : μ₅ = 6(√15/(2π))⁵ Lf4` (Rodriguez Villegas) and
+  `BM101 : detN5 = (45/(8π²)) Lf4` (Broadhurst, arXiv:1604.03057, (101)). Both are open.
+* Theorems, no hypotheses: **`rv5_iff_bm101`**: `RV5Conj ↔ BM101`; **`rv5_iff_bessel`**:
+  `RV5Conj ↔ ∫₀^∞ I₀I₁K₀⁵ dt = (225√15/(224π)) Lf4`; **`rv5_iff_r51`**: `RV5Conj ↔ R₅,₁ = (45√15/(32π)) Lf4`.
+
 ---
 
 # Roadmap, part 2: Broadhurst's Conjecture 6

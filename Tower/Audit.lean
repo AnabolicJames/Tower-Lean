@@ -140,6 +140,7 @@ import Tower.RV5.Tw5Lat2
 import Tower.RV5.Tw5Max11
 import Tower.RV5.Tw5Max22
 import Tower.RV5.Tw5Quad2
+import Tower.RV5.LF
 import Tower.C6.Defs
 import Tower.C6.Ladder
 import Tower.C6.TwCas8
@@ -987,6 +988,28 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.RV5.rv5_iff_det
 #print axioms Tower.RV5.detM5
 #print axioms Tower.RV5.detM5_eq
+#print axioms Tower.RV5.chi4
+#print axioms Tower.RV5.thetaCoef
+#print axioms Tower.RV5.fCoef
+#print axioms Tower.RV5.fCoef_one
+#print axioms Tower.RV5.fCoef_two
+#print axioms Tower.RV5.fCoef_three
+#print axioms Tower.RV5.fCoef_four
+#print axioms Tower.RV5.fCoef_five
+#print axioms Tower.RV5.fCoef_six
+#print axioms Tower.RV5.theta_range
+#print axioms Tower.RV5.abs_chi4_le_one
+#print axioms Tower.RV5.abs_inner_le
+#print axioms Tower.RV5.abs_thetaCoef_le
+#print axioms Tower.RV5.abs_fCoef_le
+#print axioms Tower.RV5.summable_Lf4
+#print axioms Tower.RV5.Lf4
+#print axioms Tower.RV5.hasSum_Lf4
+#print axioms Tower.RV5.RV5Conj
+#print axioms Tower.RV5.BM101
+#print axioms Tower.RV5.rv5_iff_bm101
+#print axioms Tower.RV5.rv5_iff_bessel
+#print axioms Tower.RV5.rv5_iff_r51
 #print axioms Tower.RV6.rungB_of_PM
 #print axioms Tower.RV6.rv6_of_PM
 #print axioms Tower.RV6.evA_qform
