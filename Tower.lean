@@ -216,4 +216,5 @@ import Tower.C6.MstarOdd0
 import Tower.C6.MstarLevel1
 import Tower.C6.AxisLipschitz
 import Tower.C6.AxisMellin
+import Tower.C6.MstarOddTwo
 import Tower.Audit

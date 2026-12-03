@@ -203,6 +203,7 @@ import Tower.C6.MstarOdd0
 import Tower.C6.MstarLevel1
 import Tower.C6.AxisLipschitz
 import Tower.C6.AxisMellin
+import Tower.C6.MstarOddTwo
 
 /-!
 # Axiom audit
@@ -2295,3 +2296,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.integrableOn_mul_axS
 #print axioms Tower.C6.integral_mul_axS_three
 #print axioms Tower.C6.integral_mul_axS_five
+#print axioms Tower.C6.Mstar_sigmaZ
+#print axioms Tower.C6.hasSum_fS_odd
+#print axioms Tower.C6.summable_ls_term
+#print axioms Tower.C6.ls_row
+#print axioms Tower.C6.ls_eq_rows
+#print axioms Tower.C6.summable_rows
+#print axioms Tower.C6.lO_rem_rows
+#print axioms Tower.C6.integral_mul_scale
+#print axioms Tower.C6.integrableOn_mul_scale
+#print axioms Tower.C6.Mstar_lO_two
+#print axioms Tower.C6.Mstar_lO_three_two
+#print axioms Tower.C6.Mstar_lO_five_two
