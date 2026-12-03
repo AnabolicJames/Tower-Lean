@@ -35,10 +35,27 @@ theorem summable_inv_pow_succ {p : ℕ} (hp : 2 ≤ p) : Summable (fun n : ℕ =
 /-- `W2 N = Σ_{m, n ≥ 1} m^{-N} n^{-2}`. -/
 noncomputable def W2 (N : ℕ) : ℝ := ∑' q : ℕ × ℕ, (((q.1 : ℝ) + 1) ^ N)⁻¹ * (((q.2 : ℝ) + 1) ^ 2)⁻¹
 
+theorem summable_norm_inv_pow_succ {p : ℕ} (hp : 2 ≤ p) :
+    Summable (fun n : ℕ => ‖(((n : ℝ) + 1) ^ p)⁻¹‖) := by
+  refine (summable_inv_pow_succ hp).congr (fun n => ?_)
+  have h : (0 : ℝ) ≤ (((n : ℝ) + 1) ^ p)⁻¹ := inv_nonneg.mpr (pow_nonneg (by positivity) _)
+  exact (Real.norm_of_nonneg h).symm
+
 theorem summable_W2 {N : ℕ} (hN : 2 ≤ N) :
     Summable (fun q : ℕ × ℕ => (((q.1 : ℝ) + 1) ^ N)⁻¹ * (((q.2 : ℝ) + 1) ^ 2)⁻¹) :=
-  (summable_inv_pow_succ hN).mul_of_nonneg (summable_inv_pow_succ (le_refl 2))
-    (fun n => (inv_pos.mpr (pow_pos (by positivity) _)).le) (fun n => (inv_pos.mpr (pow_pos (by positivity) _)).le)
+  summable_mul_of_summable_norm (summable_norm_inv_pow_succ hN) (summable_norm_inv_pow_succ (le_refl 2))
+
+/-- `A^c · K/(C B A)^{c+2} = K/C^{c+2} · B^{-(c+2)} A^{-2}`. -/
+theorem pow_div_pow_aux (c : ℕ) {A B C K : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) :
+    A ^ c * (K / (C * B * A) ^ (c + 2)) = K / C ^ (c + 2) * ((B ^ (c + 2))⁻¹ * (A ^ 2)⁻¹) := by
+  rw [mul_pow, mul_pow, pow_add A c 2]
+  have hAc : A ^ c ≠ 0 := pow_ne_zero _ hA.ne'
+  have hA2 : A ^ 2 ≠ 0 := pow_ne_zero _ hA.ne'
+  have hBn : B ^ (c + 2) ≠ 0 := pow_ne_zero _ hB.ne'
+  have hCn : C ^ (c + 2) ≠ 0 := pow_ne_zero _ hC.ne'
+  first
+    | (field_simp; done)
+    | (field_simp; ring)
 
 /-- **`twr 0 c x Y ≤ (c+2)!/(2πY)^{c+2} · x^{-2} · W2 (c+2)`** for `0 < x ≤ 1`, `Y > 0`. -/
 theorem twr_zero_le_poly (c : ℕ) {x Y : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1) (hY : 0 < Y) :
@@ -69,12 +86,10 @@ theorem twr_zero_le_poly (c : ℕ) {x Y : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1) (hY
         * (((c + 2).factorial : ℝ) / (2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x)) ^ (c + 2))
         = ((c + 2).factorial : ℝ) / (2 * π * Y) ^ (c + 2)
           * ((((p.1 : ℝ) + 1) ^ (c + 2))⁻¹ * (((p.2 : ℝ) + x) ^ 2)⁻¹) := by
-      have hA' : (p.2 : ℝ) + x ≠ 0 := hA.ne'
-      have hm' : (p.1 : ℝ) + 1 ≠ 0 := hm.ne'
-      have hY' : Y ≠ 0 := hY.ne'
-      first
-        | (field_simp; done)
-        | (field_simp; ring)
+      have ht' : 2 * π * ((p.1 : ℝ) + 1) * Y * ((p.2 : ℝ) + x) = 2 * π * Y * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + x) := by
+        ring
+      rw [ht']
+      exact pow_div_pow_aux c hA hm h2πY
     have hx2 : (((p.2 : ℝ) + x) ^ 2)⁻¹ ≤ (x ^ 2)⁻¹ * (((p.2 : ℝ) + 1) ^ 2)⁻¹ := by
       rw [← mul_inv]
       have hpos : 0 < x ^ 2 * ((p.2 : ℝ) + 1) ^ 2 := mul_pos (pow_pos hx0 2) (pow_pos (by positivity) 2)
@@ -126,12 +141,10 @@ theorem mnS_zero_le_poly (b : ℕ) {y : ℝ} (hy : 0 < y) :
         * (((b + 2).factorial : ℝ) / (2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1) * y) ^ (b + 2))
         = ((b + 2).factorial : ℝ) / (2 * π * y) ^ (b + 2)
           * ((((p.1 : ℝ) + 1) ^ (b + 2))⁻¹ * (((p.2 : ℝ) + 1) ^ 2)⁻¹) := by
-      have hm' : (p.1 : ℝ) + 1 ≠ 0 := hm.ne'
-      have hn' : (p.2 : ℝ) + 1 ≠ 0 := hn.ne'
-      have hy' : y ≠ 0 := hy.ne'
-      first
-        | (field_simp; done)
-        | (field_simp; ring)
+      have ht' : 2 * π * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1) * y = 2 * π * y * ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1) := by
+        ring
+      rw [ht']
+      exact pow_div_pow_aux b hn hm (mul_pos (mul_pos two_pos Real.pi_pos) hy)
     exact step1.trans_eq e2
   have hsum := summable_mn 0 b hy
   unfold mnS W2
@@ -209,7 +222,6 @@ theorem hasSum_t1Phi (a b : ℕ) {x : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1) (β : �
           * (((z.2.2 : ℝ) + 1) ^ b * trigK (a + 1) (2 * π * ((z.2.1 : ℝ) + 1) * β) / ((z.2.1 : ℝ) + 1)
             * Real.exp (-(2 * π * ((z.2.1 : ℝ) + 1) * ((z.2.2 : ℝ) + 1) * y))) / y ^ (a + 2)) := by
     funext p
-    beta_reduce
     unfold t1Phi
     rw [div_mul_eq_div_div]
     ring

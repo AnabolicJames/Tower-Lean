@@ -1967,7 +1967,9 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.integrableOn_t1Psi
 #print axioms Tower.C6.exp_neg_le_factorial_div
 #print axioms Tower.C6.summable_inv_pow_succ
+#print axioms Tower.C6.summable_norm_inv_pow_succ
 #print axioms Tower.C6.summable_W2
+#print axioms Tower.C6.pow_div_pow_aux
 #print axioms Tower.C6.twr_zero_le_poly
 #print axioms Tower.C6.mnS_zero_le_poly
 #print axioms Tower.C6.Hq_eq_trigK
