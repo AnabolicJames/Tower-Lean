@@ -2290,6 +2290,8 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.axT_three_zero
 #print axioms Tower.C6.axS_three_zero
 #print axioms Tower.C6.continuous_axS
+#print axioms Tower.C6.abs_mul_axS_le
+#print axioms Tower.C6.integrableOn_inv_sq_Ioi_one
 #print axioms Tower.C6.integrableOn_mul_axS
 #print axioms Tower.C6.integral_mul_axS_three
 #print axioms Tower.C6.integral_mul_axS_five

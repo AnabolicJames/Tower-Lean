@@ -144,7 +144,9 @@ theorem axT_three_zero (n : ℕ) : axT 3 0 n = 0 := by
     linear_combination (-(aN n : ℂ) ^ 3 * Complex.I) * Complex.I_sq
   rw [h3]
   have h2 : ∀ z : ℂ, (2 * z).re = 2 * z.re := fun z => by simp
-  have hre : (Complex.I * ((aN n ^ 3 : ℝ) : ℂ)).re = 0 := by simp
+  have hre : (Complex.I * ((aN n ^ 3 : ℝ) : ℂ)).re = 0 := by
+    rw [Complex.mul_re, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im]
+    ring
   rw [h2, Complex.inv_re, hre, zero_div, mul_zero]
 
 theorem axS_three_zero : axS 3 0 = 0 := by
@@ -155,6 +157,34 @@ theorem axS_three_zero : axS 3 0 = 0 := by
 theorem continuous_axS {m : ℕ} (hm : 1 ≤ m) : Continuous (axS m) :=
   continuous_iff_continuousAt.2 fun u => (hasDerivAt_axS hm u).continuousAt
 
+/-- `|u axS (j+1) u| ≤ e^{-u/2} u PhiS j (1/2)/j! + u^{-2}` for `j ≥ 2`, `u ≥ 1`. -/
+theorem abs_mul_axS_le {j : ℕ} (hj : 2 ≤ j) {u : ℝ} (hu : 1 ≤ u) :
+    |u * axS (j + 1) u| ≤ PhiS j (1 / 2) / (j.factorial : ℝ) * (u ^ 1 * Real.exp (-(1 / 2 * u))) + (u ^ 2)⁻¹ := by
+  have hu0 : 0 < u := by linarith
+  have hu0' : u ≠ 0 := hu0.ne'
+  rw [abs_mul, abs_of_pos hu0]
+  have h := mul_le_mul_of_nonneg_left (abs_axS_succ_le (j := j) (by omega) hu) hu0.le
+  have hp : u ^ 2 ≤ u ^ j := pow_le_pow_right₀ hu hj
+  have e : u * (1 / u ^ (j + 1)) = 1 / u ^ j := by
+    rw [pow_succ]
+    field_simp
+  have h2 : 1 / u ^ j ≤ (u ^ 2)⁻¹ := by
+    rw [← one_div]
+    exact one_div_le_one_div_of_le (by positivity) hp
+  calc u * |axS (j + 1) u|
+      ≤ u * (Real.exp (-(1 / 2 * u)) * PhiS j (1 / 2) / (j.factorial : ℝ) + 1 / u ^ (j + 1)) := h
+    _ = PhiS j (1 / 2) / (j.factorial : ℝ) * (u ^ 1 * Real.exp (-(1 / 2 * u))) + 1 / u ^ j := by
+        rw [mul_add, e]
+        ring
+    _ ≤ PhiS j (1 / 2) / (j.factorial : ℝ) * (u ^ 1 * Real.exp (-(1 / 2 * u))) + (u ^ 2)⁻¹ := by
+        linarith
+
+theorem integrableOn_inv_sq_Ioi_one : IntegrableOn (fun u : ℝ => (u ^ 2)⁻¹) (Ioi 1) := by
+  have h := integrableOn_Ioi_one_zpow (m := -2) (by norm_num)
+  refine h.congr_fun (fun u _ => ?_) measurableSet_Ioi
+  rw [zpow_neg]
+  norm_cast
+
 /-- `u axS k u` is integrable on `(0, ∞)` for `k ≥ 3`. -/
 theorem integrableOn_mul_axS {k : ℕ} (hk : 3 ≤ k) : IntegrableOn (fun u => u * axS k u) (Ioi 0) := by
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
@@ -162,30 +192,15 @@ theorem integrableOn_mul_axS {k : ℕ} (hk : 3 ≤ k) : IntegrableOn (fun u => u
   have hc : Continuous (fun u => u * axS (j + 1) u) := continuous_id.mul (continuous_axS (by omega))
   have h0 : IntegrableOn (fun u => u * axS (j + 1) u) (Ioc 0 1) :=
     (hc.integrableOn_Icc).mono_set Ioc_subset_Icc_self
-  -- the bound on `(1, ∞)`
   have hg1 : IntegrableOn (fun u : ℝ => u ^ 1 * Real.exp (-(1 / 2 * u))) (Ioi 1) :=
     (integrableOn_pow_mul_exp_neg (by norm_num : (0 : ℝ) < 1 / 2) 1).mono_set (Ioi_subset_Ioi zero_le_one)
-  have hg2 : IntegrableOn (fun u : ℝ => u ^ ((1 : ℤ) - ((j + 1 : ℕ) : ℤ))) (Ioi 1) :=
-    integrableOn_Ioi_one_zpow (by push_cast; omega)
   have hg : IntegrableOn (fun u : ℝ => PhiS j (1 / 2) / (j.factorial : ℝ) * (u ^ 1 * Real.exp (-(1 / 2 * u)))
-      + u ^ ((1 : ℤ) - ((j + 1 : ℕ) : ℤ))) (Ioi 1) :=
-    Integrable.add (ε' := ℝ) (Integrable.const_mul hg1 _) hg2
-  have h1 : IntegrableOn (fun u => u * axS (j + 1) u) (Ioi 1) := by
-    refine Integrable.mono' hg hc.aestronglyMeasurable ?_
-    refine ae_restrict_of_forall_mem measurableSet_Ioi (fun u hu => ?_)
-    have hu1 : (1 : ℝ) < u := hu
-    have hu0 : 0 < u := by linarith
-    rw [Real.norm_eq_abs, abs_mul, abs_of_pos hu0]
-    have h := mul_le_mul_of_nonneg_left (abs_axS_succ_le (by omega) hu1.le) hu0.le
-    have e : u * (1 / u ^ (j + 1)) = u ^ ((1 : ℤ) - ((j + 1 : ℕ) : ℤ)) := by
-      rw [zpow_sub₀ hu0.ne', zpow_one, zpow_natCast]
-      ring
-    calc u * |axS (j + 1) u|
-        ≤ u * (Real.exp (-(1 / 2 * u)) * PhiS j (1 / 2) / (j.factorial : ℝ) + 1 / u ^ (j + 1)) := h
-      _ = PhiS j (1 / 2) / (j.factorial : ℝ) * (u ^ 1 * Real.exp (-(1 / 2 * u)))
-          + u ^ ((1 : ℤ) - ((j + 1 : ℕ) : ℤ)) := by
-          rw [mul_add, e]
-          ring
+      + (u ^ 2)⁻¹) (Ioi 1) :=
+    Integrable.add (ε' := ℝ) (Integrable.const_mul hg1 _) integrableOn_inv_sq_Ioi_one
+  have h1 : IntegrableOn (fun u => u * axS (j + 1) u) (Ioi 1) :=
+    Integrable.mono' hg hc.aestronglyMeasurable (ae_restrict_of_forall_mem measurableSet_Ioi (fun u hu => by
+      rw [Real.norm_eq_abs]
+      exact abs_mul_axS_le hj (le_of_lt hu)))
   have hU : Ioi (0 : ℝ) = Ioc 0 1 ∪ Ioi 1 := (Ioc_union_Ioi_eq_Ioi zero_le_one).symm
   rw [hU]
   exact h0.union h1
