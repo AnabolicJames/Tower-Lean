@@ -205,6 +205,7 @@ import Tower.C6.AxisLipschitz
 import Tower.C6.AxisMellin
 import Tower.C6.MstarOddTwo
 import Tower.C6.WordClosed
+import Tower.C6.RhoClosed
 
 /-!
 # Axiom audit
@@ -2451,3 +2452,12 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.AD37
 #print axioms Tower.C6.Rw37
 #print axioms Tower.C6.sw_closed_37
+#print axioms Tower.C6.zr_six
+#print axioms Tower.C6.IH_1_1
+#print axioms Tower.C6.Mlg2
+#print axioms Tower.C6.Mlg4
+#print axioms Tower.C6.bernoulli_two_real
+#print axioms Tower.C6.bernoulli_four_real
+#print axioms Tower.C6.bernoulli_six_real
+#print axioms Tower.C6.Single_closed
+#print axioms Tower.C6.rhoT_closed

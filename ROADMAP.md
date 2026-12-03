@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L87).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L88).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -833,6 +833,10 @@ Wave C6-L87 (`Tower/C6/WordClosed.lean`, written by `tools/gen_wordclosed.py`), 
 (`fC_two`, `fS_three`, `fS_five`), the Mellin transforms `∫₀^∞ Z^n H_L` in closed form (`IH_n_L`) and the closed forms of `M*` of the
 second letters (`D_*`): in every one of the 37 words the `κ × Mellin` term and the `Bernoulli × M*` term **cancel** (`AD_i`), so the
 single-letter part is the correction plus the `T3` term: **`sw_closed_i`**: `sw_i t = Rw_i t`.
+Wave C6-L88 (`Tower/C6/RhoClosed.lean`), step 16, part 2: `ζ(6) = π⁶/945` (`zr_six`), `∫ Z H_1 = fS(2, ·)/24` (`IH_1_1`); in
+`Single = Σ e_i sw_i` the `fS(2, t)` and `fS(2, 2t)` parts cancel and word 1 cancels the `T3` part of word 2 (**`Single_closed`**), and with
+the Fay columns: **`rhoT_closed`**: on `(0, 1/3)`, `ρ̃(t) = (13824/(5π))(3t − 1/2) Mlg2(3t) + (27648/π)(3t − 1) Mlg4(3t)
++ (50688/35) fS(2, 2t)/π² + (42624/35) fS(2, 3t)/π²`, with the log-type Mellin integrals `Mlg2 x = ∫ Z H_2(x)`, `Mlg4 x = ∫ Z³ H_4(x)`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

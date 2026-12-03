@@ -218,4 +218,5 @@ import Tower.C6.AxisLipschitz
 import Tower.C6.AxisMellin
 import Tower.C6.MstarOddTwo
 import Tower.C6.WordClosed
+import Tower.C6.RhoClosed
 import Tower.Audit
