@@ -19,10 +19,12 @@ This file is arithmetic on top of it.
 
 * The determinant of Zhou (arXiv:1711.01829, Theorem 1.3, (1.9)) and of Broadhurst (arXiv:1604.03057, (101)) is
   `detN5 = IKM(0,5;1) IKM(2,3;3) - IKM(0,5;3) IKM(2,3;1)`, with the row `I₀²K₀³` in place of `I₀K₀⁴`.  Two statements
-  about that row are NOT proved in this repository and enter here as hypotheses:
+  about that row enter here as hypotheses:
   - `Quad23`: `104 IKM(2,3;1) IKM(1,4;1) = 225 (IKM(2,3;3) IKM(1,4;1) + IKM(2,3;1) IKM(1,4;3))`
-    (the Casoratian relation of the pair `I₀²K₀³`, `I₀K₀⁴`; `I₀²K₀³` is outside the class `TwAdm` used so far);
-  - `SumRule5`: `IKM(1,4;1) = (2π/√15) IKM(2,3;1)`.  On paper it follows from the closed forms of both moments:
+    (the Casoratian relation of the pair `I₀²K₀³`, `I₀K₀⁴`).  It is a theorem: `quad23` in `Tw5Quad23.lean`, which
+    imports this file and restates the results below with `SumRule5` as the only hypothesis.
+  - `SumRule5`: `IKM(1,4;1) = (2π/√15) IKM(2,3;1)`.  NOT proved in this repository.  On paper it follows from the
+    closed forms of both moments:
     `IKM(2,3;1)` is evaluated in Bailey–Borwein–Broadhurst–Glasser (J. Phys. A 41 (2008)), the value of `IKM(1,4;1)`
     is conjectured there and a proof is in Zhou, arXiv:1706.08308, §3.  It is a statement about a point with complex
     multiplication, and the only place where `√15` comes from.
@@ -83,11 +85,11 @@ noncomputable def ikm23_3 : ℝ := ∫ t in Set.Ioi (0 : ℝ), besselI0 t ^ 2 * 
 /-- The determinant of Zhou's (1.9) and Broadhurst's (101): `IKM(0,5;1) IKM(2,3;3) - IKM(0,5;3) IKM(2,3;1)`. -/
 noncomputable def detN5 : ℝ := ikm05_1 * ikm23_3 - ikm05_3 * ikm23_1
 
-/-- Hypothesis, not proved here: the Casoratian relation of the pair `I₀²K₀³`, `I₀K₀⁴` at `s = 0`. -/
+/-- The Casoratian relation of the pair `I₀²K₀³`, `I₀K₀⁴` at `s = 0`.  Proved in `Tw5Quad23.lean` (`quad23`). -/
 def Quad23 : Prop :=
   104 * ikm23_1 * ikm14_1 = 225 * (ikm23_3 * ikm14_1 + ikm23_1 * ikm14_3)
 
-/-- Hypothesis, not proved here: `∫ I₀K₀⁴ t dt = (2π/√15) ∫ I₀²K₀³ t dt`. -/
+/-- Hypothesis, not proved in this repository: `∫ I₀K₀⁴ t dt = (2π/√15) ∫ I₀²K₀³ t dt`. -/
 def SumRule5 : Prop := ikm14_1 = 2 * π / Real.sqrt 15 * ikm23_1
 
 /-- **Zhou's determinant for `R₅,₁`, from `Quad23` and `SumRule5`.** -/
