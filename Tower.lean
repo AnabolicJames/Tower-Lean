@@ -147,6 +147,12 @@ import Tower.RV5.Tw5Lat3
 import Tower.RV5.Tw5LadderS
 import Tower.RV5.Tw5Max23
 import Tower.RV5.Tw5Quad23
+import Tower.RV5.Tw5Zeta
+import Tower.RV5.Tw5Lat4
+import Tower.RV5.Tw5Lat2
+import Tower.RV5.Tw5Max11
+import Tower.RV5.Tw5Max22
+import Tower.RV5.Tw5Quad2
 import Tower.C6.Defs
 import Tower.C6.Ladder
 import Tower.C6.TwCas8

@@ -441,9 +441,8 @@ factors: `A`, `B` the Mellin transforms of `I₀K₀⁴`, `K₀⁵`.
 * The determinant `detN5 = IKM(0,5;1) IKM(2,3;3) - IKM(0,5;3) IKM(2,3;1)` of Zhou (arXiv:1711.01829, (1.9)) and of
   Broadhurst (arXiv:1604.03057, (101)) has the row `I₀²K₀³`. From `r51_eq_quad` it is reached through two statements
   that `Det5.lean` takes as hypotheses: `Quad23` (the Casoratian relation of `I₀²K₀³`, `I₀K₀⁴`; a theorem since wave
-  RV5-Q23, next section) and `SumRule5`, `IKM(1,4;1) = (2π/√15) IKM(2,3;1)` (a statement at a point with complex
-  multiplication; a proof on paper is in Zhou, arXiv:1706.08308, §3; NOT proved here and not attempted). Under them
-  and `IKM(2,3;1) ≠ 0`: `r51_eq_det_of`, `mu5_eq_det_of` (Zhou's (1.9)) and `rv5_iff_det_of`
+  RV5-Q23) and `SumRule5`, `IKM(1,4;1) = (2π/√15) IKM(2,3;1)` (a theorem since wave RV5-Q2; both in the next
+  sections). Under them and `IKM(2,3;1) ≠ 0`: `r51_eq_det_of`, `mu5_eq_det_of` (Zhou's (1.9)) and `rv5_iff_det_of`
   (`μ₅ = 6(√15/(2π))⁵ L ↔ detN5 = (45/(8π²)) L`).
 * Checked numerically from the definitions first: the Casoratian identity at `s = 0.7` (24 digits), the relation at
   `s = 0`, `Quad23` and `SumRule5` (30 digits).
@@ -457,8 +456,8 @@ same route for `A`, `B` the Mellin transforms of `I₀²K₀³`, `I₀K₀⁴`.
 * **`quad23 : Quad23`**, no hypotheses:
   `104 IKM(2,3;1) IKM(1,4;1) = 225 (IKM(2,3;3) IKM(1,4;1) + IKM(2,3;1) IKM(1,4;3))`. With `ikm23_1_pos`, the
   determinant now depends on `SumRule5` alone: **`r51_eq_det_of_sumRule`**, **`mu5_eq_det_of_sumRule`**,
-  **`rv5_iff_det_of_sumRule`** (`SumRule5 → ∀ L, μ₅ = 6(√15/(2π))⁵ L ↔ detN5 = (45/(8π²)) L`). `SumRule5` is still a
-  hypothesis; `L(f, 4)` is still not defined in the repository.
+  **`rv5_iff_det_of_sumRule`** (`SumRule5 → ∀ L, μ₅ = 6(√15/(2π))⁵ L ↔ detN5 = (45/(8π²)) L`). `SumRule5` is proved
+  in the next section; `L(f, 4)` is not defined in the repository.
 * The obstacle and how it is met. `I₀²K₀³` decays like `t^{-5/2} e^{-t}` and the elements of its ladder like
   `t^{5/2} e^{-t}`, outside the class `TwAdm` (which asks for `O(e^{-t})`); `twAdm_twMono` needs
   `9(a+b)+8 ≤ 7(c+d)`. `Tw5Scale.lean` runs the ladder for `t ↦ g(3t)`: `twMonoS a b c d t = twMono a b c d (3t)`
@@ -475,6 +474,36 @@ same route for `A`, `B` the Mellin transforms of `I₀²K₀³`, `I₀K₀⁴`.
   gain of decay and the functions `t5U`, `t5V`, `t5Cr`, `t5C` are used from there.
 * Checked numerically from the definitions first: `C(s) = 144 ∑_m (s+2m)⁻³` at `s = 0.7` (residual `1.1e-22` on
   `358.2`), `Quad23` to 33 digits.
+
+### Five steps: the full quadratic relation, the sum rule, the determinants
+
+Wave RV5-Q2 (`Tower/RV5/Tw5Zeta.lean`, `Tw5Lat4.lean` and `Tw5Lat2.lean` written by `tools/gen_tw5lat.py`,
+`Tw5Max11.lean` and `Tw5Max22.lean` written by `tools/port_tw5max_pair.py`, `Tw5Quad2.lean`). Write
+`a = (IKM(1,4;1), IKM(1,4;3))`, `b = (IKM(2,3;1), IKM(2,3;3))`, `Q(u,v) = 104 u₁v₁ - 225 (u₃v₁ + u₁v₃)`; `quad23` is
+`Q(a,b) = 0`.
+
+* The two diagonal pairs, same route. **`quad11`**: `Q(a,a) = 104 IKM(1,4;1)² - 450 IKM(1,4;1) IKM(1,4;3) = 4π⁴/5`.
+  **`quad22`**: `Q(b,b) = 104 IKM(2,3;1)² - 450 IKM(2,3;1) IKM(2,3;3) = -3π²`. For pole data `c_A e^{κs}/s^{e_A}`,
+  `c_B e^{κs}/s^{e_B}` the Casoratian is `λ ∑_m (s+2m)^{-e}` with `e = e_A + e_B - 6`, `λ = -c_A c_B (-1)^{e_B}`:
+  `576 ∑ (s+2m)⁻⁴` and `-36 ∑ (s+2m)⁻²`. The exponent is even, so the constant term at `s = 0` is
+  `λ · 2ζ(e)/2^e`, not zero; `ζ(2)`, `ζ(4)` are Mathlib's `hasSum_zeta_two`, `hasSum_zeta_four` (`Tw5Zeta.lean`).
+  For the exponent 2 the decay of the lattice sum is proved by comparison with a telescoping series
+  (`sum_inv_sq_shift`), the termwise bound of the other exponents being a harmonic series there.
+* **`sumRule5 : SumRule5`**, `IKM(1,4;1) = (2π/√15) IKM(2,3;1)`, no hypotheses. `Q` has no `u₃v₃` term, so `(0,1)`
+  is isotropic and the three relations fix the ratio of the first coordinates:
+  `a₁² Q(b,b) + b₁² Q(a,a) - 2a₁b₁ Q(a,b) = 0` is `3π² a₁² = (4π⁴/5) b₁²` (`fifteen_ikm14_1_sq`), and `a₁, b₁ > 0`
+  (`ikm14_1_pos`, `ikm23_1_pos`). The closed forms of the two moments (Bailey–Borwein–Broadhurst–Glasser; Zhou,
+  arXiv:1706.08308) are not used.
+* With no hypotheses: **`r51_eq_det`**: `R₅,₁ = (√15π/4) detN5`; **`mu5_eq_det`**: `μ₅ = (15√15/(2π³)) detN5`
+  (Zhou, arXiv:1711.01829, (1.9)); **`rv5_iff_det`**: for every real `L`,
+  `μ₅ = 6(√15/(2π))⁵ L ↔ detN5 = (45/(8π²)) L`. For `L = L(f, 4)` this is the equivalence of the conjecture of
+  Rodriguez Villegas for five steps with (101) of Broadhurst, arXiv:1604.03057. `L(f, 4)` is not defined in the
+  repository and neither side is proved.
+* **`detM5_eq`**: `IKM(1,4;1) IKM(2,3;3) - IKM(1,4;3) IKM(2,3;1) = 2π³/(75√15)` (`= 2π³/√(3³5⁵)`).
+* The three relations are, up to normalisation not matched here, the `k = 5` case of the quadratic relations of
+  Broadhurst and Roberts (proved by Fresán–Sabbah–Yu, arXiv:2006.02702, and Zhou, arXiv:2012.03523).
+* Checked numerically from the definitions first: both Casoratian identities at `s = 0.7` (23 and 24 digits), the
+  two constant terms, `detM5` and the sum rule by quadrature (40 digits).
 
 ---
 

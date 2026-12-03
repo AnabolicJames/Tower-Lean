@@ -134,6 +134,12 @@ import Tower.RV5.Tw5Lat3
 import Tower.RV5.Tw5LadderS
 import Tower.RV5.Tw5Max23
 import Tower.RV5.Tw5Quad23
+import Tower.RV5.Tw5Zeta
+import Tower.RV5.Tw5Lat4
+import Tower.RV5.Tw5Lat2
+import Tower.RV5.Tw5Max11
+import Tower.RV5.Tw5Max22
+import Tower.RV5.Tw5Quad2
 import Tower.C6.Defs
 import Tower.C6.Ladder
 import Tower.C6.TwCas8
@@ -884,6 +890,103 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.RV5.r51_eq_det_of_sumRule
 #print axioms Tower.RV5.mu5_eq_det_of_sumRule
 #print axioms Tower.RV5.rv5_iff_det_of_sumRule
+#print axioms Tower.RV5.hasSum_inv_succ_pow_two
+#print axioms Tower.RV5.hasSum_inv_succ_pow_four
+#print axioms Tower.RV5.t5L4p
+#print axioms Tower.RV5.t5L4q
+#print axioms Tower.RV5.t5Lat4
+#print axioms Tower.RV5.norm_inv_pow4_le
+#print axioms Tower.RV5.norm_inv_pow4_le'
+#print axioms Tower.RV5.t5L4p_norm_le
+#print axioms Tower.RV5.t5L4q_norm_le
+#print axioms Tower.RV5.summable_t5L4p
+#print axioms Tower.RV5.summable_t5L4q
+#print axioms Tower.RV5.differentiableOn_t5Lat4
+#print axioms Tower.RV5.t5Lat4_zero
+#print axioms Tower.RV5.t5Lat4_shift
+#print axioms Tower.RV5.t5Lat4_decay
+#print axioms Tower.RV5.t5L2p
+#print axioms Tower.RV5.t5L2q
+#print axioms Tower.RV5.t5Lat2
+#print axioms Tower.RV5.norm_inv_pow2_le
+#print axioms Tower.RV5.t5L2p_norm_le
+#print axioms Tower.RV5.t5L2q_norm_le
+#print axioms Tower.RV5.summable_t5L2p
+#print axioms Tower.RV5.summable_t5L2q
+#print axioms Tower.RV5.differentiableOn_t5Lat2
+#print axioms Tower.RV5.t5Lat2_zero
+#print axioms Tower.RV5.t5Lat2_shift
+#print axioms Tower.RV5.sum_inv_sq_shift
+#print axioms Tower.RV5.norm_inv_sq_le_shift
+#print axioms Tower.RV5.t5Lat2_decay
+#print axioms Tower.RV5.T5Hyp11
+#print axioms Tower.RV5.t5Hval11
+#print axioms Tower.RV5.t5H11
+#print axioms Tower.RV5.t5G11
+#print axioms Tower.RV5.differentiableOn_t5Hval_comp11
+#print axioms Tower.RV5.T5Hyp11.shiftA
+#print axioms Tower.RV5.T5Hyp11.shiftB
+#print axioms Tower.RV5.T5Hyp11.diffAr'
+#print axioms Tower.RV5.T5Hyp11.diffBr'
+#print axioms Tower.RV5.differentiableOn_t5U11
+#print axioms Tower.RV5.differentiableOn_t5V11
+#print axioms Tower.RV5.differentiableOn_t5Cr11
+#print axioms Tower.RV5.differentiableOn_t5H11
+#print axioms Tower.RV5.differentiableOn_t5G11
+#print axioms Tower.RV5.t5U_eq11
+#print axioms Tower.RV5.t5V_eq11
+#print axioms Tower.RV5.t5U_mul_t5V11
+#print axioms Tower.RV5.t5G_right11
+#print axioms Tower.RV5.t5G_left11
+#print axioms Tower.RV5.t5G_periodic11
+#print axioms Tower.RV5.t5G_decay11
+#print axioms Tower.RV5.t5G_eq_zero_of_abs_re_le11
+#print axioms Tower.RV5.t5G_eq_zero11
+#print axioms Tower.RV5.t5G_zero11
+#print axioms Tower.RV5.t5C_eq11
+#print axioms Tower.RV5.t5CasReg_zero_eq11
+#print axioms Tower.RV5.t5_quad_abstract11
+#print axioms Tower.RV5.T5Hyp22
+#print axioms Tower.RV5.t5Hval22
+#print axioms Tower.RV5.t5H22
+#print axioms Tower.RV5.t5G22
+#print axioms Tower.RV5.differentiableOn_t5Hval_comp22
+#print axioms Tower.RV5.T5Hyp22.shiftA
+#print axioms Tower.RV5.T5Hyp22.shiftB
+#print axioms Tower.RV5.T5Hyp22.diffAr'
+#print axioms Tower.RV5.T5Hyp22.diffBr'
+#print axioms Tower.RV5.differentiableOn_t5U22
+#print axioms Tower.RV5.differentiableOn_t5V22
+#print axioms Tower.RV5.differentiableOn_t5Cr22
+#print axioms Tower.RV5.differentiableOn_t5H22
+#print axioms Tower.RV5.differentiableOn_t5G22
+#print axioms Tower.RV5.t5U_eq22
+#print axioms Tower.RV5.t5V_eq22
+#print axioms Tower.RV5.t5U_mul_t5V22
+#print axioms Tower.RV5.t5G_right22
+#print axioms Tower.RV5.t5G_left22
+#print axioms Tower.RV5.t5G_periodic22
+#print axioms Tower.RV5.t5G_decay22
+#print axioms Tower.RV5.t5G_eq_zero_of_abs_re_le22
+#print axioms Tower.RV5.t5G_eq_zero22
+#print axioms Tower.RV5.t5G_zero22
+#print axioms Tower.RV5.t5C_eq22
+#print axioms Tower.RV5.t5CasReg_zero_eq22
+#print axioms Tower.RV5.t5_quad_abstract22
+#print axioms Tower.RV5.t5Hyp11_bessel
+#print axioms Tower.RV5.t5Hyp22_bessel
+#print axioms Tower.RV5.quad11
+#print axioms Tower.RV5.quad22
+#print axioms Tower.RV5.integrableOn_mul_of_twAdm
+#print axioms Tower.RV5.ikm14_1_pos
+#print axioms Tower.RV5.fifteen_ikm14_1_sq
+#print axioms Tower.RV5.sqrt15_mul_ikm14_1
+#print axioms Tower.RV5.sumRule5
+#print axioms Tower.RV5.r51_eq_det
+#print axioms Tower.RV5.mu5_eq_det
+#print axioms Tower.RV5.rv5_iff_det
+#print axioms Tower.RV5.detM5
+#print axioms Tower.RV5.detM5_eq
 #print axioms Tower.RV6.rungB_of_PM
 #print axioms Tower.RV6.rv6_of_PM
 #print axioms Tower.RV6.evA_qform

@@ -32,8 +32,9 @@ This removes one of the two hypotheses of `Det5.lean`.  The Casoratian route aga
 * its Mellin recurrence is `t5Rec_twMono_2030` (`Tw5LadderS.lean`, the scaled ladder);
 * `t5_quad_abstract23` (`Tw5Max23.lean`) is the relation.
 
-With `ikm23_1_pos`, the determinant of Zhou and Broadhurst now depends on `SumRule5` alone:
-**`r51_eq_det_of_sumRule`**, **`mu5_eq_det_of_sumRule`**, **`rv5_iff_det_of_sumRule`**.
+With `ikm23_1_pos`, the determinant of Zhou and Broadhurst depends on `SumRule5` alone:
+**`r51_eq_det_of_sumRule`**, **`mu5_eq_det_of_sumRule`**, **`rv5_iff_det_of_sumRule`**.  `SumRule5` itself is proved in
+`Tw5Quad2.lean`, which states the three results with no hypotheses.
 -/
 
 namespace Tower.RV5

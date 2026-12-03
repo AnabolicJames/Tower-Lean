@@ -19,15 +19,14 @@ This file is arithmetic on top of it.
 
 * The determinant of Zhou (arXiv:1711.01829, Theorem 1.3, (1.9)) and of Broadhurst (arXiv:1604.03057, (101)) is
   `detN5 = IKM(0,5;1) IKM(2,3;3) - IKM(0,5;3) IKM(2,3;1)`, with the row `I₀²K₀³` in place of `I₀K₀⁴`.  Two statements
-  about that row enter here as hypotheses:
+  about that row enter here as hypotheses; both are theorems of later files, which import this one:
   - `Quad23`: `104 IKM(2,3;1) IKM(1,4;1) = 225 (IKM(2,3;3) IKM(1,4;1) + IKM(2,3;1) IKM(1,4;3))`
-    (the Casoratian relation of the pair `I₀²K₀³`, `I₀K₀⁴`).  It is a theorem: `quad23` in `Tw5Quad23.lean`, which
-    imports this file and restates the results below with `SumRule5` as the only hypothesis.
-  - `SumRule5`: `IKM(1,4;1) = (2π/√15) IKM(2,3;1)`.  NOT proved in this repository.  On paper it follows from the
-    closed forms of both moments:
-    `IKM(2,3;1)` is evaluated in Bailey–Borwein–Broadhurst–Glasser (J. Phys. A 41 (2008)), the value of `IKM(1,4;1)`
-    is conjectured there and a proof is in Zhou, arXiv:1706.08308, §3.  It is a statement about a point with complex
-    multiplication, and the only place where `√15` comes from.
+    (the Casoratian relation of the pair `I₀²K₀³`, `I₀K₀⁴`): `quad23` in `Tw5Quad23.lean`.
+  - `SumRule5`: `IKM(1,4;1) = (2π/√15) IKM(2,3;1)`: `sumRule5` in `Tw5Quad2.lean`, from `quad23` and the relations
+    of the two diagonal pairs (`quad11`, `quad22`).  On paper the two moments are known in closed form
+    (Bailey–Borwein–Broadhurst–Glasser, J. Phys. A 41 (2008), for `IKM(2,3;1)`; Zhou, arXiv:1706.08308, §3, for
+    `IKM(1,4;1)`); the closed forms are not used and not proved here.
+  The results with no hypotheses are `r51_eq_det`, `mu5_eq_det`, `rv5_iff_det` in `Tw5Quad2.lean`.
   Under them, and `IKM(2,3;1) ≠ 0`:
   **`r51_eq_det_of`**: `R₅,₁ = (√15 π/4) detN5`, **`mu5_eq_det_of`**: `μ₅ = (15√15/(2π³)) detN5` (Zhou's (1.9)), and
   **`rv5_iff_det_of`**: `μ₅ = 6 (√15/(2π))⁵ L ↔ detN5 = (45/(8π²)) L` (Broadhurst's (101) for `L = L(f, 4)`).
@@ -89,7 +88,7 @@ noncomputable def detN5 : ℝ := ikm05_1 * ikm23_3 - ikm05_3 * ikm23_1
 def Quad23 : Prop :=
   104 * ikm23_1 * ikm14_1 = 225 * (ikm23_3 * ikm14_1 + ikm23_1 * ikm14_3)
 
-/-- Hypothesis, not proved in this repository: `∫ I₀K₀⁴ t dt = (2π/√15) ∫ I₀²K₀³ t dt`. -/
+/-- The sum rule `∫ I₀K₀⁴ t dt = (2π/√15) ∫ I₀²K₀³ t dt`.  Proved in `Tw5Quad2.lean` (`sumRule5`). -/
 def SumRule5 : Prop := ikm14_1 = 2 * π / Real.sqrt 15 * ikm23_1
 
 /-- **Zhou's determinant for `R₅,₁`, from `Quad23` and `SumRule5`.** -/
