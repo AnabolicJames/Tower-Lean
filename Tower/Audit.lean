@@ -2244,7 +2244,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.pair_inv_le
 #print axioms Tower.C6.mellin_hT_diff0
 #print axioms Tower.C6.Mstar_lO_zero
-#print axioms Tower.C6.lc_eq_qc
 #print axioms Tower.C6.fC_zero
 #print axioms Tower.C6.mellin_lc_zero
 #print axioms Tower.C6.lE_four_zero_rem
