@@ -159,6 +159,7 @@ theorem integrableOn_t1Phi (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (�
         * Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.2.2 : ℝ) + 1)) * y)) := by
     rw [hD, neg_mul]
     unfold t1Phi
+    rw [div_mul_eq_div_div]
     ring
   have hE2 : 0 < Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.2.2 : ℝ) + 1)) * y) := Real.exp_pos _
   have hE1 : 0 ≤ Real.exp (-(2 * π * ((p.1.1 : ℝ) + 1) * ((p.1.2 : ℝ) + x) / y)) / y ^ (a + 2) :=
