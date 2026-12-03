@@ -184,8 +184,7 @@ theorem lO_rem_rows {i : ℕ} (hi : 1 ≤ i) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 
     rw [hpow, mul_pow (2 * π) y (2 * i + 1), inv_pow]
     have hpy : y ^ (2 * i + 1) ≠ 0 := pow_ne_zero _ hy'
     have hpp : (2 * π) ^ (2 * i + 1) ≠ 0 := by positivity
-    field_simp
-    ring
+    first | (field_simp; done) | (field_simp; ring)
   linear_combination (-2) * key
 
 /-! ### The integral of a row -/
