@@ -78,9 +78,14 @@ theorem Tame.hasSum_BS {q : ℝ} (hq0 : 0 < q) {f : ℤ → ℝ} (hf : Tame q f)
 /-- The product of two bilateral series as a double series. -/
 theorem Tame.hasSum_mul {q : ℝ} (hq0 : 0 < q) {f g : ℤ → ℝ} (hf : Tame q f) (hg : Tame q g) {z w : ℂ}
     (hz1 : q < ‖z‖) (hz2 : ‖z‖ < 1) (hw1 : q < ‖w‖) (hw2 : ‖w‖ < 1) :
-    HasSum (fun p : ℤ × ℤ => ((f p.1 : ℂ) * z ^ p.1) * ((g p.2 : ℂ) * w ^ p.2)) (BS f z * BS g w) :=
-  (hf.hasSum_BS hq0 hz1 hz2).mul (hg.hasSum_BS hq0 hw1 hw2)
-    (summable_mul_of_summable_norm (hf.summable_norm hq0 hz1 hz2) (hg.summable_norm hq0 hw1 hw2))
+    HasSum (fun p : ℤ × ℤ => ((f p.1 : ℂ) * z ^ p.1) * ((g p.2 : ℂ) * w ^ p.2)) (BS f z * BS g w) := by
+  have hF : Summable (fun m : ℤ => ‖(f m : ℂ) * z ^ m‖) := hf.summable_norm hq0 hz1 hz2
+  have hG : Summable (fun m : ℤ => ‖(g m : ℂ) * w ^ m‖) := hg.summable_norm hq0 hw1 hw2
+  have hs : Summable (fun p : ℤ × ℤ => ((f p.1 : ℂ) * z ^ p.1) * ((g p.2 : ℂ) * w ^ p.2)) :=
+    summable_mul_of_summable_norm (f := fun m : ℤ => (f m : ℂ) * z ^ m) (g := fun m : ℤ => (g m : ℂ) * w ^ m) hF hG
+  have h1 : HasSum (fun m : ℤ => (f m : ℂ) * z ^ m) (BS f z) := hf.hasSum_BS hq0 hz1 hz2
+  have h2 : HasSum (fun m : ℤ => (g m : ℂ) * w ^ m) (BS g w) := hg.hasSum_BS hq0 hw1 hw2
+  exact HasSum.mul (f := fun m : ℤ => (f m : ℂ) * z ^ m) (g := fun m : ℤ => (g m : ℂ) * w ^ m) h1 h2 hs
 
 /-- The shear `(m, n) ↦ (m, m + n)`. -/
 def shearA : ℤ × ℤ ≃ ℤ × ℤ where
