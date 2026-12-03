@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L89).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L90).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -841,6 +841,10 @@ Wave C6-L89 (`Tower/C6/LogMellin.lean`), step 17: differentiation under the inte
 `d/dx ∫ Z^n H_{j+1}(x) = sK(j+1) 2π ∫ Z^n H_{j+2}(x)` on `(0, 1)`) turns the conditionally convergent log-type integrals into derivatives of
 absolutely convergent ones: **`hasDerivAt_fS_two`**: `d/dx fS(2, x) = 48π Mlg2 x`, `hasDerivAt_fS_two'`: `= 480π Mlg4 x`, hence
 **`Mlg4_eq`**: `Mlg4 = Mlg2/10`, and **`rhoT_closed2`**: `ρ̃(t) = (13824/(5π))(6t − 3/2) Mlg2(3t) + (50688/35) fS(2, 2t)/π² + (42624/35) fS(2, 3t)/π²`.
+Wave C6-L90 (`Tower/C6/EbarAnti.lean`), step 18: `d/dx fC(3, x) = −2π fS(2, x)` (`hasDerivAt_fC_three`); the antiderivative
+`Ē(t) = (96/(5π²))(6t − 3/2) fS(2, 3t) − (6432/(35π³)) fC(3, 3t) − (12672/(35π³)) fC(3, 2t)` of `ρ̃` (**`hasDerivAt_Ebar`**), and
+**`thmB_const`**: `f_L − Ψ̃_H − Ē` is constant on `(0, 1/3)` (Theorem B′ integrated).  What remains for the Gram rung: the value of
+`Ψ̃_H(1/6)` (C3), the constant (the anchor), and the assembly.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

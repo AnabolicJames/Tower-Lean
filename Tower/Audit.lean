@@ -207,6 +207,7 @@ import Tower.C6.MstarOddTwo
 import Tower.C6.WordClosed
 import Tower.C6.RhoClosed
 import Tower.C6.LogMellin
+import Tower.C6.EbarAnti
 
 /-!
 # Axiom audit
@@ -2468,3 +2469,9 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.hasDerivAt_fS_two'
 #print axioms Tower.C6.Mlg4_eq
 #print axioms Tower.C6.rhoT_closed2
+#print axioms Tower.C6.hasDerivAt_fC_three
+#print axioms Tower.C6.Ebar
+#print axioms Tower.C6.hasDerivAt_Ebar
+#print axioms Tower.C6.hasDerivAt_thmB_zero
+#print axioms Tower.C6.thmB_const_lt
+#print axioms Tower.C6.thmB_const
