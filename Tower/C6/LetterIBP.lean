@@ -169,7 +169,7 @@ theorem slot_lO_three (c : ℝ) {t : ℝ} (h0 : 0 < c * t) (h1 : c * t < 1) :
 
 theorem slot_lO_five (c : ℝ) {t : ℝ} (h0 : 0 < c * t) (h1 : c * t < 1) :
     Slot t (fun s => lO 5 (c * s)) c (fun y => -lE 4 (c * t) y) (1 / 120) := by
-  have h := slot_lO (k := 5) le_rfl ⟨2, rfl⟩ c h0 h1
+  have h := slot_lO (k := 5) (by norm_num) ⟨2, rfl⟩ c h0 h1
   rw [show (5 - 1 : ℕ) = 4 from rfl, bernoulli_four_div] at h
   have e : -((-1 : ℝ) / 120) = 1 / 120 := by norm_num
   rw [e] at h
