@@ -176,4 +176,5 @@ import Tower.C6.LetterIBP
 import Tower.C6.FLDeriv
 import Tower.C6.FayCoef
 import Tower.C6.FayPoint
+import Tower.C6.Bilateral
 import Tower.Audit
