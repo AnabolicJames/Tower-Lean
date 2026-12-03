@@ -197,6 +197,7 @@ import Tower.C6.DFayInt
 import Tower.C6.ProductPart
 import Tower.C6.WordSplit
 import Tower.C6.FourierMellin
+import Tower.C6.LatticeKappa
 
 /-!
 # Axiom audit
@@ -2210,3 +2211,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.mellin_qs_pair
 #print axioms Tower.C6.Ifay3_eq
 #print axioms Tower.C6.Ifay5_eq
+#print axioms Tower.C6.latS
+#print axioms Tower.C6.cl
+#print axioms Tower.C6.latS_one
+#print axioms Tower.C6.hasDerivAt_add_zpow
+#print axioms Tower.C6.hasDerivAt_sub_zpow
+#print axioms Tower.C6.zpow_neg_le_of_le
+#print axioms Tower.C6.zpow_neg_pos
+#print axioms Tower.C6.summable_scaled_zpow
+#print axioms Tower.C6.scaled_le
+#print axioms Tower.C6.summable_latS_term
+#print axioms Tower.C6.hasDerivAt_latS
+#print axioms Tower.C6.latS_eq
