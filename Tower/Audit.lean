@@ -199,6 +199,7 @@ import Tower.C6.WordSplit
 import Tower.C6.FourierMellin
 import Tower.C6.LatticeKappa
 import Tower.C6.MstarSigma
+import Tower.C6.MstarOdd0
 
 /-!
 # Axiom audit
@@ -2235,3 +2236,10 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.hT_term_value
 #print axioms Tower.C6.mellin_hT_pair
 #print axioms Tower.C6.Mstar_lE_neg
+#print axioms Tower.C6.Mstar_sigma0
+#print axioms Tower.C6.hT_pair_bound
+#print axioms Tower.C6.term_value0
+#print axioms Tower.C6.bound_value
+#print axioms Tower.C6.pair_inv_le
+#print axioms Tower.C6.mellin_hT_diff0
+#print axioms Tower.C6.Mstar_lO_zero

@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L81).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L82).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -808,6 +808,11 @@ Wave C6-L81 (`Tower/C6/MstarSigma.lean`), step 14, part 4: **`Mstar_sigma`** —
 **`Mstar_lE_neg`** — for even `l ≥ 2`, `0 < β < 1`, odd `r ≥ 1`:
 `M*(lE l β, -r) = -(-1)^{l/2} (r+l-1)!/(2π)^{r+l} zr(r+l) latS (r+1) β`, so with `latS_eq` the even letters at negative odd
 exponents are `κ`-values times zeta values.
+Wave C6-L82 (`Tower/C6/MstarOdd0.lean`), step 14, part 5: at `w = 0` the lattice sum `Σ_J ((J+x)^{-1} - (J+1-x)^{-1})`
+converges only after pairing.  **`hT_pair_bound`** (mean value theorem in the lattice variable) makes the paired terms absolutely
+summable after integration, so **`mellin_hT_diff0`**: `∫₀^∞ Z^n (hT (n+1) x Z - hT (n+1) (1-x) Z) dZ = n!/(2π)^{n+1} zr(n+1) latS 1 x`;
+with **`Mstar_sigma0`** this gives **`Mstar_lO_zero`**: for odd `l ≥ 3`,
+`M*(lO l β, 0) = -(-1)^{(l-1)/2} (l-1)!/(2π)^l zr(l) π cot(πβ)` (the values needed by the six `k = 2` words).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
