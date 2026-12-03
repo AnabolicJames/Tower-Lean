@@ -179,4 +179,9 @@ import Tower.C6.RegBound
 import Tower.C6.RegDeriv
 import Tower.C6.CurveTop
 import Tower.C6.CurveBot
+import Tower.C6.CurveSigma
+import Tower.C6.CurveLetter
+import Tower.C6.WeightOne
+import Tower.C6.WeightOneCot
+import Tower.C6.LetterIBP
 import Tower.Audit

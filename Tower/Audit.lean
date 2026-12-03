@@ -166,6 +166,11 @@ import Tower.C6.RegBound
 import Tower.C6.RegDeriv
 import Tower.C6.CurveTop
 import Tower.C6.CurveBot
+import Tower.C6.CurveSigma
+import Tower.C6.CurveLetter
+import Tower.C6.WeightOne
+import Tower.C6.WeightOneCot
+import Tower.C6.LetterIBP
 
 /-!
 # Axiom audit
@@ -1989,3 +1994,83 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.abs_twx_le
 #print axioms Tower.C6.tw_taylor
 #print axioms Tower.C6.hasDerivAt_tw
+#print axioms Tower.C6.PPB.mono_rate
+#print axioms Tower.C6.PPB.mono_deg
+#print axioms Tower.C6.coeff_abs_le_sum
+#print axioms Tower.C6.IsPP.exists_PPB
+#print axioms Tower.C6.LB.rate_pos
+#print axioms Tower.C6.LB.mono_rate
+#print axioms Tower.C6.LB.mono_deg
+#print axioms Tower.C6.IsLetter.exists_LB
+#print axioms Tower.C6.ppb_zero
+#print axioms Tower.C6.lb_zero
+#print axioms Tower.C6.LD.rate_pos
+#print axioms Tower.C6.LD.mono
+#print axioms Tower.C6.RI3_hasDerivAt'
+#print axioms Tower.C6.ldx_const
+#print axioms Tower.C6.continuous_ew
+#print axioms Tower.C6.continuousOn_dS
+#print axioms Tower.C6.continuousOn_dC
+#print axioms Tower.C6.hasDerivAt_bernoulliFun_div
+#print axioms Tower.C6.hasDerivAt_hT_x
+#print axioms Tower.C6.hasDerivAt_hT_one_sub
+#print axioms Tower.C6.dsigma_even
+#print axioms Tower.C6.dsigma_odd
+#print axioms Tower.C6.ppb_of_bounds
+#print axioms Tower.C6.ppb_of_bounds2
+#print axioms Tower.C6.lb_of_bounds2
+#print axioms Tower.C6.twx_soft_le
+#print axioms Tower.C6.tw_taylor_soft
+#print axioms Tower.C6.continuous_bernoulliFun
+#print axioms Tower.C6.bernoulli_taylor
+#print axioms Tower.C6.continuousOn_lE
+#print axioms Tower.C6.continuousOn_lO
+#print axioms Tower.C6.LD.comp_mul
+#print axioms Tower.C6.LDx.comp_mul
+#print axioms Tower.C6.rem_even_eq
+#print axioms Tower.C6.lb_dlE
+#print axioms Tower.C6.lb_rem_lE
+#print axioms Tower.C6.ldx_lE_x
+#print axioms Tower.C6.ldx_lE
+#print axioms Tower.C6.rem_odd_eq
+#print axioms Tower.C6.lb_dlO
+#print axioms Tower.C6.lb_rem_lO
+#print axioms Tower.C6.ldx_lO_x
+#print axioms Tower.C6.ldx_lO
+#print axioms Tower.C6.one_add_mul_exp_neg_le
+#print axioms Tower.C6.twr_zero_zero
+#print axioms Tower.C6.twrx_zero_one
+#print axioms Tower.C6.hasDerivAt_mul_tw00
+#print axioms Tower.C6.hasDerivAt_lO1G
+#print axioms Tower.C6.hasDerivAt_lO_one
+#print axioms Tower.C6.lO_one_eq
+#print axioms Tower.C6.isPP_lO_one
+#print axioms Tower.C6.sq_mul_exp_neg_le
+#print axioms Tower.C6.gY_diff_bounds
+#print axioms Tower.C6.gY_diff_abs_le
+#print axioms Tower.C6.tendsto_gY
+#print axioms Tower.C6.hasSum_telescope_inv
+#print axioms Tower.C6.hasSum_cot_real
+#print axioms Tower.C6.hasSum_twr_zero_zero_J
+#print axioms Tower.C6.tendsto_mul_tw_diff
+#print axioms Tower.C6.tendsto_lO_one_atTop
+#print axioms Tower.C6.cone_eq
+#print axioms Tower.C6.lO_one_eq_cot
+#print axioms Tower.C6.IsPrim.RI3_left
+#print axioms Tower.C6.IsPrim.RI3_mid
+#print axioms Tower.C6.IsPrim.RI3_right
+#print axioms Tower.C6.isPrim_zero
+#print axioms Tower.C6.isPrim_lE_two
+#print axioms Tower.C6.isPrim_lE
+#print axioms Tower.C6.isPrim_lO
+#print axioms Tower.C6.isLetter_dlE
+#print axioms Tower.C6.isLetter_dlO
+#print axioms Tower.C6.Slot.isLetter
+#print axioms Tower.C6.word_hasDerivAt
+#print axioms Tower.C6.slot_const
+#print axioms Tower.C6.slot_lE_two
+#print axioms Tower.C6.slot_lE
+#print axioms Tower.C6.slot_lO
+#print axioms Tower.C6.slot_lE_four
+#print axioms Tower.C6.slot_lO_three
+#print axioms Tower.C6.slot_lO_five
