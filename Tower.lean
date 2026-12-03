@@ -201,4 +201,5 @@ import Tower.C6.LemmaI1
 import Tower.C6.LemmaI2
 import Tower.C6.LemmaI2c
 import Tower.C6.T1Comb
+import Tower.C6.LemmaRword
 import Tower.Audit
