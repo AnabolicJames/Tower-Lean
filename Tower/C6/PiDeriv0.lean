@@ -22,7 +22,7 @@ theorem PiT_comm (A B : ℕ) (x y : ℝ) (n : ℕ) : PiT A B x y n = PiT B A y x
   ring
 
 theorem PiF0_eq (A B : ℕ) (x : ℝ) (n : ℕ) (Z : ℝ) :
-    PiF0 A B x n Z = 2 * (Z ^ n * Hq A 0 Z * Ht B x Z) - 2 * kap0 A * (Z ^ n * Hq B x Z) := by
+    PiF0 A B x n Z = 2 * (Z ^ n * Hq A 0 Z * Ht B x Z) + 2 * kap0 A * (Z ^ n * Hq B x Z) := by
   unfold PiF0 Ht0 Ht
   ring
 
@@ -39,7 +39,7 @@ theorem abs_PiF0_le (i j n : ℕ) (hn : i + 3 ≤ n) {x0 x : ℝ} (hx0 : 0 < x0)
   have e3 : |2 * kap0 (i + 1) * (Z ^ n * Hq (j + 1) x Z)|
       = 2 * |kap0 (i + 1)| * |Z ^ n * Hq (j + 1) x Z| := by
     rw [abs_mul, abs_mul, abs_two]
-  have h3 := absSub_le (2 * (Z ^ n * Hq (i + 1) 0 Z * Ht (j + 1) x Z)) (2 * kap0 (i + 1) * (Z ^ n * Hq (j + 1) x Z))
+  have h3 := abs_add_le (2 * (Z ^ n * Hq (i + 1) 0 Z * Ht (j + 1) x Z)) (2 * kap0 (i + 1) * (Z ^ n * Hq (j + 1) x Z))
   rw [e2, e3] at h3
   have hk : (0 : ℝ) ≤ 2 * |kap0 (i + 1)| := by positivity
   have h4 := mul_le_mul_of_nonneg_left h2 hk
