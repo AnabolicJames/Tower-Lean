@@ -710,10 +710,10 @@ Plan for Lemma R′ (step 11).  For `f = L_k(α)`, `g = L_l(β)`, `k + l` odd, `
 (integration by parts); (I3) by the σ-map of `f`, Tonelli and the substitution `y = ((J + α)/(μ + 1)) u` in each term,
 `T1 = (ε_k/π) ∫₀^∞ u^{-k} H_{k-1}(β, 1/u) GT_{l-1}(α, u) du`; then `tower_eq_Hq` turns this into completed products.
 
-Wave C6-L64 (`Tower/C6/T1Terms.lean`), step 11, part 1: the term families `phiT` (of `T1`) and `psiT` (of the
-`H`-frame side), indexed by `((m, J), (μ, ν))`; **`phi_subst`** (the substitution in one term), `integral_phiT_eq`,
-`integral_abs_phiT_eq` (the integrals of the terms and of their absolute values agree), `integrableOn_phiT`,
-`integrableOn_psiT`.
+Wave C6-L64 (`Tower/C6/T1Terms.lean`), step 11, part 1: the term families `t1Phi` (of `T1`) and `t1Psi` (of the
+`H`-frame side), indexed by `((m, J), (μ, ν))`; **`phi_subst`** (the substitution in one term), `integral_t1Phi_eq`,
+`integral_abs_t1Phi_eq` (the integrals of the terms and of their absolute values agree), `integrableOn_t1Phi`,
+`integrableOn_t1Psi`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

@@ -6,11 +6,11 @@ import Tower.C6.PiDeriv
 
 For a word `RI2 (L_k α) (L_l β)` (`k + l` odd) the absolutely convergent part is
 `T1 = ∫₀^∞ y^{-k} hT_k(α, 1/y) · Σ μ^{-1} ν^{l-2} τ(2πμβ) e^{-2πμνy} dy` (and the same at `1 - α`).
-Its terms, indexed by `p = ((m, J), (μ, ν))` (shifted by one), are `phiT a b x β p` (`k = a + 2`, `l = b + 2`); in each
-of them the substitution `y = ((J + x)/(μ + 1)) u` (`phi_subst`) gives the term `psiT a b x β p` of
-`∫₀^∞ u^{-k} H_{k-1}(β, 1/u) · twr (l-2) 0 x u du`.  So the integrals of the terms agree (`integral_phiT_eq`, and with
-absolute values, `integral_abs_phiT_eq`), and every term is integrable on `(0, ∞)` (`integrableOn_phiT`,
-`integrableOn_psiT`, from `y^{-n} e^{-A/y} ≤ n!/A^n`).
+Its terms, indexed by `p = ((m, J), (μ, ν))` (shifted by one), are `t1Phi a b x β p` (`k = a + 2`, `l = b + 2`); in each
+of them the substitution `y = ((J + x)/(μ + 1)) u` (`phi_subst`) gives the term `t1Psi a b x β p` of
+`∫₀^∞ u^{-k} H_{k-1}(β, 1/u) · twr (l-2) 0 x u du`.  So the integrals of the terms agree (`integral_t1Phi_eq`, and with
+absolute values, `integral_abs_t1Phi_eq`), and every term is integrable on `(0, ∞)` (`integrableOn_t1Phi`,
+`integrableOn_t1Psi`, from `y^{-n} e^{-A/y} ≤ n!/A^n`).
 -/
 
 namespace Tower.C6
@@ -27,14 +27,14 @@ theorem abs_trigK_le (K : ℕ) (θ : ℝ) : |trigK K θ| ≤ 1 := by
   · exact Real.abs_sin_le_one θ
 
 /-- The terms of `y^{-(a+2)} hT_{a+2}(x, 1/y) · Σ (μ+1)^{-1} (ν+1)^b τ e^{-2π(μ+1)(ν+1)y}`. -/
-noncomputable def phiT (a b : ℕ) (x β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) (y : ℝ) : ℝ :=
+noncomputable def t1Phi (a b : ℕ) (x β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) (y : ℝ) : ℝ :=
   ((p.1.2 : ℝ) + x) ^ (a + 1) * ((p.2.2 : ℝ) + 1) ^ b * trigK (a + 1) (2 * π * ((p.2.1 : ℝ) + 1) * β)
     / (((p.2.1 : ℝ) + 1) * y ^ (a + 2))
     * (Real.exp (-(2 * π * ((p.1.1 : ℝ) + 1) * ((p.1.2 : ℝ) + x) / y))
       * Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.2.2 : ℝ) + 1) * y)))
 
 /-- The terms of `u^{-(a+2)} H_{a+1}(β, 1/u) · twr b 0 x u`. -/
-noncomputable def psiT (a b : ℕ) (x β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) (u : ℝ) : ℝ :=
+noncomputable def t1Psi (a b : ℕ) (x β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) (u : ℝ) : ℝ :=
   ((p.2.1 : ℝ) + 1) ^ a * ((p.2.2 : ℝ) + 1) ^ b * trigK (a + 1) (2 * π * ((p.2.1 : ℝ) + 1) * β)
     / u ^ (a + 2)
     * (Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.1.1 : ℝ) + 1) / u))
@@ -68,18 +68,18 @@ theorem phi_subst_aux (a b : ℕ) {A M Q N u : ℝ} (τ : ℝ) (hA : 0 < A) (hM 
     | (field_simp; done)
     | (field_simp; ring)
 
-/-- **The substitution**: with `c = (J + x)/(μ + 1)`, `c · phiT(c u) = psiT(u)` for `u > 0`. -/
+/-- **The substitution**: with `c = (J + x)/(μ + 1)`, `c · t1Phi(c u) = t1Psi(u)` for `u > 0`. -/
 theorem phi_subst (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) {u : ℝ} (hu : 0 < u) :
-    ((p.1.2 : ℝ) + x) / ((p.2.1 : ℝ) + 1) * phiT a b x β p (((p.1.2 : ℝ) + x) / ((p.2.1 : ℝ) + 1) * u)
-      = psiT a b x β p u := by
+    ((p.1.2 : ℝ) + x) / ((p.2.1 : ℝ) + 1) * t1Phi a b x β p (((p.1.2 : ℝ) + x) / ((p.2.1 : ℝ) + 1) * u)
+      = t1Psi a b x β p u := by
   have hA : 0 < (p.1.2 : ℝ) + x := by have := Nat.cast_nonneg (α := ℝ) p.1.2; linarith
   have hM : 0 < (p.2.1 : ℝ) + 1 := by have := Nat.cast_nonneg (α := ℝ) p.2.1; linarith
-  unfold phiT psiT
+  unfold t1Phi t1Psi
   exact phi_subst_aux a b _ hA hM hu
 
-theorem phiT_abs_subst (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) {u : ℝ} (hu : 0 < u) :
-    ((p.1.2 : ℝ) + x) / ((p.2.1 : ℝ) + 1) * |phiT a b x β p (((p.1.2 : ℝ) + x) / ((p.2.1 : ℝ) + 1) * u)|
-      = |psiT a b x β p u| := by
+theorem t1Phi_abs_subst (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) {u : ℝ} (hu : 0 < u) :
+    ((p.1.2 : ℝ) + x) / ((p.2.1 : ℝ) + 1) * |t1Phi a b x β p (((p.1.2 : ℝ) + x) / ((p.2.1 : ℝ) + 1) * u)|
+      = |t1Psi a b x β p u| := by
   have hA : 0 < (p.1.2 : ℝ) + x := by have := Nat.cast_nonneg (α := ℝ) p.1.2; linarith
   have hM : 0 < (p.2.1 : ℝ) + 1 := by have := Nat.cast_nonneg (α := ℝ) p.2.1; linarith
   have hc : 0 < ((p.1.2 : ℝ) + x) / ((p.2.1 : ℝ) + 1) := div_pos hA hM
@@ -93,19 +93,19 @@ theorem integral_Ioi_eq_smul_comp (g : ℝ → ℝ) {c : ℝ} (hc : 0 < c) :
   rw [integral_const_mul, h, ← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
 
 /-- **The integrals of the terms agree.** -/
-theorem integral_phiT_eq (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) :
-    ∫ y in Ioi (0 : ℝ), phiT a b x β p y = ∫ u in Ioi (0 : ℝ), psiT a b x β p u := by
+theorem integral_t1Phi_eq (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) :
+    ∫ y in Ioi (0 : ℝ), t1Phi a b x β p y = ∫ u in Ioi (0 : ℝ), t1Psi a b x β p u := by
   have hA : 0 < (p.1.2 : ℝ) + x := by have := Nat.cast_nonneg (α := ℝ) p.1.2; linarith
   have hM : 0 < (p.2.1 : ℝ) + 1 := by have := Nat.cast_nonneg (α := ℝ) p.2.1; linarith
-  rw [integral_Ioi_eq_smul_comp (phiT a b x β p) (div_pos hA hM)]
+  rw [integral_Ioi_eq_smul_comp (t1Phi a b x β p) (div_pos hA hM)]
   exact setIntegral_congr_fun measurableSet_Ioi (fun u hu => phi_subst a b hx β p hu)
 
-theorem integral_abs_phiT_eq (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) :
-    ∫ y in Ioi (0 : ℝ), |phiT a b x β p y| = ∫ u in Ioi (0 : ℝ), |psiT a b x β p u| := by
+theorem integral_abs_t1Phi_eq (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) :
+    ∫ y in Ioi (0 : ℝ), |t1Phi a b x β p y| = ∫ u in Ioi (0 : ℝ), |t1Psi a b x β p u| := by
   have hA : 0 < (p.1.2 : ℝ) + x := by have := Nat.cast_nonneg (α := ℝ) p.1.2; linarith
   have hM : 0 < (p.2.1 : ℝ) + 1 := by have := Nat.cast_nonneg (α := ℝ) p.2.1; linarith
-  rw [integral_Ioi_eq_smul_comp (fun y => |phiT a b x β p y|) (div_pos hA hM)]
-  exact setIntegral_congr_fun measurableSet_Ioi (fun u hu => phiT_abs_subst a b hx β p hu)
+  rw [integral_Ioi_eq_smul_comp (fun y => |t1Phi a b x β p y|) (div_pos hA hM)]
+  exact setIntegral_congr_fun measurableSet_Ioi (fun u hu => t1Phi_abs_subst a b hx β p hu)
 
 /-! ### Each term is integrable -/
 
@@ -119,20 +119,20 @@ theorem inv_pow_mul_exp_le (n : ℕ) {A y : ℝ} (hA : 0 < A) (hy : 0 < y) :
   rw [e]
   exact h
 
-theorem measurable_phiT (a b : ℕ) (x β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) : Measurable (phiT a b x β p) := by
-  unfold phiT
+theorem measurable_t1Phi (a b : ℕ) (x β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) : Measurable (t1Phi a b x β p) := by
+  unfold t1Phi
   first
     | fun_prop
     | measurability
 
-theorem measurable_psiT (a b : ℕ) (x β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) : Measurable (psiT a b x β p) := by
-  unfold psiT
+theorem measurable_t1Psi (a b : ℕ) (x β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) : Measurable (t1Psi a b x β p) := by
+  unfold t1Psi
   first
     | fun_prop
     | measurability
 
-theorem integrableOn_phiT (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) :
-    IntegrableOn (phiT a b x β p) (Ioi 0) := by
+theorem integrableOn_t1Phi (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) :
+    IntegrableOn (t1Phi a b x β p) (Ioi 0) := by
   have hA : 0 < (p.1.2 : ℝ) + x := by have := Nat.cast_nonneg (α := ℝ) p.1.2; linarith
   have hM : 0 < (p.2.1 : ℝ) + 1 := by have := Nat.cast_nonneg (α := ℝ) p.2.1; linarith
   have hQ : 0 < (p.1.1 : ℝ) + 1 := by have := Nat.cast_nonneg (α := ℝ) p.1.1; linarith
@@ -150,15 +150,15 @@ theorem integrableOn_phiT (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (�
   have hg : IntegrableOn
       (fun y : ℝ => D * F * Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.2.2 : ℝ) + 1)) * y)) (Ioi 0) :=
     Integrable.const_mul (exp_neg_integrableOn_Ioi 0 hB) (D * F)
-  refine hg.mono' (measurable_phiT a b x β p).aestronglyMeasurable ?_
+  refine hg.mono' (measurable_t1Phi a b x β p).aestronglyMeasurable ?_
   refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall (fun y hy => ?_))
   have hy0 : 0 < y := hy
-  show ‖phiT a b x β p y‖ ≤ D * F * Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.2.2 : ℝ) + 1)) * y)
-  have hform : phiT a b x β p y = (D * trigK (a + 1) (2 * π * ((p.2.1 : ℝ) + 1) * β))
+  show ‖t1Phi a b x β p y‖ ≤ D * F * Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.2.2 : ℝ) + 1)) * y)
+  have hform : t1Phi a b x β p y = (D * trigK (a + 1) (2 * π * ((p.2.1 : ℝ) + 1) * β))
       * (Real.exp (-(2 * π * ((p.1.1 : ℝ) + 1) * ((p.1.2 : ℝ) + x) / y)) / y ^ (a + 2)
         * Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.2.2 : ℝ) + 1)) * y)) := by
     rw [hD, neg_mul]
-    unfold phiT
+    unfold t1Phi
     ring
   have hE2 : 0 < Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.2.2 : ℝ) + 1)) * y) := Real.exp_pos _
   have hE1 : 0 ≤ Real.exp (-(2 * π * ((p.1.1 : ℝ) + 1) * ((p.1.2 : ℝ) + x) / y)) / y ^ (a + 2) :=
@@ -178,8 +178,8 @@ theorem integrableOn_phiT (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (�
         mul_le_mul h1 h2 (mul_nonneg hE1 hE2.le) (by rw [mul_one]; exact hD0)
     _ = D * F * Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.2.2 : ℝ) + 1)) * y) := by ring
 
-theorem integrableOn_psiT (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) :
-    IntegrableOn (psiT a b x β p) (Ioi 0) := by
+theorem integrableOn_t1Psi (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (ℕ × ℕ) × (ℕ × ℕ)) :
+    IntegrableOn (t1Psi a b x β p) (Ioi 0) := by
   have hA : 0 < (p.1.2 : ℝ) + x := by have := Nat.cast_nonneg (α := ℝ) p.1.2; linarith
   have hM : 0 < (p.2.1 : ℝ) + 1 := by have := Nat.cast_nonneg (α := ℝ) p.2.1; linarith
   have hQ : 0 < (p.1.1 : ℝ) + 1 := by have := Nat.cast_nonneg (α := ℝ) p.1.1; linarith
@@ -196,15 +196,15 @@ theorem integrableOn_psiT (a b : ℕ) {x : ℝ} (hx : 0 < x) (β : ℝ) (p : (�
   have hg : IntegrableOn
       (fun u : ℝ => D * F * Real.exp (-(2 * π * ((p.2.2 : ℝ) + 1) * ((p.1.2 : ℝ) + x)) * u)) (Ioi 0) :=
     Integrable.const_mul (exp_neg_integrableOn_Ioi 0 hB) (D * F)
-  refine hg.mono' (measurable_psiT a b x β p).aestronglyMeasurable ?_
+  refine hg.mono' (measurable_t1Psi a b x β p).aestronglyMeasurable ?_
   refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall (fun u hu => ?_))
   have hu0 : 0 < u := hu
-  show ‖psiT a b x β p u‖ ≤ D * F * Real.exp (-(2 * π * ((p.2.2 : ℝ) + 1) * ((p.1.2 : ℝ) + x)) * u)
-  have hform : psiT a b x β p u = (D * trigK (a + 1) (2 * π * ((p.2.1 : ℝ) + 1) * β))
+  show ‖t1Psi a b x β p u‖ ≤ D * F * Real.exp (-(2 * π * ((p.2.2 : ℝ) + 1) * ((p.1.2 : ℝ) + x)) * u)
+  have hform : t1Psi a b x β p u = (D * trigK (a + 1) (2 * π * ((p.2.1 : ℝ) + 1) * β))
       * (Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.1.1 : ℝ) + 1) / u)) / u ^ (a + 2)
         * Real.exp (-(2 * π * ((p.2.2 : ℝ) + 1) * ((p.1.2 : ℝ) + x)) * u)) := by
     rw [hD, neg_mul]
-    unfold psiT
+    unfold t1Psi
     ring
   have hE2 : 0 < Real.exp (-(2 * π * ((p.2.2 : ℝ) + 1) * ((p.1.2 : ℝ) + x)) * u) := Real.exp_pos _
   have hE1 : 0 ≤ Real.exp (-(2 * π * ((p.2.1 : ℝ) + 1) * ((p.1.1 : ℝ) + 1) / u)) / u ^ (a + 2) :=
