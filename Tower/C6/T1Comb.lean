@@ -19,6 +19,10 @@ theorem abs_add_mul_le (A B s : ℝ) : ‖A + s * B‖ ≤ |A| + |s| * |B| := by
   calc |A + s * B| ≤ |A| + |s * B| := abs_add_le A (s * B)
     _ = |A| + |s| * |B| := by rw [abs_mul]
 
+theorem abs_add_mul_le' (A B s : ℝ) : ‖A + s * B‖ ≤ |A| - -|s| * |B| := by
+  rw [neg_mul, sub_neg_eq_add]
+  exact abs_add_mul_le A B s
+
 /-- **The combined Tonelli identity.** -/
 theorem tonelli_T1_comb (a b : ℕ) {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (β s : ℝ) :
     ∫ y in Ioi (0 : ℝ), (hT (a + 2) α y⁻¹ / y ^ (a + 2) * SBs a b β y
@@ -35,31 +39,41 @@ theorem tonelli_T1_comb (a b : ℕ) {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (
   have hint : ∀ p, Integrable (fun y => t1Phi a b α β p y + s * t1Phi a b (1 - α) β p y)
       (volume.restrict (Ioi 0)) := by
     intro p
-    have h := Integrable.add (iP1 p) (Integrable.const_mul (iP2 p) s)
+    have h := Integrable.add (ε' := ℝ) (iP1 p) (Integrable.const_mul (iP2 p) s)
     exact h
   have hint' : ∀ p, Integrable (fun u => t1Psi a b α β p u + s * t1Psi a b (1 - α) β p u)
       (volume.restrict (Ioi 0)) := by
     intro p
-    have h := Integrable.add (iQ1 p) (Integrable.const_mul (iQ2 p) s)
+    have h := Integrable.add (ε' := ℝ) (iQ1 p) (Integrable.const_mul (iQ2 p) s)
     exact h
   have hS1 := summable_integral_abs_t1Phi a b hα0 hα1' β
   have hS2 := summable_integral_abs_t1Phi a b hβ0 hβ1 β
   have hle : ∀ p, ∫ y in Ioi (0 : ℝ), ‖t1Phi a b α β p y + s * t1Phi a b (1 - α) β p y‖
       ≤ (∫ y in Ioi (0 : ℝ), |t1Phi a b α β p y|) + |s| * ∫ y in Ioi (0 : ℝ), |t1Phi a b (1 - α) β p y| := by
     intro p
-    rw [← integral_const_mul, ← integral_add (Integrable.abs (iP1 p))
-      (Integrable.const_mul (Integrable.abs (iP2 p)) |s|)]
+    have hA1 := Integrable.abs (β := ℝ) (iP1 p)
+    have hA2 := Integrable.abs (β := ℝ) (iP2 p)
+    have hA2' := Integrable.const_mul hA2 (-|s|)
+    have hB := Integrable.sub hA1 hA2'
     have hN := (hint p).norm
-    have hB := Integrable.add (Integrable.abs (iP1 p)) (Integrable.const_mul (Integrable.abs (iP2 p)) |s|)
-    exact integral_mono hN hB (fun y => abs_add_mul_le (t1Phi a b α β p y) (t1Phi a b (1 - α) β p y) s)
+    have hmono : ∫ y in Ioi (0 : ℝ), ‖t1Phi a b α β p y + s * t1Phi a b (1 - α) β p y‖
+        ≤ ∫ y in Ioi (0 : ℝ), (|t1Phi a b α β p y| - -|s| * |t1Phi a b (1 - α) β p y|) :=
+      integral_mono hN hB (fun y => abs_add_mul_le' (t1Phi a b α β p y) (t1Phi a b (1 - α) β p y) s)
+    rw [integral_sub hA1 hA2', integral_const_mul] at hmono
+    linarith
   have hle' : ∀ p, ∫ u in Ioi (0 : ℝ), ‖t1Psi a b α β p u + s * t1Psi a b (1 - α) β p u‖
       ≤ (∫ u in Ioi (0 : ℝ), |t1Psi a b α β p u|) + |s| * ∫ u in Ioi (0 : ℝ), |t1Psi a b (1 - α) β p u| := by
     intro p
-    rw [← integral_const_mul, ← integral_add (Integrable.abs (iQ1 p))
-      (Integrable.const_mul (Integrable.abs (iQ2 p)) |s|)]
+    have hA1 := Integrable.abs (β := ℝ) (iQ1 p)
+    have hA2 := Integrable.abs (β := ℝ) (iQ2 p)
+    have hA2' := Integrable.const_mul hA2 (-|s|)
+    have hB := Integrable.sub hA1 hA2'
     have hN := (hint' p).norm
-    have hB := Integrable.add (Integrable.abs (iQ1 p)) (Integrable.const_mul (Integrable.abs (iQ2 p)) |s|)
-    exact integral_mono hN hB (fun u => abs_add_mul_le (t1Psi a b α β p u) (t1Psi a b (1 - α) β p u) s)
+    have hmono : ∫ u in Ioi (0 : ℝ), ‖t1Psi a b α β p u + s * t1Psi a b (1 - α) β p u‖
+        ≤ ∫ u in Ioi (0 : ℝ), (|t1Psi a b α β p u| - -|s| * |t1Psi a b (1 - α) β p u|) :=
+      integral_mono hN hB (fun u => abs_add_mul_le' (t1Psi a b α β p u) (t1Psi a b (1 - α) β p u) s)
+    rw [integral_sub hA1 hA2', integral_const_mul] at hmono
+    linarith
   have hSn : Summable (fun p => ∫ y in Ioi (0 : ℝ), ‖t1Phi a b α β p y + s * t1Phi a b (1 - α) β p y‖) :=
     Summable.of_nonneg_of_le (fun p => integral_nonneg (fun y => norm_nonneg _)) hle (hS1.add (hS2.mul_left |s|))
   have hSn' : Summable (fun p => ∫ u in Ioi (0 : ℝ), ‖t1Psi a b α β p u + s * t1Psi a b (1 - α) β p u‖) := by

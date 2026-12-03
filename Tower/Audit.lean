@@ -2052,3 +2052,4 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.GTw_comb
 #print axioms Tower.C6.T1_lO_lE
 #print axioms Tower.C6.T1_lE_lO
+#print axioms Tower.C6.abs_add_mul_le'
