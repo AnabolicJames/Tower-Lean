@@ -179,10 +179,6 @@ theorem qs_zero (a b : ℕ) (Z : ℝ) : qs a b 0 Z = 0 := by
 
 /-! ### Continuity in `Z` -/
 
-theorem continuous_ew (p : ℕ × ℕ) : Continuous (fun Z : ℝ => ew Z p) := by
-  unfold ew
-  fun_prop
-
 theorem continuousOn_qc (a b : ℕ) (x : ℝ) : ContinuousOn (fun Z => qc a b x Z) (Ioi 0) := by
   intro Z hZ
   have hZ0 : (0 : ℝ) < Z := hZ

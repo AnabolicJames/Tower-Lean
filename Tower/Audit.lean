@@ -1892,7 +1892,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.qc_neg
 #print axioms Tower.C6.qs_neg
 #print axioms Tower.C6.qs_zero
-#print axioms Tower.C6.continuous_ew
 #print axioms Tower.C6.continuousOn_qc
 #print axioms Tower.C6.continuousOn_qs
 #print axioms Tower.C6.sK_of_even
