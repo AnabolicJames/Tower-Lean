@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L60).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L61).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -680,6 +680,15 @@ letters and the derivative letters in this notation (`lc_eq_qc`, `ls_eq_qs`, `dS
 in `Z`; the letters `Hq K` (`qc (K-1) 0` for even `K`, `qs (K-1) 0` for odd `K`) with **`hasDerivAt_Hq_x`**:
 `∂ₓ H_K = sK K · 2π · H_{K+1}`.  Next: the polynomials `κ_K` in `cot(πx)`, the towers and their relation to `H_K`
 (the weight-one σ-map differentiated in `x`).
+
+Wave C6-L61 (`Tower/C6/KappaTower.lean`), step 10, part 2: `hasDerivAt_cot_pi`; the polynomials `kapP K` with
+`κ_K(x) = kap K x = (kapP K)(cot(πx))`, `κ_1 = cot(πx)/2`, and **`hasDerivAt_kap`**: `∂ₓ κ_K = sK K · 2π · κ_{K+1}`
+(the rule of `H_K`, so `2 H_K + κ_K` is closed under `∂ₓ`); the towers
+`GTw j x t = Σ n^j [e^{-2πn(J+x)t} + (-1)^{j+1} e^{-2πn(J+1-x)t}]` with **`hasDerivAt_GTw`**: `∂ₓ GTw j = -2πt GTw (j+1)`,
+and the corrections `corrT` of weight one and two; **`tower_eq_Hq`**: for `0 < x < 1`, `t > 0` and every `j`,
+`GTw j x t - corrT j x t = cL (j+1) t^{-(j+1)} (2 H_{j+1}(x, 1/t) + κ_{j+1}(x))`, by induction on `j` from the σ-map
+of weight one (`lO_one_eq_cot`), differentiating in `x`; `Hq_eq_tower` (solved for the completed letter).  Next: the
+behaviour of the completed letters as `Z → 0`, the product integrals and their derivative in `t`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
