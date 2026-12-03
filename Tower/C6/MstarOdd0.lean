@@ -88,8 +88,11 @@ theorem hT_pair_bound (n : ℕ) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (J : ℕ) 
       (Z ^ n * ((n : ℝ) * s ^ (n - 1) * Real.exp (-(c * s * Z)) + s ^ n * (Real.exp (-(c * s * Z)) * (-(c * Z))))) s := by
     intro s
     have h1 : HasDerivAt (fun s : ℝ => -(c * s * Z)) (-(c * Z)) s := by
-      have h := (((hasDerivAt_id s).const_mul c).mul_const Z).neg
-      simpa using h
+      have e : (fun s : ℝ => -(c * s * Z)) = fun s => s * (-(c * Z)) := by
+        funext y
+        ring
+      rw [e]
+      exact hasDerivAt_mul_const _
     exact ((hasDerivAt_pow n s).mul h1.exp).const_mul (Z ^ n)
   have hbound : ∀ s ∈ Icc ((J : ℝ) + min x (1 - x)) ((J : ℝ) + 1),
       ‖Z ^ n * ((n : ℝ) * s ^ (n - 1) * Real.exp (-(c * s * Z)) + s ^ n * (Real.exp (-(c * s * Z)) * (-(c * Z))))‖
