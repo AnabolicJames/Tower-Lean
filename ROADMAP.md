@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L59).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L60).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -665,6 +665,21 @@ vanish).  **`fLd_eq_fL2`**: `fLd t = fL2 t` on `(0, 1/3)`, where `fL2` is a comb
 20 of total weight 9 (`RI₂(lO 3, lE 6)`, `RI₂(lO 5, lE 4)`), 15 of weight 7 and 2 of weight 5 (the boundary terms), all
 of odd total weight; **`hasDerivAt_fL2`**: `HasDerivAt fL (fL2 t) t`.  Next: Lemma R (Rogers–Zudilin on the line) for
 the words `RI₂(E_u, E_v)` of odd total weight.
+
+Plan for the rest of Theorem B (steps 10 ff., "H-frame").  After the Rogers–Zudilin substitution both factors are kept as
+`q`-series in the same variable `Z`: with `H_K(x, Z) = Σ m^{K-1} cos/sin(2πmx) e^{-2πmnZ}` (power on `m`), every word is
+`RI₂(L_k(α), L_l(β)) = c · ∫₀^∞ Z^{k+l-3} (H̃_{k-1}(β) H̃_{l-1}(α) - κκ) dZ` + Mellin transforms of single letters, where
+`H̃_K = 2 H_K + κ_K` and `κ_K` is a polynomial in `cot(πx)`; all product integrals converge absolutely.  The antiderivative
+is `Ψ(t) = Σ_q d_q ∫ Z^{A+B} (H̃_A(at) H̃_B(bt) - κκ) dZ` (36 terms), its derivative is taken under the integral sign, and the
+matching with `fL2` needs two instances of Fay's identity for the derivatives of `Λ₁`.
+
+Wave C6-L60 (`Tower/C6/QSeries2.lean`), step 10, part 1: the two-parameter `q`-series `qc a b x Z`, `qs a b x Z`
+(`Σ m^a n^b cos/sin(2πmx) e^{-2πmnZ}`): summability and the majorant `mnS` (`abs_qc_le`, `abs_qs_le`),
+**`hasDerivAt_qc_x`**, **`hasDerivAt_qs_x`** (`∂ₓ qc a b = -2π qs (a+1) b`, `∂ₓ qs a b = 2π qc (a+1) b`), the line
+letters and the derivative letters in this notation (`lc_eq_qc`, `ls_eq_qs`, `dS_eq_qs`, `dC_eq_qc`), parity, continuity
+in `Z`; the letters `Hq K` (`qc (K-1) 0` for even `K`, `qs (K-1) 0` for odd `K`) with **`hasDerivAt_Hq_x`**:
+`∂ₓ H_K = sK K · 2π · H_{K+1}`.  Next: the polynomials `κ_K` in `cot(πx)`, the towers and their relation to `H_K`
+(the weight-one σ-map differentiated in `x`).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

@@ -189,4 +189,5 @@ import Tower.C6.FayGroups
 import Tower.C6.LetterSixZero
 import Tower.C6.RegLin2
 import Tower.C6.FLRegroup
+import Tower.C6.QSeries2
 import Tower.Audit

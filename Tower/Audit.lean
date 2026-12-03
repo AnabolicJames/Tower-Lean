@@ -176,6 +176,7 @@ import Tower.C6.FayGroups
 import Tower.C6.LetterSixZero
 import Tower.C6.RegLin2
 import Tower.C6.FLRegroup
+import Tower.C6.QSeries2
 
 /-!
 # Axiom audit
@@ -1876,3 +1877,31 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.fLd_pf_5_3
 #print axioms Tower.C6.fLd_eq_fL2
 #print axioms Tower.C6.hasDerivAt_fL2
+#print axioms Tower.C6.qc_term_le
+#print axioms Tower.C6.qs_term_le
+#print axioms Tower.C6.summable_qc_term
+#print axioms Tower.C6.summable_qs_term
+#print axioms Tower.C6.abs_qc_le
+#print axioms Tower.C6.abs_qs_le
+#print axioms Tower.C6.hasDerivAt_qc_x
+#print axioms Tower.C6.hasDerivAt_qs_x
+#print axioms Tower.C6.lc_eq_qc
+#print axioms Tower.C6.ls_eq_qs
+#print axioms Tower.C6.dS_eq_qs
+#print axioms Tower.C6.dC_eq_qc
+#print axioms Tower.C6.qc_neg
+#print axioms Tower.C6.qs_neg
+#print axioms Tower.C6.qs_zero
+#print axioms Tower.C6.continuous_ew
+#print axioms Tower.C6.continuousOn_qc
+#print axioms Tower.C6.continuousOn_qs
+#print axioms Tower.C6.sK_of_even
+#print axioms Tower.C6.sK_of_odd
+#print axioms Tower.C6.Hq_of_even
+#print axioms Tower.C6.Hq_of_odd
+#print axioms Tower.C6.Hq_succ_of_even
+#print axioms Tower.C6.Hq_succ_of_odd
+#print axioms Tower.C6.hasDerivAt_Hq_x
+#print axioms Tower.C6.Hq_neg
+#print axioms Tower.C6.abs_Hq_le
+#print axioms Tower.C6.continuousOn_Hq
