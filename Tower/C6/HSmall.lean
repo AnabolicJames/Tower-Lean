@@ -34,7 +34,7 @@ theorem absAdd3_le (a b c : ℝ) : |a + b + c| ≤ |a| + |b| + |c| :=
 /-- `Y^j e^{-cY} ≤ j!/c^j` for `c > 0`, `Y ≥ 0`. -/
 theorem pow_mul_exp_le (j : ℕ) {c Y : ℝ} (hc : 0 < c) (hY : 0 ≤ Y) :
     Y ^ j * Real.exp (-(c * Y)) ≤ (j.factorial : ℝ) / c ^ j := by
-  have h := Real.pow_div_factorial_le_exp (mul_nonneg hc.le hY) j
+  have h := Real.pow_div_factorial_le_exp (c * Y) (mul_nonneg hc.le hY) j
   have hf : (0 : ℝ) < (j.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos j
   have hcj : 0 < c ^ j := pow_pos hc j
   have he : 0 < Real.exp (c * Y) := Real.exp_pos _
@@ -266,7 +266,7 @@ theorem abs_PiF_le (i j : ℕ) {x0 x y : ℝ} (hx0 : 0 < x0) (hxl : x0 ≤ x) (h
   have hb2 : 0 ≤ Z ^ (m + 2) * Real.exp (-(π * Z)) := mul_nonneg hZn he0
   unfold PiF
   rw [abs_mul, abs_of_nonneg hZn]
-  rcases le_or_lt Z 1 with hZ1 | hZ1
+  rcases le_total Z 1 with hZ1 | hZ1
   · have hA := (le_div_iff₀ hZ).mp (abs_Ht_le_small i hx0 hxl hxu hZ hZ1)
     have hB := (le_div_iff₀ hZ).mp (abs_Ht_le_small j hx0 hyl hyu hZ hZ1)
     have h := prod_sub_bound_small hZ hZ1 m hA hB (abs_kap_le i hx0 hxl hxu) (abs_kap_le j hx0 hyl hyu)
@@ -285,8 +285,8 @@ theorem abs_PiF_le (i j : ℕ) {x0 x y : ℝ} (hx0 : 0 < x0) (hxl : x0 ≤ x) (h
         + Real.exp π * Real.exp (-(π * Z))) hPM0
       linarith
     linarith
-  · have hd := abs_Ht_sub_kap_le i x hZ1.le
-    have hf := abs_Ht_sub_kap_le j y hZ1.le
+  · have hd := abs_Ht_sub_kap_le i x hZ1
+    have hf := abs_Ht_sub_kap_le j y hZ1
     have he1 : Real.exp (-(π * Z)) ≤ 1 := by
       rw [Real.exp_le_one_iff]
       nlinarith [Real.pi_pos]
