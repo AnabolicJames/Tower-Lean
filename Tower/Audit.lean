@@ -209,6 +209,7 @@ import Tower.C6.RhoClosed
 import Tower.C6.LogMellin
 import Tower.C6.EbarAnti
 import Tower.C6.DegFay
+import Tower.C6.C3Reduce
 
 /-!
 # Axiom audit
@@ -2488,3 +2489,54 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.deg2
 #print axioms Tower.C6.deg3
 #print axioms Tower.C6.deg4
+#print axioms Tower.C6.Ht_1_fivesixths
+#print axioms Tower.C6.Ht_2_fivesixths
+#print axioms Tower.C6.Ht_3_fivesixths
+#print axioms Tower.C6.Ht_4_fivesixths
+#print axioms Tower.C6.Ht_5_fivesixths
+#print axioms Tower.C6.Ht_6_fivesixths
+#print axioms Tower.C6.qc_0_fivesixths
+#print axioms Tower.C6.qs_0_fivesixths
+#print axioms Tower.C6.qc_1_fivesixths
+#print axioms Tower.C6.qs_1_fivesixths
+#print axioms Tower.C6.qc_2_fivesixths
+#print axioms Tower.C6.qs_2_fivesixths
+#print axioms Tower.C6.qc_3_fivesixths
+#print axioms Tower.C6.qs_3_fivesixths
+#print axioms Tower.C6.qc_4_fivesixths
+#print axioms Tower.C6.qs_4_fivesixths
+#print axioms Tower.C6.qc_5_fivesixths
+#print axioms Tower.C6.qs_5_fivesixths
+#print axioms Tower.C6.Ht_1_twothirds
+#print axioms Tower.C6.Ht_2_twothirds
+#print axioms Tower.C6.Ht_3_twothirds
+#print axioms Tower.C6.Ht_4_twothirds
+#print axioms Tower.C6.Ht_5_twothirds
+#print axioms Tower.C6.Ht_6_twothirds
+#print axioms Tower.C6.qc_0_twothirds
+#print axioms Tower.C6.qs_0_twothirds
+#print axioms Tower.C6.qc_1_twothirds
+#print axioms Tower.C6.qs_1_twothirds
+#print axioms Tower.C6.qc_2_twothirds
+#print axioms Tower.C6.qs_2_twothirds
+#print axioms Tower.C6.qc_3_twothirds
+#print axioms Tower.C6.qs_3_twothirds
+#print axioms Tower.C6.qc_4_twothirds
+#print axioms Tower.C6.qs_4_twothirds
+#print axioms Tower.C6.qc_5_twothirds
+#print axioms Tower.C6.qs_5_twothirds
+#print axioms Tower.C6.Ht_1_half
+#print axioms Tower.C6.Ht_3_half
+#print axioms Tower.C6.Ht_5_half
+#print axioms Tower.C6.qs_0_half
+#print axioms Tower.C6.qs_1_half
+#print axioms Tower.C6.qs_2_half
+#print axioms Tower.C6.qs_3_half
+#print axioms Tower.C6.qs_4_half
+#print axioms Tower.C6.qs_5_half
+#print axioms Tower.C6.W4x
+#print axioms Tower.C6.R4x
+#print axioms Tower.C6.W4x_eq
+#print axioms Tower.C6.W6x
+#print axioms Tower.C6.R6x
+#print axioms Tower.C6.W6x_eq
