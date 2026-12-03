@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L62).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L63).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -698,6 +698,11 @@ decay like `e^{-π x₀/Z}`, `abs_GTw_le`, and the corrections of weight one and
 products `PiF A B x y n Z = Z^n (Ht A x Z Ht B y Z - κ_A(x) κ_B(y))` with the majorant `abs_PiF_le`
 (`PM (Z^n + e^π) e^{-πZ}`, `n ≥ 2`) and **`integrableOn_PiF`**; `PiT A B x y n` = the integral over `(0, ∞)`
 (`PiT A B x y (s-1) = Π̃(A, x; B, y; s)`).  Next: the derivative of `PiT A B (a t) (b t) n` in `t` (Lemma D′).
+
+Wave C6-L63 (`Tower/C6/PiDeriv.lean`), step 10, part 4: `hasDerivAt_Ht` (`∂ₓ H̃_K = sK K · 2π · H̃_{K+1}` on `(0, 1)`);
+`hasDerivAt_PiF_t` (the integrand along the ray `(a t, b t)`); **`hasDerivAt_PiT`** (Lemma D′): for `a, b > 0` and
+`0 < a t₀, b t₀ < 1`, `d/dt PiT (i+1) (j+1) (a t) (b t) n = 2π (a sK (i+1) PiT (i+2) (j+1) .. + b sK (j+1) PiT (i+1) (j+2) ..)`,
+by `hasDerivAt_integral_of_dominated_loc_of_deriv_le` with the majorant of `abs_PiF_le` on a neighbourhood of `t₀`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

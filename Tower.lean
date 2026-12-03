@@ -192,4 +192,5 @@ import Tower.C6.FLRegroup
 import Tower.C6.QSeries2
 import Tower.C6.KappaTower
 import Tower.C6.HSmall
+import Tower.C6.PiDeriv
 import Tower.Audit
