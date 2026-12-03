@@ -226,4 +226,5 @@ import Tower.C6.C3Reduce
 import Tower.C6.C3Letters
 import Tower.C6.C3Ring
 import Tower.C6.C3Axis
+import Tower.C6.C3Integrand
 import Tower.Audit
