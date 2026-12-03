@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L52).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L53).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -600,6 +600,13 @@ kinds of terms of the pointwise identity sum to `BS a z₁ · BS b z₂` (`a(m) 
 (`Tame.hasSum_typeA … typeD2`).  **`fay_damped`**: a pointwise identity of the shape of `fayPt_i_j` between tame families
 gives the identity between the products of bilateral series for `q < |z₁|, |z₂|, |z₁z₂|`, `|z₁|, |z₂| < 1`.  Next: the
 radial limit `|z| → 1` and the identification of the bilateral series with the line letters.
+
+Wave C6-L53 (`Tower/C6/FayLimit.lean`), step 9, part 3: the radial limit.  `eC x = e^{2πix}`; `Decay q f`
+(`|f(m)| = O(q^{|m|})`); **`Decay.tendsto_BS`**: `BS f (r e(x)) → BS f (e(x))` as `r → 1⁻` (dominated convergence on `ℤ`).
+`RadLim f x L` (the radial limit of the bilateral series at `e(x)` is `L`), `RadLim.const_mul`, `RadLim.tendsto_sq` (along
+`z₁z₂ = r² e(x₁+x₂)`).  **`fay_limit`**: under the hypotheses of `fay_damped` and radial limits of all the series
+involved, the identity holds between the limits.  Next: the coefficients `cF k q` are tame (decaying for `k ≥ 2`, a
+Heaviside part plus a decaying part for `k = 1`), their radial limits, and the limits as line letters.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

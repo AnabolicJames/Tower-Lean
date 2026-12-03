@@ -164,6 +164,7 @@ import Tower.C6.FLDeriv
 import Tower.C6.FayCoef
 import Tower.C6.FayPoint
 import Tower.C6.Bilateral
+import Tower.C6.FayLimit
 
 /-!
 # Axiom audit
@@ -1751,3 +1752,11 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.Tame.hasSum_typeD1
 #print axioms Tower.C6.Tame.hasSum_typeD2
 #print axioms Tower.C6.fay_damped
+#print axioms Tower.C6.eC_add
+#print axioms Tower.C6.Decay.tame
+#print axioms Tower.C6.summable_pow_natAbs
+#print axioms Tower.C6.Decay.tendsto_BS
+#print axioms Tower.C6.BS_const_mul
+#print axioms Tower.C6.RadLim.const_mul
+#print axioms Tower.C6.RadLim.tendsto_sq
+#print axioms Tower.C6.fay_limit
