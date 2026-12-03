@@ -194,4 +194,5 @@ import Tower.C6.KappaTower
 import Tower.C6.HSmall
 import Tower.C6.PiDeriv
 import Tower.C6.T1Terms
+import Tower.C6.T1Sums
 import Tower.Audit

@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L64).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L65).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -714,6 +714,11 @@ Wave C6-L64 (`Tower/C6/T1Terms.lean`), step 11, part 1: the term families `t1Phi
 `H`-frame side), indexed by `((m, J), (μ, ν))`; **`phi_subst`** (the substitution in one term), `integral_t1Phi_eq`,
 `integral_abs_t1Phi_eq` (the integrals of the terms and of their absolute values agree), `integrableOn_t1Phi`,
 `integrableOn_t1Psi`.
+
+Wave C6-L65 (`Tower/C6/T1Sums.lean`), step 11, part 2: `exp_neg_le_factorial_div`; polynomial bounds at small argument
+`twr_zero_le_poly`, `mnS_zero_le_poly` (with `W2 N = Σ m^{-N} n^{-2}`); the `S2` series `SBs`; `Hq_eq_trigK`;
+**`hasSum_t1Phi`** (the terms `t1Phi` sum to `hT (a+2) x (1/y) / y^{a+2} · SBs a b β y`) and **`hasSum_t1Psi`** (the terms
+`t1Psi` sum to `H_{a+1}(β, 1/u) / u^{a+2} · twr b 0 x u`, after the permutation `t1Perm` of the indices).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

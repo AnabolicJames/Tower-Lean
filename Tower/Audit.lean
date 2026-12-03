@@ -181,6 +181,7 @@ import Tower.C6.KappaTower
 import Tower.C6.HSmall
 import Tower.C6.PiDeriv
 import Tower.C6.T1Terms
+import Tower.C6.T1Sums
 
 /-!
 # Axiom audit
@@ -1964,3 +1965,13 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.measurable_t1Psi
 #print axioms Tower.C6.integrableOn_t1Phi
 #print axioms Tower.C6.integrableOn_t1Psi
+#print axioms Tower.C6.exp_neg_le_factorial_div
+#print axioms Tower.C6.summable_inv_pow_succ
+#print axioms Tower.C6.summable_W2
+#print axioms Tower.C6.twr_zero_le_poly
+#print axioms Tower.C6.mnS_zero_le_poly
+#print axioms Tower.C6.Hq_eq_trigK
+#print axioms Tower.C6.abs_coef_le
+#print axioms Tower.C6.abs_coef_le2
+#print axioms Tower.C6.hasSum_t1Phi
+#print axioms Tower.C6.hasSum_t1Psi
