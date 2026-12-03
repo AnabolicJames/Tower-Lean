@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L50).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L51).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -581,6 +581,16 @@ Wave C6-L50 (`Tower/C6/FLDeriv.lean`, written by `tools/gen_fl_deriv.py`), step 
 `0 < t < 1/3`, `fL` is differentiable at `t` with derivative `fLd t`, a combination of two-letter words whose letters are
 line letters and products of a line letter with a primitive (`lO 1 x - cone x`, `-lE 2 x`, `lO 3 x`, `-lE 4 x`).
 Next: the product (Fay) identities, which turn these products into single letters.
+
+Wave C6-L51 (`Tower/C6/FayCoef.lean`, `Tower/C6/FayPoint.lean` written by `tools/gen_fay_point.py`), step 9, part 1: Fay's
+identity in Fourier form.  The line letters are bilateral Fourier series in the characteristic,
+`Λ_k(x) = Σ_{m ∈ ℤ} c_k(m) e(mx)`, with `c_k(m) = p_k(u(m))`, `u(m) = 1/(1 - q^m)`, `q = e^{-2πy}` (`uq`, `pk`, `c0`, `cF`).
+Fay's identity for the Kronecker series, `F(x₁,α₁) F(x₂,α₂) = F(x₁+x₂,α₁) F(x₂,α₂-α₁) + F(x₁+x₂,α₂) F(x₁,α₁-α₂)`, is in this
+form a pointwise identity between the coefficients at `(m, m+n)`, and its Taylor coefficients in `(α₁, α₂)` are polynomial
+identities in `u(m)`, `u(n)`, `u(m+n)` modulo `uq_mul : u(m) u(n) = u(m+n) (u(m) + u(n) - 1)`, with
+`uq_neg : u(-n) = 1 - u(n)`.  **`fayPt_i_j`** (the seven pairs `(i, j)` of weights 4, 5, 6 that the Gram rung uses): the
+coefficient identity for all integers `m`, `n`, including the lines `n = 0`, `m = 0`, `m + n = 0`, which carry the single
+letters.  Next: the bilateral series, their products, and the passage from the coefficients to the letters.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

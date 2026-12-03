@@ -161,6 +161,8 @@ import Tower.C6.WeightOne
 import Tower.C6.WeightOneCot
 import Tower.C6.LetterIBP
 import Tower.C6.FLDeriv
+import Tower.C6.FayCoef
+import Tower.C6.FayPoint
 
 /-!
 # Axiom audit
@@ -1726,3 +1728,14 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.slot_lO_three
 #print axioms Tower.C6.slot_lO_five
 #print axioms Tower.C6.hasDerivAt_fL
+#print axioms Tower.C6.uq_mul
+#print axioms Tower.C6.uq_neg
+#print axioms Tower.C6.cF_eq_c0
+#print axioms Tower.C6.cF_of_ne
+#print axioms Tower.C6.fayPt_0_2
+#print axioms Tower.C6.fayPt_1_1
+#print axioms Tower.C6.fayPt_0_3
+#print axioms Tower.C6.fayPt_1_2
+#print axioms Tower.C6.fayPt_0_4
+#print axioms Tower.C6.fayPt_1_3
+#print axioms Tower.C6.fayPt_2_2
