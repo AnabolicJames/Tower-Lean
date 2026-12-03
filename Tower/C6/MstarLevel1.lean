@@ -16,11 +16,6 @@ namespace Tower.C6
 
 open Real Filter Topology Set MeasureTheory
 
-theorem lc_eq_qc (k : ℕ) (x Z : ℝ) : lc k x Z = qc 0 (k - 1) x Z := by
-  unfold lc qc
-  refine tsum_congr (fun p => ?_)
-  rw [pow_zero, one_mul]
-
 theorem fC_zero (s : ℕ) : fC s 0 = zr s := by
   unfold fC zr
   refine tsum_congr (fun m => ?_)
