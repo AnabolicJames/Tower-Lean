@@ -59,6 +59,68 @@ theorem hasDerivAt_PiF_t (i j m : ℕ) {a b t Z : ℝ} (ha0 : 0 < a * t) (ha1 : 
   unfold PiFd PiF
   ring
 
+theorem continuousOn_PiFd (i j : ℕ) (a b : ℝ) (m : ℕ) (t : ℝ) : ContinuousOn (PiFd i j a b m t) (Ioi 0) := by
+  have c1 : ContinuousOn (fun Z => PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z) (Ioi 0) :=
+    continuousOn_PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2)
+  have c2 : ContinuousOn (fun Z => PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z) (Ioi 0) :=
+    continuousOn_PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2)
+  have c3 := (continuousOn_const : ContinuousOn (fun _ : ℝ => a * sK (i + 1)) (Ioi 0)).mul c1
+  have c4 := (continuousOn_const : ContinuousOn (fun _ : ℝ => b * sK (j + 1)) (Ioi 0)).mul c2
+  have c5 := (continuousOn_const : ContinuousOn (fun _ : ℝ => 2 * π) (Ioi 0)).mul (c3.add c4)
+  exact c5
+
+/-- The majorant of the derivative integrand, for `a t, b t ∈ [x₀, 1 - x₀]`. -/
+theorem abs_PiFd_le (i j m : ℕ) {a b x0 t Z : ℝ} (ha : 0 < a) (hb : 0 < b) (hx0 : 0 < x0)
+    (h1 : x0 ≤ a * t) (h2 : a * t ≤ 1 - x0) (h3 : x0 ≤ b * t) (h4 : b * t ≤ 1 - x0) (hZ : 0 < Z) :
+    |PiFd i j a b m t Z| ≤ 2 * π * (a * PM (i + 1) j x0 + b * PM i (j + 1) x0)
+      * (Z ^ (m + 2) * Real.exp (-(π * Z)) + Real.exp π * Real.exp (-(π * Z))) := by
+  have e1 := abs_PiF_le (i + 1) j hx0 h1 h2 h3 h4 m hZ
+  have e2 := abs_PiF_le i (j + 1) hx0 h1 h2 h3 h4 m hZ
+  have hpi : 0 < 2 * π := by positivity
+  have t1 : |a * sK (i + 1) * PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z|
+      = a * |PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z| := by
+    rw [abs_mul (a * sK (i + 1)) (PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z),
+      abs_mul a (sK (i + 1)), abs_sK, abs_of_pos ha, mul_one]
+  have t2 : |b * sK (j + 1) * PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z|
+      = b * |PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z| := by
+    rw [abs_mul (b * sK (j + 1)) (PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z),
+      abs_mul b (sK (j + 1)), abs_sK, abs_of_pos hb, mul_one]
+  have t3 := abs_add_le (a * sK (i + 1) * PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z)
+    (b * sK (j + 1) * PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z)
+  rw [t1, t2] at t3
+  have t4 := mul_le_mul_of_nonneg_left e1 ha.le
+  have t5 := mul_le_mul_of_nonneg_left e2 hb.le
+  have t6 : |a * sK (i + 1) * PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z
+      + b * sK (j + 1) * PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z|
+      ≤ (a * PM (i + 1) j x0 + b * PM i (j + 1) x0)
+        * (Z ^ (m + 2) * Real.exp (-(π * Z)) + Real.exp π * Real.exp (-(π * Z))) := by
+    linarith [t3, t4, t5]
+  have t7 := mul_le_mul_of_nonneg_left t6 hpi.le
+  have e : |PiFd i j a b m t Z| = 2 * π * |a * sK (i + 1) * PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z
+      + b * sK (j + 1) * PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z| := by
+    unfold PiFd
+    rw [abs_mul (2 * π), abs_of_pos hpi]
+  rw [e]
+  linarith [t7]
+
+/-- The integral of the derivative integrand. -/
+theorem integral_PiFd (i j m : ℕ) {a b t : ℝ} (ha0 : 0 < a * t) (ha1 : a * t < 1) (hb0 : 0 < b * t)
+    (hb1 : b * t < 1) :
+    ∫ Z in Ioi (0 : ℝ), PiFd i j a b m t Z
+      = 2 * π * (a * sK (i + 1) * PiT (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2)
+        + b * sK (j + 1) * PiT (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2)) := by
+  have hI1 : Integrable (fun Z => a * sK (i + 1) * PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z)
+      (volume.restrict (Ioi 0)) :=
+    Integrable.const_mul (integrableOn_PiF (i + 1) j m ha0 ha1 hb0 hb1) (a * sK (i + 1))
+  have hI2 : Integrable (fun Z => b * sK (j + 1) * PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z)
+      (volume.restrict (Ioi 0)) :=
+    Integrable.const_mul (integrableOn_PiF i (j + 1) m ha0 ha1 hb0 hb1) (b * sK (j + 1))
+  show ∫ Z in Ioi (0 : ℝ), 2 * π * (a * sK (i + 1) * PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z
+      + b * sK (j + 1) * PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z) = _
+  rw [integral_const_mul (2 * π), integral_add hI1 hI2, integral_const_mul (a * sK (i + 1)),
+    integral_const_mul (b * sK (j + 1))]
+  rfl
+
 /-- **Lemma D′**: for `a, b > 0` and `0 < a t₀, b t₀ < 1`,
 `d/dt Π̃(i+1, a t; j+1, b t) = 2π (a sK (i+1) Π̃(i+2, a t; j+1, b t) + b sK (j+1) Π̃(i+1, a t; j+2, b t))`. -/
 theorem hasDerivAt_PiT (i j m : ℕ) {a b t0 : ℝ} (ha : 0 < a) (hb : 0 < b)
@@ -66,7 +128,6 @@ theorem hasDerivAt_PiT (i j m : ℕ) {a b t0 : ℝ} (ha : 0 < a) (hb : 0 < b)
     HasDerivAt (fun t => PiT (i + 1) (j + 1) (a * t) (b * t) (m + 2))
       (2 * π * (a * sK (i + 1) * PiT (i + 1 + 1) (j + 1) (a * t0) (b * t0) (m + 2)
         + b * sK (j + 1) * PiT (i + 1) (j + 1 + 1) (a * t0) (b * t0) (m + 2))) t0 := by
-  -- the neighbourhood: a t, b t stay in (c/2, 1 - c/2)
   obtain ⟨c, hc, hc1, hc2, hc3, hc4⟩ : ∃ c : ℝ, 0 < c ∧ c ≤ a * t0 ∧ c ≤ 1 - a * t0 ∧ c ≤ b * t0 ∧ c ≤ 1 - b * t0 :=
     ⟨min (min (a * t0) (1 - a * t0)) (min (b * t0) (1 - b * t0)),
       lt_min (lt_min ha0 (by linarith)) (lt_min hb0 (by linarith)),
@@ -76,63 +137,37 @@ theorem hasDerivAt_PiT (i j m : ℕ) {a b t0 : ℝ} (ha : 0 < a) (hb : 0 < b)
   have hat2 : a * t0 < 1 - c / 2 := by linarith
   have hbt1 : c / 2 < b * t0 := by linarith
   have hbt2 : b * t0 < 1 - c / 2 := by linarith
-  set s : Set ℝ := (fun t => a * t) ⁻¹' Ioo (c / 2) (1 - c / 2) ∩ (fun t => b * t) ⁻¹' Ioo (c / 2) (1 - c / 2)
-    with hs_def
-  have hs : s ∈ 𝓝 t0 :=
-    inter_mem ((continuous_mul_left a).continuousAt.preimage_mem_nhds (Ioo_mem_nhds hat1 hat2))
-      ((continuous_mul_left b).continuousAt.preimage_mem_nhds (Ioo_mem_nhds hbt1 hbt2))
+  have hx0 : 0 < c / 2 := by linarith
+  obtain ⟨s, hs_def⟩ : ∃ s : Set ℝ,
+      s = (fun t => a * t) ⁻¹' Ioo (c / 2) (1 - c / 2) ∩ (fun t => b * t) ⁻¹' Ioo (c / 2) (1 - c / 2) :=
+    ⟨_, rfl⟩
+  have hca : Continuous fun t : ℝ => a * t := continuous_const.mul continuous_id'
+  have hcb : Continuous fun t : ℝ => b * t := continuous_const.mul continuous_id'
+  have hs : s ∈ 𝓝 t0 := by
+    rw [hs_def]
+    exact inter_mem (hca.continuousAt.preimage_mem_nhds (Ioo_mem_nhds hat1 hat2))
+      (hcb.continuousAt.preimage_mem_nhds (Ioo_mem_nhds hbt1 hbt2))
   have hmem : ∀ t ∈ s, c / 2 < a * t ∧ a * t < 1 - c / 2 ∧ c / 2 < b * t ∧ b * t < 1 - c / 2 := by
     intro t ht
     rw [hs_def] at ht
     exact ⟨ht.1.1, ht.1.2, ht.2.1, ht.2.2⟩
-  have hx0 : 0 < c / 2 := by linarith
-  -- the majorant
-  set M : ℝ := 2 * π * (a * PM (i + 1) j (c / 2) + b * PM i (j + 1) (c / 2)) with hM
+  obtain ⟨M, hM⟩ : ∃ M : ℝ, M = 2 * π * (a * PM (i + 1) j (c / 2) + b * PM i (j + 1) (c / 2)) := ⟨_, rfl⟩
   have hbound_int := integrableOn_PiB M (m + 2)
   have hF_meas : ∀ᶠ t in 𝓝 t0, AEStronglyMeasurable
       (fun Z => PiF (i + 1) (j + 1) (a * t) (b * t) (m + 2) Z) (volume.restrict (Ioi 0)) :=
-    Eventually.of_forall (fun t => (continuousOn_PiF _ _ _ _ _).aestronglyMeasurable measurableSet_Ioi)
-  have hF_int : Integrable (fun Z => PiF (i + 1) (j + 1) (a * t0) (b * t0) (m + 2) Z) (volume.restrict (Ioi 0)) :=
+    Eventually.of_forall (fun t =>
+      (continuousOn_PiF (i + 1) (j + 1) (a * t) (b * t) (m + 2)).aestronglyMeasurable measurableSet_Ioi)
+  have hF_int : Integrable (fun Z => PiF (i + 1) (j + 1) (a * t0) (b * t0) (m + 2) Z)
+      (volume.restrict (Ioi 0)) :=
     integrableOn_PiF i j m ha0 ha1 hb0 hb1
-  have hcd : ContinuousOn (fun Z => PiFd i j a b m t0 Z) (Ioi 0) := by
-    unfold PiFd
-    exact continuousOn_const.mul ((continuousOn_const.mul (continuousOn_PiF _ _ _ _ _)).add
-      (continuousOn_const.mul (continuousOn_PiF _ _ _ _ _)))
   have hF'_meas : AEStronglyMeasurable (fun Z => PiFd i j a b m t0 Z) (volume.restrict (Ioi 0)) :=
-    hcd.aestronglyMeasurable measurableSet_Ioi
+    (continuousOn_PiFd i j a b m t0).aestronglyMeasurable measurableSet_Ioi
   have h_bound : ∀ᵐ Z ∂(volume.restrict (Ioi (0 : ℝ))), ∀ t ∈ s,
       ‖PiFd i j a b m t Z‖ ≤ M * (Z ^ (m + 2) * Real.exp (-(π * Z)) + Real.exp π * Real.exp (-(π * Z))) := by
     refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall (fun Z hZ t ht => ?_))
-    have hZ0 : 0 < Z := hZ
     obtain ⟨h1, h2, h3, h4⟩ := hmem t ht
-    have e1 := abs_PiF_le (i + 1) j hx0 h1.le (by linarith) h3.le (by linarith) m hZ0
-    have e2 := abs_PiF_le i (j + 1) hx0 h1.le (by linarith) h3.le (by linarith) m hZ0
-    have hS0 : 0 ≤ Z ^ (m + 2) * Real.exp (-(π * Z)) + Real.exp π * Real.exp (-(π * Z)) :=
-      add_nonneg (mul_nonneg (pow_nonneg hZ0.le _) (Real.exp_pos _).le)
-        (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
-    have hpi : 0 < 2 * π := by positivity
-    rw [Real.norm_eq_abs]
-    unfold PiFd
-    rw [abs_mul, abs_of_pos hpi]
-    have t1 : |a * sK (i + 1) * PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z|
-        = a * |PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z| := by
-      rw [abs_mul, abs_mul, abs_sK, abs_of_pos ha, mul_one]
-    have t2 : |b * sK (j + 1) * PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z|
-        = b * |PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z| := by
-      rw [abs_mul, abs_mul, abs_sK, abs_of_pos hb, mul_one]
-    have t3 := abs_add_le (a * sK (i + 1) * PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z)
-      (b * sK (j + 1) * PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z)
-    rw [t1, t2] at t3
-    have t4 := mul_le_mul_of_nonneg_left e1 ha.le
-    have t5 := mul_le_mul_of_nonneg_left e2 hb.le
-    have t6 : |a * sK (i + 1) * PiF (i + 1 + 1) (j + 1) (a * t) (b * t) (m + 2) Z
-        + b * sK (j + 1) * PiF (i + 1) (j + 1 + 1) (a * t) (b * t) (m + 2) Z|
-        ≤ (a * PM (i + 1) j (c / 2) + b * PM i (j + 1) (c / 2))
-          * (Z ^ (m + 2) * Real.exp (-(π * Z)) + Real.exp π * Real.exp (-(π * Z))) := by
-      nlinarith [t3, t4, t5]
-    have t7 := mul_le_mul_of_nonneg_left t6 hpi.le
-    rw [hM]
-    linarith [t7]
+    rw [Real.norm_eq_abs, hM]
+    exact abs_PiFd_le i j m ha hb hx0 h1.le h2.le h3.le h4.le hZ
   have h_diff : ∀ᵐ Z ∂(volume.restrict (Ioi (0 : ℝ))), ∀ t ∈ s,
       HasDerivAt (fun t => PiF (i + 1) (j + 1) (a * t) (b * t) (m + 2) Z) (PiFd i j a b m t Z) t := by
     refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall (fun Z hZ t ht => ?_))
@@ -143,15 +178,6 @@ theorem hasDerivAt_PiT (i j m : ℕ) {a b t0 : ℝ} (ha : 0 < a) (hb : 0 < b)
     (μ := volume.restrict (Ioi 0)) (x₀ := t0)
     (bound := fun Z => M * (Z ^ (m + 2) * Real.exp (-(π * Z)) + Real.exp π * Real.exp (-(π * Z))))
     hs hF_meas hF_int hF'_meas h_bound hbound_int h_diff
-  have hI1 := integrableOn_PiF (i + 1) j m ha0 ha1 hb0 hb1
-  have hI2 := integrableOn_PiF i (j + 1) m ha0 ha1 hb0 hb1
-  have hval : ∫ Z in Ioi (0 : ℝ), PiFd i j a b m t0 Z
-      = 2 * π * (a * sK (i + 1) * PiT (i + 1 + 1) (j + 1) (a * t0) (b * t0) (m + 2)
-        + b * sK (j + 1) * PiT (i + 1) (j + 1 + 1) (a * t0) (b * t0) (m + 2)) := by
-    unfold PiFd
-    rw [integral_const_mul, integral_add (Integrable.const_mul hI1 (a * sK (i + 1)))
-      (Integrable.const_mul hI2 (b * sK (j + 1))), integral_const_mul, integral_const_mul]
-    rfl
-  exact key.2.congr_deriv hval
+  exact key.2.congr_deriv (integral_PiFd i j m ha0 ha1 hb0 hb1)
 
 end Tower.C6

@@ -1947,4 +1947,7 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.abs_sK
 #print axioms Tower.C6.hasDerivAt_Ht
 #print axioms Tower.C6.hasDerivAt_PiF_t
+#print axioms Tower.C6.continuousOn_PiFd
+#print axioms Tower.C6.abs_PiFd_le
+#print axioms Tower.C6.integral_PiFd
 #print axioms Tower.C6.hasDerivAt_PiT
