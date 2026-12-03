@@ -125,8 +125,8 @@ def main():
         else:
             lines.append('  ' + ('- ' if c < 0 else '+ ') + body)
     out += '\n'.join(lines) + '\n\n'
-    out += '/-- **`f_L` is differentiable on `(0, 1/3)`, with derivative `fLd`.** -/\n'
     out += 'set_option maxRecDepth 4000 in\n'
+    out += '/-- **`f_L` is differentiable on `(0, 1/3)`, with derivative `fLd`.** -/\n'
     out += 'theorem hasDerivAt_fL {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1 / 3) : HasDerivAt fL (fLd t) t := by\n'
     slots = sorted(set(kl for w, _ in M for kl in w))
     for k, l in slots:

@@ -102,8 +102,8 @@ noncomputable def fLd (t : ℝ) : ℝ :=
   - 110592 * dW 1 3 3 (-(1 / 12)) (fun y => -lE 4 t y) (fun y => lO 1 (3 * t) y - cone (3 * t)) (fun y => -lE 2 (3 * t) y) (lO 5 t) (lE 2 (3 * t)) (lO 3 (3 * t))
   - 110592 * dW 2 3 3 (-(1 / 12)) (fun y => -lE 4 (2 * t) y) (fun y => lO 1 (3 * t) y - cone (3 * t)) (fun y => -lE 2 (3 * t) y) (lO 5 (2 * t)) (lE 2 (3 * t)) (lO 3 (3 * t))
 
-/-- **`f_L` is differentiable on `(0, 1/3)`, with derivative `fLd`.** -/
 set_option maxRecDepth 4000 in
+/-- **`f_L` is differentiable on `(0, 1/3)`, with derivative `fLd`.** -/
 theorem hasDerivAt_fL {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1 / 3) : HasDerivAt fL (fLd t) t := by
   have s2a : Slot t (fun s => lE 2 s) 1 (fun y => lO 1 t y - cone t) (-cone t) := by
     simpa only [one_mul] using slot_lE_two (t := t) 1 (by linarith) (by linarith)
