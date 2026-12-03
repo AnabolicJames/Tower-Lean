@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L94).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L95).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -858,6 +858,10 @@ Wave C6-L94 (`Tower/C6/C3Ring.lean`, by `tools/gen_c3ring.py`), C3 step 4: the e
 as integer combinations of `E₂(q^d)`, `E₄(q^d)` (`LT2y`, `LF4y`); the products of `W4`, `W6` in the ring of `Level6.lean`: **`Q4_eq`**
 (`5 Q4` a combination of `E₄(q^d)` and `θE₂(q^d)`) and **`Q6_eq`** (`147 Q6 = 133772083200 f₆₆ +` a combination of `E₆(q^d)` and `θE₄(q^d)`,
 `f₆₆ = Ψ^W (T_A + T_B)`), by `linear_combination` over `Ram6`, `Rf1`–`Rf9`, `PsiS_Gamf`, `TAs_e2`, `TBs_e2`.
+Wave C6-L95 (`Tower/C6/C3Axis.lean`, by `tools/gen_c3axis.py`), C3 step 5a: evaluation at `q = e^{-2πy}` as the relation `Ev y F a`
+(absolute convergence and value), closed under sums, products and constant multiples; **`wE_eq`**: the coefficients of `E₆ - 1` are `-504 σ₅`
+(Mathlib's `q`-expansion of `E₆` and the uniqueness of `q`-series), so `vE_eq_S5`; the values of `E_k(q^d)`, `θE₂(q^d)`, `θE₄(q^d)`; and
+**`Q4_axis`**, **`Q6_axis`**: the identities of C3Ring as identities of real functions of `y > 0`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

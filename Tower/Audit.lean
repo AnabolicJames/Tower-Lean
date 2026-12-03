@@ -212,6 +212,7 @@ import Tower.C6.DegFay
 import Tower.C6.C3Reduce
 import Tower.C6.C3Letters
 import Tower.C6.C3Ring
+import Tower.C6.C3Axis
 
 /-!
 # Axiom audit
@@ -2577,3 +2578,66 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.Q4_eq
 #print axioms Tower.C6.Q6
 #print axioms Tower.C6.Q6_eq
+#print axioms Tower.C6.Ev
+#print axioms Tower.C6.Ev.add
+#print axioms Tower.C6.Ev.mul
+#print axioms Tower.C6.Ev.cmul
+#print axioms Tower.C6.Ev.sub
+#print axioms Tower.C6.Ev.of_cmul
+#print axioms Tower.C6.Ev.expand
+#print axioms Tower.C6.ev_one
+#print axioms Tower.C6.qa_wE_axis
+#print axioms Tower.C6.wE_eq
+#print axioms Tower.C6.S5
+#print axioms Tower.C6.WE_eq_S5
+#print axioms Tower.C6.vE_eq_S5
+#print axioms Tower.C6.theta_xE_C
+#print axioms Tower.C6.theta_uE_C
+#print axioms Tower.C6.LT2zeroR
+#print axioms Tower.C6.ev_LT2zero
+#print axioms Tower.C6.LT2halfR
+#print axioms Tower.C6.ev_LT2half
+#print axioms Tower.C6.LT2thirdR
+#print axioms Tower.C6.ev_LT2third
+#print axioms Tower.C6.LT2sixthR
+#print axioms Tower.C6.ev_LT2sixth
+#print axioms Tower.C6.LF4zeroR
+#print axioms Tower.C6.ev_LF4zero
+#print axioms Tower.C6.LF4halfR
+#print axioms Tower.C6.ev_LF4half
+#print axioms Tower.C6.LF4thirdR
+#print axioms Tower.C6.ev_LF4third
+#print axioms Tower.C6.LF4sixthR
+#print axioms Tower.C6.ev_LF4sixth
+#print axioms Tower.C6.Q4R
+#print axioms Tower.C6.ev_Q4
+#print axioms Tower.C6.Q4_axis
+#print axioms Tower.C6.Q6R
+#print axioms Tower.C6.ev_Q6
+#print axioms Tower.C6.Q6_axis
+#print axioms Tower.C6.ev_e2_1
+#print axioms Tower.C6.ev_e2_2
+#print axioms Tower.C6.ev_e2_3
+#print axioms Tower.C6.ev_e2_6
+#print axioms Tower.C6.ev_e4_1
+#print axioms Tower.C6.ev_e4_2
+#print axioms Tower.C6.ev_e4_3
+#print axioms Tower.C6.ev_e4_6
+#print axioms Tower.C6.ev_e6_1
+#print axioms Tower.C6.ev_e6_2
+#print axioms Tower.C6.ev_e6_3
+#print axioms Tower.C6.ev_e6_6
+#print axioms Tower.C6.ev_th2_1
+#print axioms Tower.C6.ev_th2_2
+#print axioms Tower.C6.ev_th2_3
+#print axioms Tower.C6.ev_th2_6
+#print axioms Tower.C6.ev_th4_1
+#print axioms Tower.C6.ev_th4_2
+#print axioms Tower.C6.ev_th4_3
+#print axioms Tower.C6.ev_th4_6
+#print axioms Tower.C6.absS_PsiS
+#print axioms Tower.C6.absS_TAs
+#print axioms Tower.C6.absS_TBs
+#print axioms Tower.C6.ev_PsiS
+#print axioms Tower.C6.ev_TAs
+#print axioms Tower.C6.ev_TBs
