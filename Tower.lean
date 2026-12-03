@@ -179,4 +179,6 @@ import Tower.C6.FayPoint
 import Tower.C6.Bilateral
 import Tower.C6.FayLimit
 import Tower.C6.FayCF
+import Tower.C6.FayReal
+import Tower.C6.FayLam
 import Tower.Audit

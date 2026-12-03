@@ -166,6 +166,8 @@ import Tower.C6.FayPoint
 import Tower.C6.Bilateral
 import Tower.C6.FayLimit
 import Tower.C6.FayCF
+import Tower.C6.FayReal
+import Tower.C6.FayLam
 
 /-!
 # Axiom audit
@@ -1771,3 +1773,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.decay_cF
 #print axioms Tower.C6.tame_cF
 #print axioms Tower.C6.radLim_cF
+#print axioms Tower.C6.fay_real
+#print axioms Tower.C6.fayL_0_2
+#print axioms Tower.C6.fayL_1_1
+#print axioms Tower.C6.fayL_0_3
+#print axioms Tower.C6.fayL_1_2
+#print axioms Tower.C6.fayL_0_4
+#print axioms Tower.C6.fayL_1_3
+#print axioms Tower.C6.fayL_2_2
+#print axioms Tower.C6.fayLreg_0_2
+#print axioms Tower.C6.fayLreg_0_3
+#print axioms Tower.C6.fayLreg_0_4
+#print axioms Tower.C6.fayLreg_1_3
