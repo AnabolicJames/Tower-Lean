@@ -159,6 +159,7 @@ import Tower.C6.CurveSigma
 import Tower.C6.CurveLetter
 import Tower.C6.WeightOne
 import Tower.C6.WeightOneCot
+import Tower.C6.LetterIBP
 
 /-!
 # Axiom audit
@@ -1705,3 +1706,21 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.tendsto_lO_one_atTop
 #print axioms Tower.C6.cone_eq
 #print axioms Tower.C6.lO_one_eq_cot
+#print axioms Tower.C6.IsPrim.RI3_left
+#print axioms Tower.C6.IsPrim.RI3_mid
+#print axioms Tower.C6.IsPrim.RI3_right
+#print axioms Tower.C6.isPrim_zero
+#print axioms Tower.C6.isPrim_lE_two
+#print axioms Tower.C6.isPrim_lE
+#print axioms Tower.C6.isPrim_lO
+#print axioms Tower.C6.isLetter_dlE
+#print axioms Tower.C6.isLetter_dlO
+#print axioms Tower.C6.Slot.isLetter
+#print axioms Tower.C6.word_hasDerivAt
+#print axioms Tower.C6.slot_const
+#print axioms Tower.C6.slot_lE_two
+#print axioms Tower.C6.slot_lE
+#print axioms Tower.C6.slot_lO
+#print axioms Tower.C6.slot_lE_four
+#print axioms Tower.C6.slot_lO_three
+#print axioms Tower.C6.slot_lO_five

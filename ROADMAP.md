@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L48).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L49).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -571,6 +571,12 @@ first, `twr 0 0 x Y = Σ_J e^{-s_J}/(1 - e^{-s_J})` (`hasSum_twr_zero_zero_J`); 
 as `Y → 0+` by dominated convergence in `J` (`tendsto_mul_tw_diff`, with `gY_diff_abs_le` from `s² e^{-s} ≤ (1 - e^{-s})²`)
 and the Mittag-Leffler expansion `Σ_J (1/(J+x) - 1/(J+1-x)) = π cot(πx)` on `(0, 1)` (`hasSum_cot_real`, from Mathlib's
 complex statement).  Next: the derivative of `fL` (Leibniz rule, heat equation, integration by parts).
+Wave C6-L49 (`Tower/C6/LetterIBP.lean`), step 8, part 1: the derivative of a word as two-letter words.  The derivative
+letter of `lE k (c t)` is `c ∂_y u`, `u = lO (k-1) (c t)` (`k = 2`: `u = lO 1 (c t) - cone (c t)`), that of `lO k (c t)` is
+`c ∂_y u`, `u = -lE (k-1) (c t)` (`IsPrim`, `isPrim_lE_two`, `isPrim_lE`, `isPrim_lO`).  For three `Slot`s, `word_hasDerivAt`:
+`d/dt RI₃(F₁, F₂, F₃) = c₁ RI₂(u₁ F₂, F₃) + c₂ (RI₂(F₁, u₂ F₃) - RI₂(F₁ u₂, F₃)) + c₃ (b₃ RI₂(F₁, F₂) - RI₂(F₁, F₂ u₃))`.
+Next: the derivative of `fL` itself (generated from the 71 words), then the product (Fay) identities: 25 coefficient
+identities at the arguments `t`, `2t`, `3t`, weights 4 to 6.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
