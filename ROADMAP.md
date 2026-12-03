@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L69).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L70).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -746,6 +746,11 @@ Wave C6-L69 (`Tower/C6/LemmaI2.lean`), step 11, part 6: **`MsAB_rp_ibp`** ((I2) 
 by the fundamental theorem of calculus for `Φ = (r + cg y) y^w` on `(1, ∞)` (`integral_Ioi_of_hasDerivAt_of_tendsto`) and
 `Ψ = (r - A_r(1/y)) y^w` on `(0, 1]` (`integral_eq_sub_of_hasDerivAt_of_tendsto`), with the limits from the exponential
 remainders of `IsPP`.
+
+Wave C6-L70 (`Tower/C6/LemmaI2c.lean`), step 11, part 7: the constants.  For `w ≤ -1` the `A_g` terms cancel termwise
+(`polZero_intA`, `polZero_Ag_succ`, `i2_term`), the `czero` terms cancel and the `cg` terms leave the resonance at `w = -1`
+(`i2_consts`), so **`Mstar_rp_mul`**: `w M*(rp g, w) = M*(g, w+1) - [w = -1] cg`, and **`Mstar_rp_eq`** ((I2)):
+`M*(rp g, 1-k) = M*(g, 2-k)/(1-k) + [k = 2] cg` for `k ≥ 2`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
