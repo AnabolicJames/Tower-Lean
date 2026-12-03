@@ -132,15 +132,21 @@ def main():
         out += '  have %s : %s := %s\n' % (slot_name(k, l), slot_stmt(k, l), slot_proof(k, l))
     for i, (w, c) in enumerate(M):
         out += '  have w%d := word_hasDerivAt\' %s\n' % (i + 1, ' '.join(slot_name(k, l) for k, l in w))
-    expr = ''
+    # the sum is assembled in chunks of six words (a single nested term of depth 71 exceeds the elaborator's recursion depth)
+    out += '  show HasDerivAt (fun s => fL s) (fLd t) t\n'
+    out += '  unfold fL fLd\n'
+    expr, nchunk = '', 0
     for i, (w, c) in enumerate(M):
         t = '(w%d.const_mul %d)' % (i + 1, abs(c))
         if i == 0:
+            assert c > 0
             expr = t
         else:
             expr = '(%s.%s %s)' % (expr, 'fun_sub' if c < 0 else 'fun_add', t)
-    out += '  show HasDerivAt (fun s => fL s) (fLd t) t\n'
-    out += '  unfold fL fLd\n'
+        if (i + 1) % 6 == 0 and i + 1 < len(M):
+            nchunk += 1
+            out += '  have p%d := %s\n' % (nchunk, expr)
+            expr = 'p%d' % nchunk
     out += '  exact %s\n' % expr
     out += '\nend Tower.C6\n'
     open(OUT, 'w').write(out)
