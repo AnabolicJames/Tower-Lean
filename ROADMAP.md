@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L72).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L73).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -761,6 +761,11 @@ Wave C6-L72 (`Tower/C6/LemmaRword.lean`), step 11, part 9: `Z = 1/u` (`integral_
 under the integral (`U_eq_Z`), hence the **per-word Lemma R′** (`lemmaR_lO_lE`, `lemmaR_lE_lO`): for `k = a + 2`, `l = b + 2`, `k + l` odd,
 `RI2(L_k(α), L_l(β)) = (ε_k/π) ∫₀^∞ Z^a H_{a+1}(β, Z) (corrT_b(α, 1/Z) + c_{b+1} Z^{b+1} H̃_{b+1}(α, Z)) dZ - c_g M*(L_k(α), 2)
   + c_f M*(L_l(β), 2-k)/(1-k)` (`c_f = ε_k B_k(α)/k`, `c_g = B_l/l` for `l` even, `0` for `l` odd; the second letter may sit at `β = 0`).
+
+Wave C6-L73 (`Tower/C6/QTsplit.lean`), step 12, part 1: for `0 < α, β < 1` the per-word integral splits into the correction term
+and the completed product: `Z^n H_K(β) H̃_L(α) = (1/2) PiF - κ_K(β) Z^n H_L(α)` (`qt_pt`), `Z^n H_L(α)` is integrable for `n ≥ 1`
+(`integrableOn_powHq`, majorant `MH (Z^n + e^π) e^{-πZ}`), so **`perword_b0`**, **`perword_b1`**, **`perword_bge2`**:
+`∫ = [b=0](α - 1/2) ∫ Z^a H_K(β) - [b=1] ∫ Z^{a+1} H_K(β)/(2π) + c_{b+1} [(1/2) Π̃(K, β; L, α; n) - κ_K(β) ∫ Z^n H_L(α)]`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

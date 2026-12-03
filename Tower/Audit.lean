@@ -189,6 +189,7 @@ import Tower.C6.LemmaI2
 import Tower.C6.LemmaI2c
 import Tower.C6.T1Comb
 import Tower.C6.LemmaRword
+import Tower.C6.QTsplit
 
 /-!
 # Axiom audit
@@ -2059,3 +2060,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.U_eq_Z
 #print axioms Tower.C6.lemmaR_lO_lE
 #print axioms Tower.C6.lemmaR_lE_lO
+#print axioms Tower.C6.MH
+#print axioms Tower.C6.abs_Hq_small
+#print axioms Tower.C6.abs_Hq_large
+#print axioms Tower.C6.pow_succ_mul_small
+#print axioms Tower.C6.abs_powHq_le
+#print axioms Tower.C6.integrableOn_powHq
+#print axioms Tower.C6.qt_pt
+#print axioms Tower.C6.integrableOn_QT
+#print axioms Tower.C6.integral_QT
+#print axioms Tower.C6.perword_bge2
+#print axioms Tower.C6.perword_b0
+#print axioms Tower.C6.perword_b1
