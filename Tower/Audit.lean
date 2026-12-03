@@ -1907,11 +1907,9 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.continuousOn_Hq
 #print axioms Tower.C6.hasDerivAt_cot_pi
 #print axioms Tower.C6.sK_mul_self
-#print axioms Tower.C6.kapP_one
-#print axioms Tower.C6.kapP_succ_succ
 #print axioms Tower.C6.kap_one
 #print axioms Tower.C6.kap_succ_succ
-#print axioms Tower.C6.hasDerivAt_kap
+#print axioms Tower.C6.hasDerivAt_kap_of
 #print axioms Tower.C6.twrx_zero
 #print axioms Tower.C6.hasDerivAt_GTw
 #print axioms Tower.C6.corrT_zero
@@ -1919,5 +1917,8 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.cL_one
 #print axioms Tower.C6.cL_succ_succ
 #print axioms Tower.C6.cL_mul_self
+#print axioms Tower.C6.kap_eq_of_tower
+#print axioms Tower.C6.hasDerivAt_kap_of_tower
 #print axioms Tower.C6.tower_eq_Hq
+#print axioms Tower.C6.hasDerivAt_kap
 #print axioms Tower.C6.Hq_eq_tower

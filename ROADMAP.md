@@ -681,13 +681,14 @@ in `Z`; the letters `Hq K` (`qc (K-1) 0` for even `K`, `qs (K-1) 0` for odd `K`)
 `∂ₓ H_K = sK K · 2π · H_{K+1}`.  Next: the polynomials `κ_K` in `cot(πx)`, the towers and their relation to `H_K`
 (the weight-one σ-map differentiated in `x`).
 
-Wave C6-L61 (`Tower/C6/KappaTower.lean`), step 10, part 2: `hasDerivAt_cot_pi`; the polynomials `kapP K` with
-`κ_K(x) = kap K x = (kapP K)(cot(πx))`, `κ_1 = cot(πx)/2`, and **`hasDerivAt_kap`**: `∂ₓ κ_K = sK K · 2π · κ_{K+1}`
-(the rule of `H_K`, so `2 H_K + κ_K` is closed under `∂ₓ`); the towers
+Wave C6-L61 (`Tower/C6/KappaTower.lean`), step 10, part 2: `hasDerivAt_cot_pi`; `kap K`: `κ_1 = cot(πx)/2`,
+`κ_{K+1} = sK K · κ_K'/(2π)`, and **`hasDerivAt_kap`**: on `(0, 1)`, `∂ₓ κ_K = sK K · 2π · κ_{K+1}` (the rule of `H_K`, so
+`2 H_K + κ_K` is closed under `∂ₓ`; obtained from the towers, `hasDerivAt_kap_of_tower`); the towers
 `GTw j x t = Σ n^j [e^{-2πn(J+x)t} + (-1)^{j+1} e^{-2πn(J+1-x)t}]` with **`hasDerivAt_GTw`**: `∂ₓ GTw j = -2πt GTw (j+1)`,
 and the corrections `corrT` of weight one and two; **`tower_eq_Hq`**: for `0 < x < 1`, `t > 0` and every `j`,
 `GTw j x t - corrT j x t = cL (j+1) t^{-(j+1)} (2 H_{j+1}(x, 1/t) + κ_{j+1}(x))`, by induction on `j` from the σ-map
-of weight one (`lO_one_eq_cot`), differentiating in `x`; `Hq_eq_tower` (solved for the completed letter).  Next: the
+of weight one (`lO_one_eq_cot`): the relation at `t = 1` makes `κ_{j+1}` differentiable on `(0, 1)`, and both sides are
+differentiated in `x`; `Hq_eq_tower` (solved for the completed letter).  Next: the
 behaviour of the completed letters as `Z → 0`, the product integrals and their derivative in `t`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and

@@ -5,15 +5,16 @@ import Tower.C6.QSeries2
 # The Gram rung, step 10 (part 2): the polynomials `κ_K`, the towers, and their relation to `H_K`
 
 * `hasDerivAt_cot_pi`: `∂ₓ cot(πx) = -π (1 + cot²(πx))`.
-* `kapP K`: polynomials with `κ_K(x) = kap K x = (kapP K)(cot(πx))`, `κ_1 = cot(πx)/2` and
-  `∂ₓ κ_K = sK K · 2π · κ_{K+1}` (`hasDerivAt_kap`), the same rule as for `H_K`; so the completed letter
-  `2 H_K + κ_K` is closed under `∂ₓ`.
+* `kap K`: `κ_1 = cot(πx)/2`, `κ_{K+1} = sK K · κ_K' / (2π)`; on `(0, 1)`, `∂ₓ κ_K = sK K · 2π · κ_{K+1}`
+  (`hasDerivAt_kap`, a consequence of the towers), the same rule as for `H_K`; so the completed letter `2 H_K + κ_K`
+  is closed under `∂ₓ`.
 * The towers `GTw j x t = Σ_{n ≥ 1, J ≥ 0} n^j [e^{-2πn(J+x)t} + (-1)^{j+1} e^{-2πn(J+1-x)t}]` (`twr j 0`), with
   `∂ₓ GTw j = -2πt · GTw (j+1)` (`hasDerivAt_GTw`); the corrections `corrT` (`x - 1/2` for `j = 0`, `-1/(2πt)` for
   `j = 1`) obey the same rule.
 * **`tower_eq_Hq`**: for `0 < x < 1`, `t > 0` and every `j`,
   `GTw j x t - corrT j x t = cL (j+1) · t^{-(j+1)} · (2 H_{j+1}(x, 1/t) + κ_{j+1}(x))`, `cL L = (-1)^{⌊L/2⌋}`.
-  Induction on `j`: `j = 0` is the σ-map of weight one (`lO_one_eq_cot`), and the step differentiates in `x`.
+  Induction on `j`: `j = 0` is the σ-map of weight one (`lO_one_eq_cot`); in the step the relation at `t = 1` gives the
+  derivative of `κ_{j+1}` on `(0, 1)` (`hasDerivAt_kap_of_tower`), and both sides are differentiated in `x`.
   `Hq_eq_tower` is the same statement solved for the completed letter.
 -/
 
@@ -39,7 +40,7 @@ theorem hasDerivAt_cot_pi {x : ℝ} (hx : Real.sin (π * x) ≠ 0) :
   linear_combination
     (π * (Real.cos (π * x) / Real.sin (π * x) * Real.sin (π * x) + Real.cos (π * x))) * e
 
-/-! ### The polynomials `κ_K` -/
+/-! ### The functions `κ_K` -/
 
 theorem sK_mul_self (K : ℕ) : sK K * sK K = 1 := by
   by_cases h : Even K
@@ -48,54 +49,25 @@ theorem sK_mul_self (K : ℕ) : sK K * sK K = 1 := by
   · rw [sK_of_odd h]
     norm_num
 
-/-- `κ_K` as a polynomial in `cot(πx)`: `κ_1 = X/2`, `κ_{K+1} = sK K · (-1/2) (1 + X²) κ_K'`. -/
-noncomputable def kapP : ℕ → Polynomial ℝ
-  | 0 => 0
-  | 1 => Polynomial.C (1 / 2) * Polynomial.X
-  | (K + 2) =>
-    Polynomial.C (sK (K + 1) * (-1 / 2)) * (1 + Polynomial.X ^ 2) * Polynomial.derivative (kapP (K + 1))
+/-- `κ_1 = cot(πx)/2`, `κ_{K+1} = sK K · κ_K' / (2π)`.  (On `(0, 1)` these are the polynomials in `cot(πx)` of the paper;
+only the recursion is used, and the derivative of `κ_K` on `(0, 1)` comes out of the towers, `hasDerivAt_kap`.) -/
+noncomputable def kap : ℕ → ℝ → ℝ
+  | 0 => fun _ => 0
+  | 1 => fun x => Real.cot (π * x) / 2
+  | (K + 2) => fun x => sK (K + 1) / (2 * π) * deriv (kap (K + 1)) x
 
-theorem kapP_one : kapP 1 = Polynomial.C (1 / 2) * Polynomial.X := rfl
+theorem kap_one (x : ℝ) : kap 1 x = Real.cot (π * x) / 2 := rfl
 
-theorem kapP_succ_succ (K : ℕ) : kapP (K + 1 + 1)
-    = Polynomial.C (sK (K + 1) * (-1 / 2)) * (1 + Polynomial.X ^ 2) * Polynomial.derivative (kapP (K + 1)) := by
-  rfl
+theorem kap_succ_succ (j : ℕ) (x : ℝ) : kap (j + 1 + 1) x = sK (j + 1) / (2 * π) * deriv (kap (j + 1)) x := rfl
 
-/-- `κ_K(x) = (kapP K)(cot(πx))`. -/
-noncomputable def kap (K : ℕ) (x : ℝ) : ℝ := (kapP K).eval (Real.cot (π * x))
-
-theorem kap_one (x : ℝ) : kap 1 x = Real.cot (π * x) / 2 := by
-  unfold kap
-  rw [kapP_one]
-  simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
-  ring
-
-/-- The recursion of `κ_K` in evaluated form. -/
-theorem kap_succ_succ (j : ℕ) (x : ℝ) :
-    kap (j + 1 + 1) x = sK (j + 1) * (-1 / 2) * (1 + Real.cot (π * x) ^ 2)
-      * Polynomial.eval (Real.cot (π * x)) (Polynomial.derivative (kapP (j + 1))) := by
-  have h : kap (j + 1 + 1) x = Polynomial.eval (Real.cot (π * x))
-      (Polynomial.C (sK (j + 1) * (-1 / 2)) * (1 + Polynomial.X ^ 2)
-        * Polynomial.derivative (kapP (j + 1))) :=
-    congrArg (Polynomial.eval (Real.cot (π * x))) (kapP_succ_succ j)
-  rw [h]
-  simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_add, Polynomial.eval_one,
-    Polynomial.eval_pow, Polynomial.eval_X] <;> ring
-
-set_option maxHeartbeats 800000 in
-/-- **`∂ₓ κ_K = sK K · 2π · κ_{K+1}`** (`K = j + 1`), where `sin(πx) ≠ 0`. -/
-theorem hasDerivAt_kap (j : ℕ) {x : ℝ} (hx : Real.sin (π * x) ≠ 0) :
-    HasDerivAt (fun x => kap (j + 1) x) (sK (j + 1) * (2 * π) * kap (j + 1 + 1) x) x := by
-  have hc := hasDerivAt_cot_pi hx
-  have hp := (kapP (j + 1)).hasDerivAt (Real.cot (π * x))
-  have h := hp.comp x hc
-  have hs2 := sK_mul_self (j + 1)
-  -- the value of the derivative is matched by `linear_combination` (atoms up to reducible
-  -- defeq), not by a unification through `Polynomial.derivative` under two instance paths
+/-- If `κ_K` is differentiable at `x`, its derivative is `sK K · 2π · κ_{K+1}(x)`. -/
+theorem hasDerivAt_kap_of {j : ℕ} {x d : ℝ} (h : HasDerivAt (kap (j + 1)) d x) :
+    HasDerivAt (kap (j + 1)) (sK (j + 1) * (2 * π) * kap (j + 1 + 1) x) x := by
+  have hs := sK_mul_self (j + 1)
+  have hb : 2 * π * (2 * π)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
   refine h.congr_deriv ?_
-  rw [kap_succ_succ]
-  linear_combination (π * (1 + Real.cot (π * x) ^ 2)
-    * Polynomial.eval (Real.cot (π * x)) (Polynomial.derivative (kapP (j + 1)))) * hs2
+  rw [kap_succ_succ, h.deriv]
+  linear_combination (-(sK (j + 1) * sK (j + 1) * d)) * hb - d * hs
 
 /-! ### The towers -/
 
@@ -178,16 +150,40 @@ theorem cL_mul_self (L : ℕ) : cL (L + 1) * cL (L + 1) = 1 := by
 
 /-! ### The towers and the letters `H_K` -/
 
+/-- At `t = 1` the relation of weight `j + 1` solves for `κ_{j+1}` on `(0, 1)`. -/
+theorem kap_eq_of_tower (j : ℕ)
+    (ih : ∀ t : ℝ, 0 < t → ∀ x : ℝ, 0 < x → x < 1 →
+      GTw j x t - corrT j x t = cL (j + 1) * t⁻¹ ^ (j + 1) * (2 * Hq (j + 1) x t⁻¹ + kap (j + 1) x))
+    {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    kap (j + 1) x = cL (j + 1) * (GTw j x 1 - corrT j x 1) - 2 * Hq (j + 1) x 1 := by
+  have e := ih 1 one_pos x hx0 hx1
+  have hc := cL_mul_self j
+  simp only [inv_one, one_pow, mul_one] at e
+  linear_combination (-cL (j + 1)) * e - (2 * Hq (j + 1) x 1 + kap (j + 1) x) * hc
+
+/-- The relation of weight `j + 1` makes `κ_{j+1}` differentiable on `(0, 1)`, with derivative `sK · 2π · κ_{j+2}`. -/
+theorem hasDerivAt_kap_of_tower (j : ℕ)
+    (ih : ∀ t : ℝ, 0 < t → ∀ x : ℝ, 0 < x → x < 1 →
+      GTw j x t - corrT j x t = cL (j + 1) * t⁻¹ ^ (j + 1) * (2 * Hq (j + 1) x t⁻¹ + kap (j + 1) x))
+    {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    HasDerivAt (kap (j + 1)) (sK (j + 1) * (2 * π) * kap (j + 1 + 1) x) x := by
+  have hf := (((hasDerivAt_GTw j hx0 hx1 one_pos).fun_sub (hasDerivAt_corrT j x one_pos)).const_mul
+    (cL (j + 1))).fun_sub ((hasDerivAt_Hq_x j one_pos x).const_mul 2)
+  have hev : kap (j + 1) =ᶠ[𝓝 x]
+      (fun x' => cL (j + 1) * (GTw j x' 1 - corrT j x' 1) - 2 * Hq (j + 1) x' 1) :=
+    Filter.eventually_of_mem (Ioo_mem_nhds hx0 hx1) (fun x' hx' => kap_eq_of_tower j ih hx'.1 hx'.2)
+  exact hasDerivAt_kap_of (hf.congr_of_eventuallyEq hev)
+
 /-- **The towers in terms of the completed letters** (Lemma 60′): for `0 < x < 1`, `t > 0`,
 `GT_{j+1}(x, t) - corr = c_{j+1} t^{-(j+1)} (2 H_{j+1}(x, 1/t) + κ_{j+1}(x))`. -/
-theorem tower_eq_Hq (j : ℕ) {t : ℝ} (ht : 0 < t) : ∀ x : ℝ, 0 < x → x < 1 →
+theorem tower_eq_Hq (j : ℕ) : ∀ t : ℝ, 0 < t → ∀ x : ℝ, 0 < x → x < 1 →
     GTw j x t - corrT j x t
       = cL (j + 1) * t⁻¹ ^ (j + 1) * (2 * Hq (j + 1) x t⁻¹ + kap (j + 1) x) := by
-  have hy : 0 < t⁻¹ := inv_pos.mpr ht
-  have hti : t * t⁻¹ = 1 := mul_inv_cancel₀ ht.ne'
   induction j with
   | zero =>
-    intro x hx0 hx1
+    intro t ht x hx0 hx1
+    have hy : 0 < t⁻¹ := inv_pos.mpr ht
+    have hti : t * t⁻¹ = 1 := mul_inv_cancel₀ ht.ne'
     have h := lO_one_eq_cot hx0 hx1 hy
     have hH : Hq (0 + 1) x t⁻¹ = qs 0 0 x t⁻¹ := Hq_succ_of_odd (j := 0) (by decide) x t⁻¹
     have hl : lO 1 x t⁻¹ = -2 * qs 0 0 x t⁻¹ := congrArg (fun v => -2 * v) (ls_eq_qs 1 x t⁻¹)
@@ -202,18 +198,16 @@ theorem tower_eq_Hq (j : ℕ) {t : ℝ} (ht : 0 < t) : ∀ x : ℝ, 0 < x → x 
     linear_combination hB - t⁻¹ * hl + t⁻¹ * h + t⁻¹ * hG
       + (bernoulliFun 1 x - twr 0 0 x t + twr 0 0 (1 - x) t) * hti
   | succ j ih =>
-    intro x hx0 hx1
-    have hsin : Real.sin (π * x) ≠ 0 := by
-      have hlt : π * x < π := by
-        have := mul_pos Real.pi_pos (sub_pos.mpr hx1)
-        linarith
-      exact (Real.sin_pos_of_pos_of_lt_pi (mul_pos Real.pi_pos hx0) hlt).ne'
+    intro t ht x hx0 hx1
+    have hy : 0 < t⁻¹ := inv_pos.mpr ht
+    have hti : t * t⁻¹ = 1 := mul_inv_cancel₀ ht.ne'
+    have hk := hasDerivAt_kap_of_tower j ih hx0 hx1
     have hL := (hasDerivAt_GTw j hx0 hx1 ht).fun_sub (hasDerivAt_corrT j x ht)
-    have hR1 := ((hasDerivAt_Hq_x j hy x).const_mul 2).fun_add (hasDerivAt_kap j hsin)
+    have hR1 := ((hasDerivAt_Hq_x j hy x).const_mul 2).fun_add hk
     have hR := hR1.const_mul (cL (j + 1) * t⁻¹ ^ (j + 1))
     have hev : (fun x' => GTw j x' t - corrT j x' t)
         =ᶠ[𝓝 x] (fun x' => cL (j + 1) * t⁻¹ ^ (j + 1) * (2 * Hq (j + 1) x' t⁻¹ + kap (j + 1) x')) :=
-      Filter.eventually_of_mem (Ioo_mem_nhds hx0 hx1) (fun x' hx' => ih x' hx'.1 hx'.2)
+      Filter.eventually_of_mem (Ioo_mem_nhds hx0 hx1) (fun x' hx' => ih t ht x' hx'.1 hx'.2)
     have hL' := hR.congr_of_eventuallyEq hev
     have key := hL.unique hL'
     have h2 : 2 * π * t ≠ 0 := by positivity
@@ -223,11 +217,16 @@ theorem tower_eq_Hq (j : ℕ) {t : ℝ} (ht : 0 < t) : ∀ x : ℝ, 0 < x → x 
       - (cL (j + 1) * t⁻¹ ^ (j + 1) * (2 * π) * sK (j + 1)
         * (2 * Hq (j + 1 + 1) x t⁻¹ + kap (j + 1 + 1) x)) * hti
 
+/-- **`∂ₓ κ_K = sK K · 2π · κ_{K+1}`** on `(0, 1)` (`K = j + 1`), the rule of `H_K`. -/
+theorem hasDerivAt_kap (j : ℕ) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    HasDerivAt (kap (j + 1)) (sK (j + 1) * (2 * π) * kap (j + 1 + 1) x) x :=
+  hasDerivAt_kap_of_tower j (tower_eq_Hq j) hx0 hx1
+
 /-- The completed letter through the tower: `2 H_K(x, Z) + κ_K(x) = c_K Z^{-K} (GT_K(x, 1/Z) - corr)`, `K = j + 1`. -/
 theorem Hq_eq_tower (j : ℕ) {x Z : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hZ : 0 < Z) :
     2 * Hq (j + 1) x Z + kap (j + 1) x
       = cL (j + 1) * Z⁻¹ ^ (j + 1) * (GTw j x Z⁻¹ - corrT j x Z⁻¹) := by
-  have h := tower_eq_Hq j (inv_pos.mpr hZ) x hx0 hx1
+  have h := tower_eq_Hq j Z⁻¹ (inv_pos.mpr hZ) x hx0 hx1
   rw [inv_inv] at h
   have hc := cL_mul_self j
   have hz : Z⁻¹ ^ (j + 1) * Z ^ (j + 1) = 1 := by
