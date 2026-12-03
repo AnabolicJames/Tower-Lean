@@ -214,4 +214,5 @@ import Tower.C6.LatticeKappa
 import Tower.C6.MstarSigma
 import Tower.C6.MstarOdd0
 import Tower.C6.MstarLevel1
+import Tower.C6.AxisLipschitz
 import Tower.Audit

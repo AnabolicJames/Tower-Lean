@@ -201,6 +201,7 @@ import Tower.C6.LatticeKappa
 import Tower.C6.MstarSigma
 import Tower.C6.MstarOdd0
 import Tower.C6.MstarLevel1
+import Tower.C6.AxisLipschitz
 
 /-!
 # Axiom audit
@@ -2250,3 +2251,28 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.lE_six_zero_rem
 #print axioms Tower.C6.Mstar_lE_four_zero_neg
 #print axioms Tower.C6.Mstar_lE_six_zero_neg
+#print axioms Tower.C6.aN
+#print axioms Tower.C6.aN_pos
+#print axioms Tower.C6.axT
+#print axioms Tower.C6.axS
+#print axioms Tower.C6.PhiS
+#print axioms Tower.C6.axW_im
+#print axioms Tower.C6.axW_re
+#print axioms Tower.C6.axW_ne
+#print axioms Tower.C6.norm_axW_ge
+#print axioms Tower.C6.abs_axT_le
+#print axioms Tower.C6.axT_one_eq
+#print axioms Tower.C6.summable_two_div_aN_pow
+#print axioms Tower.C6.hasSum_two_div_aN_pow
+#print axioms Tower.C6.hasDerivAt_axT
+#print axioms Tower.C6.summable_axT_zero
+#print axioms Tower.C6.hasDerivAt_axS
+#print axioms Tower.C6.summable_PhiS_term
+#print axioms Tower.C6.PhiS_zero
+#print axioms Tower.C6.hasDerivAt_PhiS
+#print axioms Tower.C6.div_mul_I_eq
+#print axioms Tower.C6.cosh_div_sinh_half
+#print axioms Tower.C6.hasSum_axT_one
+#print axioms Tower.C6.hasDerivAt_factorial_div_pow
+#print axioms Tower.C6.lipschitz_axis
+#print axioms Tower.C6.abs_axS_le
