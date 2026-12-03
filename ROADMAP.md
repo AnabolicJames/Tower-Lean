@@ -500,8 +500,12 @@ Wave RV5-Q2 (`Tower/RV5/Tw5Zeta.lean`, `Tw5Lat4.lean` and `Tw5Lat2.lean` written
   Rodriguez Villegas for five steps with (101) of Broadhurst, arXiv:1604.03057. `L(f, 4)` is not defined in the
   repository and neither side is proved.
 * **`detM5_eq`**: `IKM(1,4;1) IKM(2,3;3) - IKM(1,4;3) IKM(2,3;1) = 2π³/(75√15)` (`= 2π³/√(3³5⁵)`).
-* The three relations are, up to normalisation not matched here, the `k = 5` case of the quadratic relations of
-  Broadhurst and Roberts (proved by Fresán–Sabbah–Yu, arXiv:2006.02702, and Zhou, arXiv:2012.03523).
+* Literature. The three relations are the quadratic relation of Broadhurst and Roberts for five Bessel factors
+  (proved by Fresán–Sabbah–Yu, arXiv:2006.02702, and Zhou, arXiv:2012.03523). In Zhou's normalisation,
+  `P₃ = [[a₁/π², -a₃/π²], [b₁/π, -b₃/π]]`, `P₃ D₃ P₃ᵀ = B₃` with `D₃ = [[13/8, 225/64], [225/64, 0]]`,
+  `B₃ = diag(1/80, -3/64)` (Table II there, `m = 3`): `quad11`, `quad23`, `quad22` are its entries times `64π⁴`,
+  `64π³`, `64π²`. That the three equations determine every entry from the first one, hence the sum rule, is
+  remarked there after (4.37). Nothing here is new mathematics; what is new is that it is machine-checked.
 * Checked numerically from the definitions first: both Casoratian identities at `s = 0.7` (23 and 24 digits), the
   two constant terms, `detM5` and the sum rule by quadrature (40 digits).
 

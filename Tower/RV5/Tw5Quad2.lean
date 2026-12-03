@@ -40,6 +40,12 @@ So the hypothesis of `Det5.lean` and `Tw5Quad23.lean` is a theorem, and with no 
   arXiv:1604.03057.  `L(f, 4)` is not defined in this repository and neither side is proved.
 * **`detM5_eq`**: `IKM(1,4;1) IKM(2,3;3) - IKM(1,4;3) IKM(2,3;1) = 2π³/(75√15)`, the 2×2 determinant of the moments
   of `I₀K₀⁴`, `I₀²K₀³` (`= 2π³/√(3³5⁵)`).
+
+Literature: `quad11`, `quad23`, `quad22` are the quadratic relation of Broadhurst and Roberts for five Bessel factors
+(proved by Fresán–Sabbah–Yu, arXiv:2006.02702, and by Zhou, arXiv:2012.03523; in Zhou's Table II, `m = 3`:
+`D₃ = [[13/8, 225/64], [225/64, 0]]`, `B₃ = diag(1/80, -3/64)`, and our three relations are `64π⁴`, `64π³`, `64π²`
+times the entries of `P₃ D₃ P₃ᵀ = B₃`).  That the three equations determine all moments from the first is remarked
+there after (4.37); the determinant formulas are Zhou's, arXiv:1711.01829.
 -/
 
 namespace Tower.RV5
