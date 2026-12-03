@@ -271,7 +271,8 @@ theorem tendsto_mul_tw_diff {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
           - Y * (1 - Real.exp (-(2 * π * ((J : ℝ) + (1 - x)) * Y)))⁻¹|
         ≤ |(J : ℝ) + (1 - x) - ((J : ℝ) + x)| / (2 * π * ((J : ℝ) + x0) ^ 2) := h
       _ ≤ 1 / (2 * π * ((J : ℝ) + x0) ^ 2) := div_le_div_of_nonneg_right hd hden.le
-      _ = (2 * π)⁻¹ * (1 / ((J : ℝ) + x0) ^ 2) := by ring
+      _ = (2 * π)⁻¹ * (1 / ((J : ℝ) + x0) ^ 2) := by
+          rw [one_div, one_div, mul_inv (2 * π) (((J : ℝ) + x0) ^ 2)]
   have key := tendsto_tsum_of_dominated_convergence hbs hlim hbound
   have hval : ∑' J : ℕ, ((2 * π * ((J : ℝ) + x))⁻¹ - (2 * π * ((J : ℝ) + (1 - x)))⁻¹)
       = Real.cot (π * x) / 2 := by
@@ -279,8 +280,8 @@ theorem tendsto_mul_tw_diff {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     have hfun : (fun J : ℕ => (2 * π)⁻¹ * (1 / ((J : ℝ) + x) - 1 / ((J : ℝ) + 1 - x)))
         = fun J : ℕ => (2 * π * ((J : ℝ) + x))⁻¹ - (2 * π * ((J : ℝ) + (1 - x)))⁻¹ := by
       funext J
-      rw [add_sub_assoc]
-      ring
+      rw [add_sub_assoc, mul_inv (2 * π) ((J : ℝ) + x), mul_inv (2 * π) ((J : ℝ) + (1 - x)), one_div, one_div,
+        mul_sub]
     rw [hfun] at hc
     rw [hc.tsum_eq, mul_inv, mul_assoc, inv_mul_cancel_left₀ hπ.ne', div_eq_inv_mul]
   rw [hval] at key
