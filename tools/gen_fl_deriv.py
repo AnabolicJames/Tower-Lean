@@ -126,28 +126,22 @@ def main():
             lines.append('  ' + ('- ' if c < 0 else '+ ') + body)
     out += '\n'.join(lines) + '\n\n'
     out += '/-- **`f_L` is differentiable on `(0, 1/3)`, with derivative `fLd`.** -/\n'
+    out += 'set_option maxRecDepth 4000 in\n'
     out += 'theorem hasDerivAt_fL {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1 / 3) : HasDerivAt fL (fLd t) t := by\n'
     slots = sorted(set(kl for w, _ in M for kl in w))
     for k, l in slots:
         out += '  have %s : %s := %s\n' % (slot_name(k, l), slot_stmt(k, l), slot_proof(k, l))
     for i, (w, c) in enumerate(M):
         out += '  have w%d := word_hasDerivAt\' %s\n' % (i + 1, ' '.join(slot_name(k, l) for k, l in w))
-    # the sum is assembled in chunks of six words (a single nested term of depth 71 exceeds the elaborator's recursion depth)
+    # the sum is taken apart from the right, one word per step (a single term for all 71 words exceeds the recursion depth of
+    # the elaborator, and so does the comparison of the assembled sum with the goal)
     out += '  show HasDerivAt (fun s => fL s) (fLd t) t\n'
     out += '  unfold fL fLd\n'
-    expr, nchunk = '', 0
-    for i, (w, c) in enumerate(M):
-        t = '(w%d.const_mul %d)' % (i + 1, abs(c))
-        if i == 0:
-            assert c > 0
-            expr = t
-        else:
-            expr = '(%s.%s %s)' % (expr, 'fun_sub' if c < 0 else 'fun_add', t)
-        if (i + 1) % 6 == 0 and i + 1 < len(M):
-            nchunk += 1
-            out += '  have p%d := %s\n' % (nchunk, expr)
-            expr = 'p%d' % nchunk
-    out += '  exact %s\n' % expr
+    assert M[0][1] > 0
+    for i in range(len(M) - 1, 0, -1):
+        w, c = M[i]
+        out += '  refine HasDerivAt.%s ?_ (w%d.const_mul %d)\n' % ('fun_sub' if c < 0 else 'fun_add', i + 1, abs(c))
+    out += '  exact w1.const_mul %d\n' % M[0][1]
     out += '\nend Tower.C6\n'
     open(OUT, 'w').write(out)
     print('wrote', OUT, len(out.splitlines()), 'lines,', len(out), 'bytes;', len(slots), 'slots')
