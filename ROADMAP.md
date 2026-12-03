@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L58).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L59).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -651,6 +651,20 @@ and the other ten fall into five classes up to a factor.  With `X_1(p) = lO 1 (p
 (16 products `= 0`).  Each is a rational combination of instances of `fayL_i_j` at `(p₁t, p₂t)` and `fayLreg_i_j` at
 `(pt, -pt)`, found by exact elimination and checked symbolically by the generator, with the limits `LamC` replaced by
 the letters.  Next: the regrouped derivative of `fL` (two-letter words in line letters only).
+
+Wave C6-L59 (`Tower/C6/LetterSixZero.lean`, `Tower/C6/RegLin2.lean`, `Tower/C6/FLRegroup.lean`, the last written by
+`tools/gen_fl_regroup.py`), step 9, part 9: the derivative of `f_L` as two-letter words in line letters.
+`lE 6 0 = E₆(iy)/252` is a letter (`E6ax_axis` from Mathlib's `q`-expansion, `E6ax_inv`: `E₆(i/y) = -y⁶ E₆(iy)`,
+`isPP_lE_six_zero`, **`isLetter_lE_six_zero`**).  `RI₂` is linear in each place over finite families of letters
+(`RI2_sum_left`, `RI2_sum_right`), so a pointwise linear relation between letters gives the relation between the words
+(**`RI2_relation_left`**, **`RI2_relation_right`**); products of a letter and a primitive are letters
+(`IsLetter.mul_prim`, `IsLetter.prim_mul`, `hasPP_prim_two`, …).  In `fLd` the 253 words with a product are collected
+into the fifteen groups (`fLd_pf_k_c`: fixed last letter; `fLd_lf_k_c`: fixed first letter); with the product
+identities `fayGroup_w4`, …, `fayGroup_w6c` each group is a combination of words in single letters (five groups
+vanish).  **`fLd_eq_fL2`**: `fLd t = fL2 t` on `(0, 1/3)`, where `fL2` is a combination of 37 words `RI₂(letter, letter)`:
+20 of total weight 9 (`RI₂(lO 3, lE 6)`, `RI₂(lO 5, lE 4)`), 15 of weight 7 and 2 of weight 5 (the boundary terms), all
+of odd total weight; **`hasDerivAt_fL2`**: `HasDerivAt fL (fL2 t) t`.  Next: Lemma R (Rogers–Zudilin on the line) for
+the words `RI₂(E_u, E_v)` of odd total weight.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
