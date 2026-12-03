@@ -71,12 +71,9 @@ def slot_proof(k, l):
 
 def dword(w):
     (k1, l1), (k2, l2), (k3, l3) = w
-    L1, L2, L3 = letter(k1, XT[l1]), letter(k2, XT[l2]), letter(k3, XT[l3])
-    u1, u2, u3 = prim_app(k1, l1), prim_app(k2, l2), prim_app(k3, l3)
-    return ('%s * RI2 (fun y => %s * %s y) (%s)'
-            ' + %s * (RI2 (%s) (fun y => %s * %s y) - RI2 (fun y => %s y * %s) (%s))'
-            ' + %s * (%s * RI2 (%s) (%s) - RI2 (%s) (fun y => %s y * %s))') % (
-        CNUM[l1], u1, L2, L3, CNUM[l2], L1, u2, L3, L1, u2, L3, CNUM[l3], bconst(k3, l3), L1, L2, L1, L2, u3)
+    return 'dW %s %s %s %s %s %s %s (%s) (%s) (%s)' % (
+        CNUM[l1], CNUM[l2], CNUM[l3], bconst(k3, l3), prim_fun(k1, l1), prim_fun(k2, l2), prim_fun(k3, l3),
+        letter(k1, XT[l1]), letter(k2, XT[l2]), letter(k3, XT[l3]))
 
 
 HEADER = '''import Mathlib
@@ -89,14 +86,25 @@ import Tower.C6.LetterIBP
 Written by `tools/gen_fl_deriv.py`.  For `0 < t < 1/3` the 71 words of `fL` are differentiable at `t`
 (`word_hasDerivAt`: Leibniz rule, heat equation, integration by parts), and **`hasDerivAt_fL`**: `fL` has derivative
 `fLd t`, a combination of two-letter words whose letters are line letters and products of a line letter with a primitive
-(`lO 1 x - cone x`, `-lE 2 x`, `lO 3 x`, `-lE 4 x`).  `fLd` is kept in the shape produced by `word_hasDerivAt`, word by
-word: `c₁ RI₂(u₁ F₂, F₃) + c₂ (RI₂(F₁, u₂ F₃) - RI₂(F₁ u₂, F₃)) + c₃ (b₃ RI₂(F₁, F₂) - RI₂(F₁, F₂ u₃))`; a letter at the
-argument `0` is a constant slot (`c = 0`, `u = 0`).
+(`lO 1 x - cone x`, `-lE 2 x`, `lO 3 x`, `-lE 4 x`).  `fLd` is the sum over the words of `dW c₁ c₂ c₃ b₃ u₁ u₂ u₃ L₁ L₂ L₃`,
+the expression of `word_hasDerivAt`; a letter at the argument `0` is a constant slot (`c = 0`, `u = 0`).
 -/
 
 namespace Tower.C6
 
 open Real
+
+/-- The derivative of a word with three slots (the expression of `word_hasDerivAt`):
+`c₁ RI₂(u₁ L₂, L₃) + c₂ (RI₂(L₁, u₂ L₃) - RI₂(L₁ u₂, L₃)) + c₃ (b₃ RI₂(L₁, L₂) - RI₂(L₁, L₂ u₃))`. -/
+noncomputable def dW (c1 c2 c3 b3 : ℝ) (u1 u2 u3 L1 L2 L3 : ℝ → ℝ) : ℝ :=
+  c1 * RI2 (fun y => u1 y * L2 y) L3
+    + c2 * (RI2 L1 (fun y => u2 y * L3 y) - RI2 (fun y => L1 y * u2 y) L3)
+    + c3 * (b3 * RI2 L1 L2 - RI2 L1 (fun y => L2 y * u3 y))
+
+theorem word_hasDerivAt' {t c1 c2 c3 b1 b2 b3 : ℝ} {F1 F2 F3 : ℝ → ℝ → ℝ} {u1 u2 u3 : ℝ → ℝ}
+    (h1 : Slot t F1 c1 u1 b1) (h2 : Slot t F2 c2 u2 b2) (h3 : Slot t F3 c3 u3 b3) :
+    HasDerivAt (fun s => RI3 (F1 s) (F2 s) (F3 s)) (dW c1 c2 c3 b3 u1 u2 u3 (F1 t) (F2 t) (F3 t)) t :=
+  word_hasDerivAt h1 h2 h3
 
 '''
 
@@ -110,7 +118,7 @@ def main():
     for i, (w, c) in enumerate(M):
         a = abs(c)
         assert a != 1
-        body = '%d * (%s)' % (a, dword(w))
+        body = '%d * %s' % (a, dword(w))
         if i == 0:
             assert c > 0
             lines.append('  ' + body)
@@ -123,7 +131,7 @@ def main():
     for k, l in slots:
         out += '  have %s : %s := %s\n' % (slot_name(k, l), slot_stmt(k, l), slot_proof(k, l))
     for i, (w, c) in enumerate(M):
-        out += '  have w%d := word_hasDerivAt %s\n' % (i + 1, ' '.join(slot_name(k, l) for k, l in w))
+        out += '  have w%d := word_hasDerivAt\' %s\n' % (i + 1, ' '.join(slot_name(k, l) for k, l in w))
     expr = ''
     for i, (w, c) in enumerate(M):
         t = '(w%d.const_mul %d)' % (i + 1, abs(c))
