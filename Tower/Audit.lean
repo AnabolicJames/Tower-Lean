@@ -160,6 +160,7 @@ import Tower.C6.CurveLetter
 import Tower.C6.WeightOne
 import Tower.C6.WeightOneCot
 import Tower.C6.LetterIBP
+import Tower.C6.FLDeriv
 
 /-!
 # Axiom audit
@@ -1724,3 +1725,4 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.slot_lE_four
 #print axioms Tower.C6.slot_lO_three
 #print axioms Tower.C6.slot_lO_five
+#print axioms Tower.C6.hasDerivAt_fL
