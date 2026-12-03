@@ -396,17 +396,19 @@ def gamf_lemma():
     terms = parse_lean_poly(m.group(1))
     tree = suml([('cmul', c, node) for _, c, node, _ in terms])
     ser, mir, pf = render(tree)
-    s = 'theorem absS_PsiS : AbsS Tower.RV6.PsiS := by\n'
-    s += '  have hy : (0 : ℝ) < 1 := one_pos\n'
-    s += '  have hG : Ev 1 (Gamf e2_1 e2_2 e2_3 e2_6 e4_1 e4_2 e4_3 e4_6 e6_1 e6_2 e6_3 e6_6) _ := by\n'
-    s += '    unfold Gamf\n'
-    s += '    exact %s\n' % pf
-    s += '  exact (Ev.of_cmul (k := 25920) (F := Tower.RV6.PsiS) (by norm_num) (by simp only [map_ofNat]; exact PsiS_Gamf) hG).1\n\n'
+    s = 'theorem ev_Gamf {y : ℝ} (hy : 0 < y) :\n    Ev y (Gamf e2_1 e2_2 e2_3 e2_6 e4_1 e4_2 e4_3 e4_6 e6_1 e6_2 e6_3 e6_6)\n      (%s) := by\n' % mir
+    s += '  unfold Gamf\n'
+    s += '  exact %s\n\n' % pf
+    s += 'theorem absS_PsiS : AbsS Tower.RV6.PsiS :=\n'
+    s += '  (Ev.of_cmul (k := 25920) (F := Tower.RV6.PsiS) (by norm_num) (by simp only [map_ofNat]; exact PsiS_Gamf)\n'
+    s += '    (ev_Gamf one_pos)).1\n\n'
     return s
 
 
 def tab_lemmas():
-    s = ''
+    s = 'theorem ev_neg_e2_1 {y : ℝ} (hy : 0 < y) : Ev y (-e2_1) ((-1) * (1 - 24 * RV6.qa (RV6.sig 1) y)) := by\n'
+    s += '  rw [show -e2_1 = PowerSeries.C (-1 : ℝ) * e2_1 by rw [map_neg, map_one]; ring]\n'
+    s += '  exact Ev.cmul (-1) rfl (ev_e2_1 hy)\n\n'
     for nm, txt, first, rest in (
             ('TAs', '-5 * e2_1 + 2 * e2_2 - 3 * e2_3 + 30 * e2_6', ('cmul', -5, ('atom', 'e2_1')),
              [('add', 2, 'e2_2'), ('sub', 3, 'e2_3'), ('add', 30, 'e2_6')]),
@@ -415,9 +417,7 @@ def tab_lemmas():
         s += 'theorem absS_%s : AbsS %s := by\n' % (nm, nm)
         s += '  have hy : (0 : ℝ) < 1 := one_pos\n'
         if first[0] == 'pf':
-            s += '  have hn : Ev 1 (-e2_1) _ := by\n'
-            s += '    rw [show -e2_1 = PowerSeries.C (-1 : ℝ) * e2_1 by rw [map_neg, map_one]; ring]\n'
-            s += '    exact Ev.cmul (-1) rfl (ev_e2_1 hy)\n'
+            s += '  have hn := ev_neg_e2_1 hy\n'
         t = first
         for k, c, a in rest:
             t = (k, t, ('cmul', c, ('atom', a)))
@@ -479,7 +479,7 @@ def main():
         fh.write(out)
     names += ['ev_%s' % a for a in ['e2_%d' % d for d in DS] + ['e4_%d' % d for d in DS] + ['e6_%d' % d for d in DS]
               + ['th2_%d' % d for d in DS] + ['th4_%d' % d for d in DS]]
-    names += ['absS_PsiS', 'absS_TAs', 'absS_TBs', 'ev_PsiS', 'ev_TAs', 'ev_TBs']
+    names += ['ev_Gamf', 'absS_PsiS', 'ev_neg_e2_1', 'absS_TAs', 'absS_TBs', 'ev_PsiS', 'ev_TAs', 'ev_TBs']
     print('\n'.join(names))
 
 

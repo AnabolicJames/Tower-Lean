@@ -330,12 +330,19 @@ theorem ev_th4_6 {y : ℝ} (hy : 0 < y) : Ev y (theta e4_6) ((1440) * RV6.qa (fu
 
 /-! ## `Ψ^W`, `T_A`, `T_B` -/
 
-theorem absS_PsiS : AbsS Tower.RV6.PsiS := by
-  have hy : (0 : ℝ) < 1 := one_pos
-  have hG : Ev 1 (Gamf e2_1 e2_2 e2_3 e2_6 e4_1 e4_2 e4_3 e4_6 e6_1 e6_2 e6_3 e6_6) _ := by
-    unfold Gamf
-    exact (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.cmul (-25) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_1 hy) (ev_e2_1 hy))) (Ev.cmul (100) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_1 hy) (ev_e2_2 hy)))) (Ev.cmul (1350) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_1 hy) (ev_e2_3 hy)))) (Ev.cmul (-2700) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_1 hy) (ev_e2_6 hy)))) (Ev.cmul (-100) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_2 hy) (ev_e2_2 hy)))) (Ev.cmul (-2700) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_2 hy) (ev_e2_3 hy)))) (Ev.cmul (5400) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_2 hy) (ev_e2_6 hy)))) (Ev.cmul (-18225) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_3 hy) (ev_e2_3 hy)))) (Ev.cmul (72900) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_3 hy) (ev_e2_6 hy)))) (Ev.cmul (-72900) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_6 hy) (ev_e2_6 hy)))) (Ev.cmul (-22) (by simp only [map_neg, map_one, map_ofNat]) (ev_e4_1 hy))) (Ev.cmul (-88) (by simp only [map_neg, map_one, map_ofNat]) (ev_e4_2 hy))) (Ev.cmul (3402) (by simp only [map_neg, map_one, map_ofNat]) (ev_e4_3 hy))) (Ev.cmul (13608) (by simp only [map_neg, map_one, map_ofNat]) (ev_e4_6 hy)))
-  exact (Ev.of_cmul (k := 25920) (F := Tower.RV6.PsiS) (by norm_num) (by simp only [map_ofNat]; exact PsiS_Gamf) hG).1
+theorem ev_Gamf {y : ℝ} (hy : 0 < y) :
+    Ev y (Gamf e2_1 e2_2 e2_3 e2_6 e4_1 e4_2 e4_3 e4_6 e6_1 e6_2 e6_3 e6_6)
+      ((-25 : ℝ) * ((1 - 24 * RV6.qa (RV6.sig 1) y) * (1 - 24 * RV6.qa (RV6.sig 1) y)) + (100 : ℝ) * ((1 - 24 * RV6.qa (RV6.sig 1) y) * (1 - 24 * RV6.qa (RV6.sig 1) (2 * y))) + (1350 : ℝ) * ((1 - 24 * RV6.qa (RV6.sig 1) y) * (1 - 24 * RV6.qa (RV6.sig 1) (3 * y))) + (-2700 : ℝ) * ((1 - 24 * RV6.qa (RV6.sig 1) y) * (1 - 24 * RV6.qa (RV6.sig 1) (6 * y))) + (-100 : ℝ) * ((1 - 24 * RV6.qa (RV6.sig 1) (2 * y)) * (1 - 24 * RV6.qa (RV6.sig 1) (2 * y))) + (-2700 : ℝ) * ((1 - 24 * RV6.qa (RV6.sig 1) (2 * y)) * (1 - 24 * RV6.qa (RV6.sig 1) (3 * y))) + (5400 : ℝ) * ((1 - 24 * RV6.qa (RV6.sig 1) (2 * y)) * (1 - 24 * RV6.qa (RV6.sig 1) (6 * y))) + (-18225 : ℝ) * ((1 - 24 * RV6.qa (RV6.sig 1) (3 * y)) * (1 - 24 * RV6.qa (RV6.sig 1) (3 * y))) + (72900 : ℝ) * ((1 - 24 * RV6.qa (RV6.sig 1) (3 * y)) * (1 - 24 * RV6.qa (RV6.sig 1) (6 * y))) + (-72900 : ℝ) * ((1 - 24 * RV6.qa (RV6.sig 1) (6 * y)) * (1 - 24 * RV6.qa (RV6.sig 1) (6 * y))) + (-22 : ℝ) * (1 + 240 * RV6.qa (RV6.sig 3) y) + (-88 : ℝ) * (1 + 240 * RV6.qa (RV6.sig 3) (2 * y)) + (3402 : ℝ) * (1 + 240 * RV6.qa (RV6.sig 3) (3 * y)) + (13608 : ℝ) * (1 + 240 * RV6.qa (RV6.sig 3) (6 * y))) := by
+  unfold Gamf
+  exact (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.add hy (Ev.cmul (-25) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_1 hy) (ev_e2_1 hy))) (Ev.cmul (100) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_1 hy) (ev_e2_2 hy)))) (Ev.cmul (1350) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_1 hy) (ev_e2_3 hy)))) (Ev.cmul (-2700) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_1 hy) (ev_e2_6 hy)))) (Ev.cmul (-100) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_2 hy) (ev_e2_2 hy)))) (Ev.cmul (-2700) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_2 hy) (ev_e2_3 hy)))) (Ev.cmul (5400) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_2 hy) (ev_e2_6 hy)))) (Ev.cmul (-18225) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_3 hy) (ev_e2_3 hy)))) (Ev.cmul (72900) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_3 hy) (ev_e2_6 hy)))) (Ev.cmul (-72900) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_e2_6 hy) (ev_e2_6 hy)))) (Ev.cmul (-22) (by simp only [map_neg, map_one, map_ofNat]) (ev_e4_1 hy))) (Ev.cmul (-88) (by simp only [map_neg, map_one, map_ofNat]) (ev_e4_2 hy))) (Ev.cmul (3402) (by simp only [map_neg, map_one, map_ofNat]) (ev_e4_3 hy))) (Ev.cmul (13608) (by simp only [map_neg, map_one, map_ofNat]) (ev_e4_6 hy)))
+
+theorem absS_PsiS : AbsS Tower.RV6.PsiS :=
+  (Ev.of_cmul (k := 25920) (F := Tower.RV6.PsiS) (by norm_num) (by simp only [map_ofNat]; exact PsiS_Gamf)
+    (ev_Gamf one_pos)).1
+
+theorem ev_neg_e2_1 {y : ℝ} (hy : 0 < y) : Ev y (-e2_1) ((-1) * (1 - 24 * RV6.qa (RV6.sig 1) y)) := by
+  rw [show -e2_1 = PowerSeries.C (-1 : ℝ) * e2_1 by rw [map_neg, map_one]; ring]
+  exact Ev.cmul (-1) rfl (ev_e2_1 hy)
 
 theorem absS_TAs : AbsS TAs := by
   have hy : (0 : ℝ) < 1 := one_pos
@@ -344,9 +351,7 @@ theorem absS_TAs : AbsS TAs := by
 
 theorem absS_TBs : AbsS TBs := by
   have hy : (0 : ℝ) < 1 := one_pos
-  have hn : Ev 1 (-e2_1) _ := by
-    rw [show -e2_1 = PowerSeries.C (-1 : ℝ) * e2_1 by rw [map_neg, map_one]; ring]
-    exact Ev.cmul (-1) rfl (ev_e2_1 hy)
+  have hn := ev_neg_e2_1 hy
   have hG : Ev 1 (-e2_1 + 10 * e2_2 - 15 * e2_3 + 6 * e2_6) _ := (Ev.add hy (Ev.sub hy (Ev.add hy hn (Ev.cmul (10) (by simp only [map_neg, map_one, map_ofNat]) (ev_e2_2 hy))) (Ev.cmul (15) (by simp only [map_neg, map_one, map_ofNat]) (ev_e2_3 hy))) (Ev.cmul (6) (by simp only [map_neg, map_one, map_ofNat]) (ev_e2_6 hy)))
   exact (Ev.of_cmul (k := 24) (F := TBs) (by norm_num) (by simp only [map_ofNat]; exact TBs_e2) hG).1
 

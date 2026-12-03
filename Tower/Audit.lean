@@ -2635,7 +2635,9 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.ev_th4_2
 #print axioms Tower.C6.ev_th4_3
 #print axioms Tower.C6.ev_th4_6
+#print axioms Tower.C6.ev_Gamf
 #print axioms Tower.C6.absS_PsiS
+#print axioms Tower.C6.ev_neg_e2_1
 #print axioms Tower.C6.absS_TAs
 #print axioms Tower.C6.absS_TBs
 #print axioms Tower.C6.ev_PsiS
