@@ -217,6 +217,9 @@ import Tower.C6.LetterRows
 import Tower.C6.LamLetters
 import Tower.C6.LetterParity
 import Tower.C6.FayGroups
+import Tower.C6.LetterSixZero
+import Tower.C6.RegLin2
+import Tower.C6.FLRegroup
 
 /-!
 # Axiom audit
@@ -2736,3 +2739,43 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.fayGroup_w6a
 #print axioms Tower.C6.fayGroup_w6b
 #print axioms Tower.C6.fayGroup_w6c
+#print axioms Tower.C6.E6ax_axis
+#print axioms Tower.C6.E6ax_eq_lc
+#print axioms Tower.C6.E6ax_inv
+#print axioms Tower.C6.lE_six_zero_eq
+#print axioms Tower.C6.isPP_lE_six_zero
+#print axioms Tower.C6.isLetter_lE_six_zero
+#print axioms Tower.C6.RI2_eq_zero_left
+#print axioms Tower.C6.RI2_eq_zero_right
+#print axioms Tower.C6.isLetter_zero
+#print axioms Tower.C6.isLetter_vecEmpty
+#print axioms Tower.C6.isLetter_vecCons
+#print axioms Tower.C6.RI2_sum_left_aux
+#print axioms Tower.C6.RI2_sum_right_aux
+#print axioms Tower.C6.RI2_sum_left
+#print axioms Tower.C6.RI2_sum_right
+#print axioms Tower.C6.RI2_relation_left
+#print axioms Tower.C6.RI2_relation_right
+#print axioms Tower.C6.IsLetter.mul_prim
+#print axioms Tower.C6.IsLetter.prim_mul
+#print axioms Tower.C6.hasPP_prim_two
+#print axioms Tower.C6.hasPP_prim_three
+#print axioms Tower.C6.hasPP_prim_four
+#print axioms Tower.C6.hasPP_prim_five
+#print axioms Tower.C6.fLd_lf_2_1
+#print axioms Tower.C6.fLd_lf_2_3
+#print axioms Tower.C6.fLd_lf_3_1
+#print axioms Tower.C6.fLd_lf_3_2
+#print axioms Tower.C6.fLd_lf_3_3
+#print axioms Tower.C6.fLd_lf_5_1
+#print axioms Tower.C6.fLd_lf_5_2
+#print axioms Tower.C6.fLd_pf_3_3
+#print axioms Tower.C6.fLd_pf_4_0
+#print axioms Tower.C6.fLd_pf_4_1
+#print axioms Tower.C6.fLd_pf_4_2
+#print axioms Tower.C6.fLd_pf_4_3
+#print axioms Tower.C6.fLd_pf_5_1
+#print axioms Tower.C6.fLd_pf_5_2
+#print axioms Tower.C6.fLd_pf_5_3
+#print axioms Tower.C6.fLd_eq_fL2
+#print axioms Tower.C6.hasDerivAt_fL2

@@ -230,4 +230,7 @@ import Tower.C6.LetterRows
 import Tower.C6.LamLetters
 import Tower.C6.LetterParity
 import Tower.C6.FayGroups
+import Tower.C6.LetterSixZero
+import Tower.C6.RegLin2
+import Tower.C6.FLRegroup
 import Tower.Audit
