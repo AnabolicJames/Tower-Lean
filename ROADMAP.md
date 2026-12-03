@@ -526,6 +526,17 @@ Wave RV5-L (`Tower/RV5/LF.lean`). `f = (η(3τ)η(5τ))³ + (η(τ)η(15τ))³`,
 
 ---
 
+### The statements with their convergence explicit
+
+Wave ST (`Tower/RV6/Statement.lean`, `Tower/C6/TwInt.lean`, `Tower/C6/Tw6Statement.lean`, `Tower/RV5/Statement5.lean`).
+Lean gives a divergent integral or series, `x/0` and `log 0` the value `0`, so an identity `∫ A = ∑ B` alone reads
+"each side is what it claims, or zero" (point raised by A. Mellit, 3 Dec 2026). These files remove that reading:
+**`rv6_full`**: the integrand of `μ₆` is integrable on `[0,1]⁵`, its argument is non-zero almost everywhere (so
+`log 0` never enters), `∑ |a(n)/n⁵|` converges, `μ₆ > 0`, `L(f,5) > 0`, and `μ₆ = (648/π⁶) L(f,5)`.
+**`bm6_det_full`**: the four moments of `detN6` have integrable integrands, `detN6 > 0`, and `bm6_det`.
+**`mu5_eq_det_full`**, **`rv5_iff_bm101_full`**: the same for five steps (Zhou's (1.9); the equivalence with the
+convergence of `∑ fCoef N / N⁴` attached).
+
 # Roadmap, part 2: Broadhurst's Conjecture 6
 
 Target: **`Tower.C6.c6 : Lf7 = 128 * π ^ 2 / 6075 * detM2`** with no hypotheses: Conjecture 6 of

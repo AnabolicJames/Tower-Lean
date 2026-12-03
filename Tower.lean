@@ -154,6 +154,10 @@ import Tower.RV5.Tw5Max11
 import Tower.RV5.Tw5Max22
 import Tower.RV5.Tw5Quad2
 import Tower.RV5.LF
+import Tower.C6.TwInt
+import Tower.RV6.Statement
+import Tower.C6.Tw6Statement
+import Tower.RV5.Statement5
 import Tower.C6.Defs
 import Tower.C6.Ladder
 import Tower.C6.TwCas8

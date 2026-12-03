@@ -141,6 +141,10 @@ import Tower.RV5.Tw5Max11
 import Tower.RV5.Tw5Max22
 import Tower.RV5.Tw5Quad2
 import Tower.RV5.LF
+import Tower.C6.TwInt
+import Tower.RV6.Statement
+import Tower.C6.Tw6Statement
+import Tower.RV5.Statement5
 import Tower.C6.Defs
 import Tower.C6.Ladder
 import Tower.C6.TwCas8
@@ -1013,6 +1017,48 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.RV5.rv5_iff_bm101
 #print axioms Tower.RV5.rv5_iff_bessel
 #print axioms Tower.RV5.rv5_iff_r51
+#print axioms Tower.C6.twAdm_integrableOn_mul_pow
+#print axioms Tower.C6.twAdm_integral_mul_pow_pos
+#print axioms Tower.RV6.integrableOn_mu6_integrand
+#print axioms Tower.RV6.ae_mu6_arg_ne_zero
+#print axioms Tower.RV6.mu6_pos
+#print axioms Tower.RV6.summable_abs_Lf5
+#print axioms Tower.RV6.summable_Lf5
+#print axioms Tower.RV6.hasSum_Lf5
+#print axioms Tower.RV6.Lf5_pos
+#print axioms Tower.RV6.rv6_full
+#print axioms Tower.C6.pos_K6
+#print axioms Tower.C6.pos_I2K4
+#print axioms Tower.C6.integrableOn_ikm06_1
+#print axioms Tower.C6.integrableOn_ikm06_3
+#print axioms Tower.C6.integrableOn_ikm24_1
+#print axioms Tower.C6.integrableOn_ikm24_3
+#print axioms Tower.C6.ikm06_1_pos
+#print axioms Tower.C6.ikm06_3_pos
+#print axioms Tower.C6.ikm24_1_pos
+#print axioms Tower.C6.ikm24_3_pos
+#print axioms Tower.C6.detN6_pos
+#print axioms Tower.C6.bm6_det_full
+#print axioms Tower.RV5.integrableOn_mu5_integrand
+#print axioms Tower.RV5.ae_mu5_arg_ne_zero
+#print axioms Tower.RV5.mu5_pos
+#print axioms Tower.RV5.pos_K5
+#print axioms Tower.RV5.pos_I1K4
+#print axioms Tower.RV5.pos_I2K3
+#print axioms Tower.RV5.integrableOn_ikm05_1
+#print axioms Tower.RV5.integrableOn_ikm05_3
+#print axioms Tower.RV5.integrableOn_ikm14_1
+#print axioms Tower.RV5.integrableOn_ikm14_3
+#print axioms Tower.RV5.integrableOn_ikm23_1'
+#print axioms Tower.RV5.integrableOn_ikm23_3
+#print axioms Tower.RV5.ikm05_1_pos
+#print axioms Tower.RV5.ikm05_3_pos
+#print axioms Tower.RV5.ikm14_3_pos
+#print axioms Tower.RV5.ikm23_3_pos
+#print axioms Tower.RV5.detN5_pos
+#print axioms Tower.RV5.summable_abs_Lf4
+#print axioms Tower.RV5.mu5_eq_det_full
+#print axioms Tower.RV5.rv5_iff_bm101_full
 #print axioms Tower.RV6.rungB_of_PM
 #print axioms Tower.RV6.rv6_of_PM
 #print axioms Tower.RV6.evA_qform
