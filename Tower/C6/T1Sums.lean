@@ -42,8 +42,11 @@ theorem summable_norm_inv_pow_succ {p : ℕ} (hp : 2 ≤ p) :
   exact (Real.norm_of_nonneg h).symm
 
 theorem summable_W2 {N : ℕ} (hN : 2 ≤ N) :
-    Summable (fun q : ℕ × ℕ => (((q.1 : ℝ) + 1) ^ N)⁻¹ * (((q.2 : ℝ) + 1) ^ 2)⁻¹) :=
-  summable_mul_of_summable_norm (summable_norm_inv_pow_succ hN) (summable_norm_inv_pow_succ (le_refl 2))
+    Summable (fun q : ℕ × ℕ => (((q.1 : ℝ) + 1) ^ N)⁻¹ * (((q.2 : ℝ) + 1) ^ 2)⁻¹) := by
+  have h1 := summable_norm_inv_pow_succ hN
+  have h2 := summable_norm_inv_pow_succ (p := 2) (le_refl 2)
+  have h := summable_mul_of_summable_norm h1 h2
+  exact h
 
 /-- `A^c · K/(C B A)^{c+2} = K/C^{c+2} · B^{-(c+2)} A^{-2}`. -/
 theorem pow_div_pow_aux (c : ℕ) {A B C K : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) :
