@@ -224,4 +224,5 @@ import Tower.C6.EbarAnti
 import Tower.C6.DegFay
 import Tower.C6.C3Reduce
 import Tower.C6.C3Letters
+import Tower.C6.C3Ring
 import Tower.Audit
