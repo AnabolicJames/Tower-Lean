@@ -94,8 +94,7 @@ theorem tendsto_mul_cot_one_sub :
   have he0 : e ≠ 0 := ne_of_gt he.1
   simp only [Function.comp_apply]
   rw [Real.cot_eq_cos_div_sin, show π * (1 - e) = π - π * e by ring, Real.cos_pi_sub, Real.sin_pi_sub]
-  field_simp
-  ring
+  first | (field_simp; done) | (field_simp; ring)
 
 /-- **The degenerate Fay identity of weight (1, 1)**: `H̃₁(a)² + H̃₂(a) = 2 qc₀₁(0) + 4 qc₀₁(a) - 1/4` on `(0, 1)`. -/
 theorem deg0 {a Z : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hZ : 0 < Z) :
@@ -183,7 +182,7 @@ theorem deg1 {a Z : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hZ : 0 < Z) :
   have dH2 : HasDerivAt (fun y => Ht 2 y Z) (sK 2 * (2 * π) * Ht 3 a Z) a :=
     hD_Ht (K := 2) (K' := 3) (by norm_num) rfl rfl ha0 ha1 hZ
   have dqc0 : HasDerivAt (fun y => qc 0 1 y Z) (-(2 * π) * qs 1 1 a Z) a := hD_qc (a := 0) (a' := 1) rfl 1 hZ a
-  have hF := ((((((dH1.mul dH1).const_mul (1 : ℝ)).add (dH2.const_mul (1 : ℝ))).add (hasDerivAt_const a ((-2 : ℝ) * qc 0 1 0 Z))).add (dqc0.const_mul (-4 : ℝ))).add (hasDerivAt_const a ((1 : ℝ) / 4)))
+  have hF := ((((((dH1.fun_mul dH1).const_mul (1 : ℝ)).fun_add (dH2.const_mul (1 : ℝ))).fun_add (hasDerivAt_const a ((-2 : ℝ) * qc 0 1 0 Z))).fun_add (dqc0.const_mul (-4 : ℝ))).fun_add (hasDerivAt_const a ((1 : ℝ) / 4)))
   have hu := deriv_zero_of_eq (a := 0) (b := 1) ha0 ha1 hF (fun y hy0 hy1 => by
     linear_combination deg0 hy0 hy1 hZ)
   simp only [sK_one, sK_two, sK_three, sK_four, sK_five, sK_six] at hu
@@ -202,7 +201,7 @@ theorem deg2 {a Z : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hZ : 0 < Z) :
   have dH3 : HasDerivAt (fun y => Ht 3 y Z) (sK 3 * (2 * π) * Ht 4 a Z) a :=
     hD_Ht (K := 3) (K' := 4) (by norm_num) rfl rfl ha0 ha1 hZ
   have dqs1 : HasDerivAt (fun y => qs 1 1 y Z) (2 * π * qc 2 1 a Z) a := hD_qs (a := 1) (a' := 2) rfl 1 hZ a
-  have hF := ((((dH1.mul dH2).const_mul (2 : ℝ)).add (dH3.const_mul (-1 : ℝ))).add (dqs1.const_mul (4 : ℝ)))
+  have hF := ((((dH1.fun_mul dH2).const_mul (2 : ℝ)).fun_add (dH3.const_mul (-1 : ℝ))).fun_add (dqs1.const_mul (4 : ℝ)))
   have hu := deriv_zero_of_eq (a := 0) (b := 1) ha0 ha1 hF (fun y hy0 hy1 => by
     linear_combination deg1 hy0 hy1 hZ)
   simp only [sK_one, sK_two, sK_three, sK_four, sK_five, sK_six] at hu
@@ -223,7 +222,7 @@ theorem deg3 {a Z : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hZ : 0 < Z) :
   have dH4 : HasDerivAt (fun y => Ht 4 y Z) (sK 4 * (2 * π) * Ht 5 a Z) a :=
     hD_Ht (K := 4) (K' := 5) (by norm_num) rfl rfl ha0 ha1 hZ
   have dqc2 : HasDerivAt (fun y => qc 2 1 y Z) (-(2 * π) * qs 3 1 a Z) a := hD_qc (a := 2) (a' := 3) rfl 1 hZ a
-  have hF := (((((dH2.mul dH2).const_mul (2 : ℝ)).add ((dH1.mul dH3).const_mul (-2 : ℝ))).add (dH4.const_mul (-1 : ℝ))).add (dqc2.const_mul (4 : ℝ)))
+  have hF := (((((dH2.fun_mul dH2).const_mul (2 : ℝ)).fun_add ((dH1.fun_mul dH3).const_mul (-2 : ℝ))).fun_add (dH4.const_mul (-1 : ℝ))).fun_add (dqc2.const_mul (4 : ℝ)))
   have hu := deriv_zero_of_eq (a := 0) (b := 1) ha0 ha1 hF (fun y hy0 hy1 => by
     linear_combination deg2 hy0 hy1 hZ)
   simp only [sK_one, sK_two, sK_three, sK_four, sK_five, sK_six] at hu
@@ -246,7 +245,7 @@ theorem deg4 {a Z : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hZ : 0 < Z) :
   have dH5 : HasDerivAt (fun y => Ht 5 y Z) (sK 5 * (2 * π) * Ht 6 a Z) a :=
     hD_Ht (K := 5) (K' := 6) (by norm_num) rfl rfl ha0 ha1 hZ
   have dqs3 : HasDerivAt (fun y => qs 3 1 y Z) (2 * π * qc 4 1 a Z) a := hD_qs (a := 3) (a' := 4) rfl 1 hZ a
-  have hF := (((((dH2.mul dH3).const_mul (-6 : ℝ)).add ((dH1.mul dH4).const_mul (-2 : ℝ))).add (dH5.const_mul (1 : ℝ))).add (dqs3.const_mul (-4 : ℝ)))
+  have hF := (((((dH2.fun_mul dH3).const_mul (-6 : ℝ)).fun_add ((dH1.fun_mul dH4).const_mul (-2 : ℝ))).fun_add (dH5.const_mul (1 : ℝ))).fun_add (dqs3.const_mul (-4 : ℝ)))
   have hu := deriv_zero_of_eq (a := 0) (b := 1) ha0 ha1 hF (fun y hy0 hy1 => by
     linear_combination deg3 hy0 hy1 hZ)
   simp only [sK_one, sK_two, sK_three, sK_four, sK_five, sK_six] at hu

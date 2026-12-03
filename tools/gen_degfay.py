@@ -114,7 +114,7 @@ def mderiv(c, fs):
         return '(hasDerivAt_const a (%s))' % mtext(c, fs, 'a')
     if len(fs) == 1:
         return '(%s.const_mul %s)' % (dname(fs[0]), fnum(c))
-    return '((%s.mul %s).const_mul %s)' % (dname(fs[0]), dname(fs[1]), fnum(c))
+    return '((%s.fun_mul %s).const_mul %s)' % (dname(fs[0]), dname(fs[1]), fnum(c))
 
 
 def lemma(r, F):
@@ -128,7 +128,7 @@ def lemma(r, F):
     terms = [mderiv(c, fs) for c, fs in mons_prev]
     hf = terms[0]
     for t in terms[1:]:
-        hf = '(%s.add %s)' % (hf, t)
+        hf = '(%s.fun_add %s)' % (hf, t)
     s += '  have hF := %s\n' % hf
     s += '  have hu := deriv_zero_of_eq (a := 0) (b := 1) ha0 ha1 hF (fun y hy0 hy1 => by\n'
     s += '    linear_combination %s hy0 hy1 hZ)\n' % prev
@@ -235,8 +235,7 @@ theorem tendsto_mul_cot_one_sub :
   have he0 : e ≠ 0 := ne_of_gt he.1
   simp only [Function.comp_apply]
   rw [Real.cot_eq_cos_div_sin, show π * (1 - e) = π - π * e by ring, Real.cos_pi_sub, Real.sin_pi_sub]
-  field_simp
-  ring
+  first | (field_simp; done) | (field_simp; ring)
 
 /-- **The degenerate Fay identity of weight (1, 1)**: `H̃₁(a)² + H̃₂(a) = 2 qc₀₁(0) + 4 qc₀₁(a) - 1/4` on `(0, 1)`. -/
 theorem deg0 {a Z : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hZ : 0 < Z) :
