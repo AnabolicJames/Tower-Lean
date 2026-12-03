@@ -207,4 +207,5 @@ import Tower.C6.QTsplit0
 import Tower.C6.DFay
 import Tower.C6.PiDeriv0
 import Tower.C6.DFayInt
+import Tower.C6.ProductPart
 import Tower.Audit

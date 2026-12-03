@@ -194,6 +194,7 @@ import Tower.C6.QTsplit0
 import Tower.C6.DFay
 import Tower.C6.PiDeriv0
 import Tower.C6.DFayInt
+import Tower.C6.ProductPart
 
 /-!
 # Axiom audit
@@ -2134,3 +2135,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.intfay_1_2
 #print axioms Tower.C6.intfay_3_4
 #print axioms Tower.C6.intfay_5_6
+#print axioms Tower.C6.hD_PiT
+#print axioms Tower.C6.hD_PiT0
+#print axioms Tower.C6.Wprod
+#print axioms Tower.C6.PsiS
+#print axioms Tower.C6.PsiSD
+#print axioms Tower.C6.PsiH
+#print axioms Tower.C6.Ifay3
+#print axioms Tower.C6.Ifay5
+#print axioms Tower.C6.hasDerivAt_PsiS
+#print axioms Tower.C6.hasDerivAt_PsiH
+#print axioms Tower.C6.product_match
+#print axioms Tower.C6.product_part
