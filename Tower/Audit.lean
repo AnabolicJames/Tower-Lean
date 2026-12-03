@@ -178,6 +178,7 @@ import Tower.C6.RegLin2
 import Tower.C6.FLRegroup
 import Tower.C6.QSeries2
 import Tower.C6.KappaTower
+import Tower.C6.HSmall
 
 /-!
 # Axiom audit
@@ -1922,3 +1923,23 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.tower_eq_Hq
 #print axioms Tower.C6.hasDerivAt_kap
 #print axioms Tower.C6.Hq_eq_tower
+#print axioms Tower.C6.absSub_le
+#print axioms Tower.C6.absAdd3_le
+#print axioms Tower.C6.pow_mul_exp_le
+#print axioms Tower.C6.abs_cL
+#print axioms Tower.C6.abs_corrT_le
+#print axioms Tower.C6.abs_GTw_le
+#print axioms Tower.C6.CH_nonneg
+#print axioms Tower.C6.abs_Ht_le_small
+#print axioms Tower.C6.CK_nonneg
+#print axioms Tower.C6.abs_kap_le
+#print axioms Tower.C6.EH_nonneg
+#print axioms Tower.C6.abs_Ht_sub_kap_le
+#print axioms Tower.C6.prod_sub_bound
+#print axioms Tower.C6.prod_sub_bound_small
+#print axioms Tower.C6.abs_PiF_le
+#print axioms Tower.C6.integrableOn_pow_mul_exp_neg_pi
+#print axioms Tower.C6.integrableOn_exp_neg_pi
+#print axioms Tower.C6.integrableOn_PiB
+#print axioms Tower.C6.continuousOn_PiF
+#print axioms Tower.C6.integrableOn_PiF
