@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L45).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L46).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -556,6 +556,12 @@ function has such data (`PPB.mono_rate`, `PPB.mono_deg`, `IsPP.exists_PPB`), so 
 `LDx` and the Leibniz rule `RI3_hasDerivAt'`; `dS`, `dC` are continuous in `y`; the `x`-derivative of the σ-map:
 `-2 dS_{k-1}(x, y) = (-1)^{k/2} y^{-k} (B_{k-1}(x) - twrx(x, 1/y) + twrx(1 - x, 1/y))` (`dsigma_even`) and its odd analogue
 (`dsigma_odd`); `ppb_of_bounds`, the quantitative `isPP_of_bounds`.
+Wave C6-L46 (`Tower/C6/CurveLetter.lean`, written by `tools/gen_curve_letter.py`), step 7, part 6: the letters are curves
+differentiable in size.  `x ↦ lE k x` (even `k ≥ 2`) and `x ↦ lO k x` (odd `k ≥ 3`) are `LDx` curves at every `x ∈ (0, 1)`
+with derivative letters `-2 dS (k-1) x`, `-2 dC (k-1) x` (`ldx_lE_x`, `ldx_lO_x`); a linear change of parameter
+(`LD.comp_mul`) gives `s ↦ lE k (c s)`, `lO k (c s)` at `t` with `0 < c t < 1` (`ldx_lE`, `ldx_lO`).  The Taylor remainder is
+bounded at `∞` termwise and at `0` through the σ-map (`rem_even_eq`, `rem_odd_eq`, `tw_taylor_soft`, `bernoulli_taylor`).
+Next: the weight-one letter and its σ-map, then the derivative of `fL` (Leibniz rule, heat equation, integration by parts).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
