@@ -208,6 +208,7 @@ import Tower.C6.WordClosed
 import Tower.C6.RhoClosed
 import Tower.C6.LogMellin
 import Tower.C6.EbarAnti
+import Tower.C6.DegFay
 
 /-!
 # Axiom audit
@@ -2475,3 +2476,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.hasDerivAt_thmB_zero
 #print axioms Tower.C6.thmB_const_lt
 #print axioms Tower.C6.thmB_const
+#print axioms Tower.C6.neg_one_pow_mul_self
+#print axioms Tower.C6.GTw_one_sub
+#print axioms Tower.C6.corrT_one_sub
+#print axioms Tower.C6.Ht_one_sub
+#print axioms Tower.C6.qc_one_sub
+#print axioms Tower.C6.qs_one_sub
+#print axioms Tower.C6.tendsto_mul_cot_one_sub
+#print axioms Tower.C6.deg0
+#print axioms Tower.C6.deg1
+#print axioms Tower.C6.deg2
+#print axioms Tower.C6.deg3
+#print axioms Tower.C6.deg4
