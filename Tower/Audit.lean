@@ -210,6 +210,7 @@ import Tower.C6.LogMellin
 import Tower.C6.EbarAnti
 import Tower.C6.DegFay
 import Tower.C6.C3Reduce
+import Tower.C6.C3Letters
 
 /-!
 # Axiom audit
@@ -2540,3 +2541,26 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.W6x
 #print axioms Tower.C6.R6x
 #print axioms Tower.C6.W6x_eq
+#print axioms Tower.C6.kap1_sixth_sq
+#print axioms Tower.C6.kap1_third_sq
+#print axioms Tower.C6.kap1_half_sq
+#print axioms Tower.C6.qc_distribution
+#print axioms Tower.C6.qc_half
+#print axioms Tower.C6.qc_third
+#print axioms Tower.C6.qc_sixth
+#print axioms Tower.C6.qc_zero_sig
+#print axioms Tower.C6.degK0
+#print axioms Tower.C6.degK1
+#print axioms Tower.C6.degK2
+#print axioms Tower.C6.degK3
+#print axioms Tower.C6.degK4
+#print axioms Tower.C6.kap_solved
+#print axioms Tower.C6.kap2_sixth
+#print axioms Tower.C6.kap4_sixth
+#print axioms Tower.C6.kap6_sixth
+#print axioms Tower.C6.kap2_third
+#print axioms Tower.C6.kap4_third
+#print axioms Tower.C6.kap6_third
+#print axioms Tower.C6.kap2_half
+#print axioms Tower.C6.kap4_half
+#print axioms Tower.C6.kap6_half
