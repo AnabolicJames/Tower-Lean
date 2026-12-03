@@ -211,4 +211,5 @@ import Tower.C6.ProductPart
 import Tower.C6.WordSplit
 import Tower.C6.FourierMellin
 import Tower.C6.LatticeKappa
+import Tower.C6.MstarSigma
 import Tower.Audit
