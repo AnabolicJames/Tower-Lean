@@ -203,4 +203,5 @@ import Tower.C6.LemmaI2c
 import Tower.C6.T1Comb
 import Tower.C6.LemmaRword
 import Tower.C6.QTsplit
+import Tower.C6.QTsplit0
 import Tower.Audit
