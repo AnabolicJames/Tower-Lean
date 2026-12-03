@@ -195,6 +195,16 @@ import Tower.C6.LetterIBP
 import Tower.C6.FLDeriv
 import Tower.C6.FayCoef
 import Tower.C6.FayPoint
+import Tower.C6.Bilateral
+import Tower.C6.FayLimit
+import Tower.C6.FayCF
+import Tower.C6.FayReal
+import Tower.C6.FayLam
+import Tower.C6.GeomPow
+import Tower.C6.LetterRows
+import Tower.C6.LamLetters
+import Tower.C6.LetterParity
+import Tower.C6.FayGroups
 
 /-!
 # Axiom audit
@@ -2413,3 +2423,87 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.fayPt_0_4
 #print axioms Tower.C6.fayPt_1_3
 #print axioms Tower.C6.fayPt_2_2
+#print axioms Tower.C6.Tame.const_mul
+#print axioms Tower.C6.Tame.summable_norm
+#print axioms Tower.C6.Tame.hasSum_BS
+#print axioms Tower.C6.Tame.hasSum_mul
+#print axioms Tower.C6.Tame.hasSum_typeA
+#print axioms Tower.C6.Tame.hasSum_typeB
+#print axioms Tower.C6.Tame.hasSum_typeC
+#print axioms Tower.C6.Tame.hasSum_typeD0
+#print axioms Tower.C6.Tame.hasSum_typeD1
+#print axioms Tower.C6.Tame.hasSum_typeD2
+#print axioms Tower.C6.fay_damped
+#print axioms Tower.C6.eC_add
+#print axioms Tower.C6.Decay.tame
+#print axioms Tower.C6.summable_pow_natAbs
+#print axioms Tower.C6.Decay.tendsto_BS
+#print axioms Tower.C6.BS_const_mul
+#print axioms Tower.C6.RadLim.const_mul
+#print axioms Tower.C6.RadLim.tendsto_sq
+#print axioms Tower.C6.fay_limit
+#print axioms Tower.C6.Tame.BS_add
+#print axioms Tower.C6.tame_hv
+#print axioms Tower.C6.hasSum_hv
+#print axioms Tower.C6.radLim_hv
+#print axioms Tower.C6.vq_facts
+#print axioms Tower.C6.decay_cFd
+#print axioms Tower.C6.decay_of_factor
+#print axioms Tower.C6.decay_cF
+#print axioms Tower.C6.tame_cF
+#print axioms Tower.C6.radLim_cF
+#print axioms Tower.C6.fay_real
+#print axioms Tower.C6.fayL_0_2
+#print axioms Tower.C6.fayL_1_1
+#print axioms Tower.C6.fayL_0_3
+#print axioms Tower.C6.fayL_1_2
+#print axioms Tower.C6.fayL_0_4
+#print axioms Tower.C6.fayL_1_3
+#print axioms Tower.C6.fayL_2_2
+#print axioms Tower.C6.fayLreg_0_2
+#print axioms Tower.C6.fayLreg_0_3
+#print axioms Tower.C6.fayLreg_0_4
+#print axioms Tower.C6.fayLreg_1_3
+#print axioms Tower.C6.bernoulli_six_div
+#print axioms Tower.C6.hasSum_shift_pow
+#print axioms Tower.C6.hasSum_pow_geom_step
+#print axioms Tower.C6.hasSum_pow_geom_0
+#print axioms Tower.C6.hasSum_pow_geom_1
+#print axioms Tower.C6.hasSum_pow_geom_2
+#print axioms Tower.C6.hasSum_pow_geom_3
+#print axioms Tower.C6.hasSum_pow_geom_4
+#print axioms Tower.C6.hasSum_pow_geom_5
+#print axioms Tower.C6.ew_eq_pow
+#print axioms Tower.C6.hasSum_row_pow
+#print axioms Tower.C6.hasSum_row
+#print axioms Tower.C6.hasSum_lc_rows
+#print axioms Tower.C6.hasSum_ls_rows
+#print axioms Tower.C6.eC_zpow
+#print axioms Tower.C6.eC_pos_pow
+#print axioms Tower.C6.eC_neg_pow
+#print axioms Tower.C6.cF_neg_succ
+#print axioms Tower.C6.BS_cF_unit
+#print axioms Tower.C6.LamC_two
+#print axioms Tower.C6.LamC_three
+#print axioms Tower.C6.LamC_four
+#print axioms Tower.C6.LamC_five
+#print axioms Tower.C6.LamC_six
+#print axioms Tower.C6.BS_cFd_unit
+#print axioms Tower.C6.half_add_eC
+#print axioms Tower.C6.LamC_one_eq
+#print axioms Tower.C6.lc_neg
+#print axioms Tower.C6.ls_neg
+#print axioms Tower.C6.ls_zero
+#print axioms Tower.C6.lE_neg
+#print axioms Tower.C6.lO_neg
+#print axioms Tower.C6.lO_zero
+#print axioms Tower.C6.cot_pi_neg
+#print axioms Tower.C6.eC_re
+#print axioms Tower.C6.eC_ne_one_of_abs
+#print axioms Tower.C6.eC_ne_one
+#print axioms Tower.C6.eC_neg_ne_one
+#print axioms Tower.C6.fayGroup_w4
+#print axioms Tower.C6.fayGroup_w5
+#print axioms Tower.C6.fayGroup_w6a
+#print axioms Tower.C6.fayGroup_w6b
+#print axioms Tower.C6.fayGroup_w6c

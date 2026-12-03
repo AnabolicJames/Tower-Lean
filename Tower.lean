@@ -208,4 +208,14 @@ import Tower.C6.LetterIBP
 import Tower.C6.FLDeriv
 import Tower.C6.FayCoef
 import Tower.C6.FayPoint
+import Tower.C6.Bilateral
+import Tower.C6.FayLimit
+import Tower.C6.FayCF
+import Tower.C6.FayReal
+import Tower.C6.FayLam
+import Tower.C6.GeomPow
+import Tower.C6.LetterRows
+import Tower.C6.LamLetters
+import Tower.C6.LetterParity
+import Tower.C6.FayGroups
 import Tower.Audit

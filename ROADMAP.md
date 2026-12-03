@@ -458,7 +458,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L51).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L58).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -688,6 +688,66 @@ identities in `u(m)`, `u(n)`, `u(m+n)` modulo `uq_mul : u(m) u(n) = u(m+n) (u(m)
 `uq_neg : u(-n) = 1 - u(n)`.  **`fayPt_i_j`** (the seven pairs `(i, j)` of weights 4, 5, 6 that the Gram rung uses): the
 coefficient identity for all integers `m`, `n`, including the lines `n = 0`, `m = 0`, `m + n = 0`, which carry the single
 letters.  Next: the bilateral series, their products, and the passage from the coefficients to the letters.
+
+Wave C6-L52 (`Tower/C6/Bilateral.lean`), step 9, part 2: bilateral series.  `Tame q f` (bounded for `m ≥ 0`, `O(q^{-m})`
+for `m < 0`), `BS f z = Σ_{m ∈ ℤ} f(m) z^m`, absolutely convergent for `q < |z| < 1` (`Tame.summable_norm`).  Products of
+two bilateral series are double series over `ℤ × ℤ`; in the coordinates `(m, n)` with the monomial `z₁^m z₂^{m+n}` the six
+kinds of terms of the pointwise identity sum to `BS a z₁ · BS b z₂` (`a(m) b(m+n)`), `BS f (z₁z₂) · BS g z₂` (`f(m) g(n)`),
+`BS f (z₁z₂) · BS g z₁` (`f(m+n) g(-n)`) and `BS h (z₁z₂)`, `BS h z₂`, `BS h z₁` (the three lines)
+(`Tame.hasSum_typeA … typeD2`).  **`fay_damped`**: a pointwise identity of the shape of `fayPt_i_j` between tame families
+gives the identity between the products of bilateral series for `q < |z₁|, |z₂|, |z₁z₂|`, `|z₁|, |z₂| < 1`.  Next: the
+radial limit `|z| → 1` and the identification of the bilateral series with the line letters.
+
+Wave C6-L53 (`Tower/C6/FayLimit.lean`), step 9, part 3: the radial limit.  `eC x = e^{2πix}`; `Decay q f`
+(`|f(m)| = O(q^{|m|})`); **`Decay.tendsto_BS`**: `BS f (r e(x)) → BS f (e(x))` as `r → 1⁻` (dominated convergence on `ℤ`).
+`RadLim f x L` (the radial limit of the bilateral series at `e(x)` is `L`), `RadLim.const_mul`, `RadLim.tendsto_sq` (along
+`z₁z₂ = r² e(x₁+x₂)`).  **`fay_limit`**: under the hypotheses of `fay_damped` and radial limits of all the series
+involved, the identity holds between the limits.  Next: the coefficients `cF k q` are tame (decaying for `k ≥ 2`, a
+Heaviside part plus a decaying part for `k = 1`), their radial limits, and the limits as line letters.
+
+Wave C6-L54 (`Tower/C6/FayCF.lean`), step 9, part 4: the coefficients.  `hv` (Heaviside coefficients) with
+`BS hv z = 1/2 + z/(1-z)` (`hasSum_hv`) and radial limit `1/2 + e(x)/(1-e(x))` for `e(x) ≠ 1` (`radLim_hv`).  For `m ≠ 0`,
+`P = q^{|m|}`, `v = 1/(1-P)`: `u(m) = v` or `1 - v`, `u(u-1) = P v²`, `|u| ≤ 1/(1-q)`; `p_k(u) = u(u-1) s_k(u)` for
+`k ≠ 1`, so `cF k q` decays (`decay_cF`), and `cF 1 q = hv + cFd q` with `cFd q` decaying (`decay_cFd`); **`tame_cF`**.
+`LamC k q x` is the radial limit of the bilateral series of `cF k q` at `e(x)` (`BS (cF k q) (e(x))` for `k ≠ 1`,
+`1/2 + e(x)/(1-e(x)) + BS (cFd q) (e(x))` for `k = 1`): **`radLim_cF`**.  Next: Fay's identity for `LamC` (the seven
+pairs and the regular combinations at `x₁ + x₂ = 0`), then `LamC` as line letters.
+
+Wave C6-L55 (`Tower/C6/FayReal.lean`, `Tower/C6/FayLam.lean` written by `tools/gen_fay_lam.py`), step 9, part 5: Fay's
+identity for the limits.  **`fay_real`**: a pointwise identity between the coefficients `cF`, in the shape of
+`fayPt_i_j`, gives the identity between the limits `LamC k q x` when `e(x₁), e(x₂) ≠ 1` and either `e(x₁+x₂) ≠ 1` or no
+weight one occurs at `x₁ + x₂`.  **`fayL_i_j`** (seven pairs, weights 4, 5, 6): `FAY_{i,j}(x₁, x₂)` for `LamC`.
+**`fayLreg_0_2`, `fayLreg_0_3`, `fayLreg_0_4`, `fayLreg_1_3`**: the regular combinations `FAY_{i,j} + FAY_{i+1,j-1}`, in
+which the terms with `Λ_1(x₁+x₂)` cancel; they hold for all `x₁, x₂` with `e(x₁), e(x₂) ≠ 1`, in particular at `x₂ = -x₁`,
+and replace the degenerate (derivative) form of Fay's identity.  Next: `LamC` as line letters (`-lE k`, `-i lO k`,
+`-i (lO 1 - cot(πx)/2)`), then the five product identities of the groups of `fLd`.
+
+Wave C6-L56 (`Tower/C6/GeomPow.lean` written by `tools/gen_geom_pow.py`, `Tower/C6/LetterRows.lean`), step 9, part 6: the
+rows of the letters.  **`hasSum_pow_geom_p`** (`p = 0, …, 5`): `Σ_n n^p Q^n = pk (p+1) (1/(1-Q))` for `0 ≤ Q < 1`, by
+the recursion from the index shift; `bernoulli_six_div`.  With `q = e^{-2πy}`: `ew y (m, n) = (q^{m+1})^{n+1}`, the row
+sums `Σ_n (n+1)^{k-1} ew y (m, n) = rowc k (q^{m+1})` (`hasSum_row`), and **`hasSum_lc_rows`**, **`hasSum_ls_rows`**:
+`lc k x y = Σ_m cos(2π(m+1)x) rowc k (q^{m+1})`, `ls k x y = Σ_m sin(2π(m+1)x) rowc k (q^{m+1})` (`1 ≤ k ≤ 6`).  Next:
+the bilateral series on the unit circle from these rows: `LamC` as line letters.
+
+Wave C6-L57 (`Tower/C6/LamLetters.lean`), step 9, part 7: the limits are the letters.  With `q = e^{-2πy}`:
+`BS (cF k q) (e(x)) = lc + i ls + c0 k + (-1)^k (lc - i ls)` for `2 ≤ k ≤ 6` (`BS_cF_unit`, from the rows and the
+reflection `p_k(1-u) = (-1)^k p_k(u)`), hence **`LamC_two`, `LamC_four`, `LamC_six`**: `LamC k q x = -lE k x y`, and
+**`LamC_three`, `LamC_five`**: `LamC k q x = -i lO k x y`.  For weight one, `BS (cFd q) (e(x)) = 2 i ls 1 x y`
+(`BS_cFd_unit`) and `1/2 + e(x)/(1 - e(x)) = (i/2) cot(πx)` (`half_add_eC`): **`LamC_one_eq`**:
+`LamC 1 q x = -i (lO 1 x y - cot(πx)/2)` for `e(x) ≠ 1`.  Next: the five product identities of the groups of `fLd`
+between the real letters (generated from the certificates), then the regrouped derivative of `fL`.
+
+Wave C6-L58 (`Tower/C6/LetterParity.lean`, `Tower/C6/FayGroups.lean`, the latter written by `tools/gen_fay_groups.py`),
+step 9, part 8: the product identities of the groups of `fLd`.  Parity of the letters (`lE_neg`, `lO_neg`, `lO_zero`,
+`cot_pi_neg`) and `eC_ne_one`, `eC_neg_ne_one` (`e(±x) ≠ 1` for `0 < x < 1`).  The products of a primitive with a letter
+in `fLd` collect into fifteen groups (by the fixed last or first letter of the two-letter word); five vanish identically
+and the other ten fall into five classes up to a factor.  With `X_1(p) = lO 1 (pt) - cone (pt)`, `X_k(p) = lE k (pt)`
+(`k` even), `X_k(p) = lO k (pt)` (`k` odd), for `0 < t < 1/3` and `y > 0`: **`fayGroup_w4`** (2 products of weight 4
+`=` letters `lE 4` at `0, 3t`), **`fayGroup_w5`** (15 products `=` letters `lO 5` at `t, 2t, 3t`), **`fayGroup_w6a`**
+(3 products `=` `lE 6` at `0, 3t`), **`fayGroup_w6b`** (15 products `=` `lE 6` at `0, t, 2t, 3t`), **`fayGroup_w6c`**
+(16 products `= 0`).  Each is a rational combination of instances of `fayL_i_j` at `(p₁t, p₂t)` and `fayLreg_i_j` at
+`(pt, -pt)`, found by exact elimination and checked symbolically by the generator, with the limits `LamC` replaced by
+the letters.  Next: the regrouped derivative of `fL` (two-letter words in line letters only).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
