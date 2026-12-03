@@ -192,7 +192,7 @@ theorem summable_integral_abs_t1Phi (a b : ℕ) {x : ℝ} (hx0 : 0 < x) (hx1 : x
   refine summable_of_sum_le (c := ∫ y in Ioi (0 : ℝ),
       t1K a b x * (y ^ 1 * Real.exp (-(π * y)) + Real.exp π * Real.exp (-(π * y))))
     (fun p => integral_nonneg (fun y => abs_nonneg _)) (fun u => ?_)
-  rw [← integral_finset_sum u (fun p _ => (integrableOn_t1Phi a b hx0 β p).abs)]
+  rw [← integral_finsetSum u (fun p _ => (integrableOn_t1Phi a b hx0 β p).abs)]
   refine integral_mono_of_nonneg ?_ hmaj ?_
   · exact (ae_restrict_iff' measurableSet_Ioi).mpr
       (Eventually.of_forall (fun y _ => Finset.sum_nonneg (fun p _ => abs_nonneg _)))
