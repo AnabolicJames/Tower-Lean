@@ -80,8 +80,11 @@ theorem summable_two_div_aN_pow {k : ℕ} (hk : 2 ≤ k) : Summable (fun n : ℕ
   refine ((summable_inv_succ_pow hk).mul_left (2 / (2 * π) ^ k)).congr (fun n => ?_)
   have hpi : (0 : ℝ) < 2 * π := by positivity
   have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
-  unfold aN
-  first | (field_simp; done) | (field_simp; ring) | (rw [mul_pow]; field_simp)
+  have hp : aN n ^ k = (2 * π) ^ k * ((n : ℝ) + 1) ^ k := by
+    unfold aN
+    exact mul_pow (2 * π) ((n : ℝ) + 1) k
+  rw [hp]
+  ring
 
 theorem hasSum_two_div_aN_pow {k : ℕ} (hk : 2 ≤ k) :
     HasSum (fun n : ℕ => 2 / aN n ^ k) (2 * zr k / (2 * π) ^ k) := by
@@ -93,8 +96,11 @@ theorem hasSum_two_div_aN_pow {k : ℕ} (hk : 2 ≤ k) :
     funext n
     have hpi : (0 : ℝ) < 2 * π := by positivity
     have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
-    unfold aN
-    first | (field_simp; done) | (field_simp; ring) | (rw [mul_pow]; field_simp)
+    have hp : aN n ^ k = (2 * π) ^ k * ((n : ℝ) + 1) ^ k := by
+      unfold aN
+      exact mul_pow (2 * π) ((n : ℝ) + 1) k
+    rw [hp]
+    ring
   rw [e2]
   exact h
 
@@ -283,8 +289,7 @@ theorem hasSum_axT_one {u : ℝ} (hu : 0 < u) :
       unfold aN
       have h1 : (u / (2 * π)) ^ 2 + ((n : ℝ) + 1) ^ 2 ≠ 0 := by positivity
       have h2 : u ^ 2 + (2 * π * ((n : ℝ) + 1)) ^ 2 ≠ 0 := by positivity
-      field_simp
-      ring
+      first | (field_simp; done) | (field_simp; ring)
     rw [cotTerm_identity hz n, hprod, hx]
     calc 2 * (((u / (2 * π) : ℝ) : ℂ) * Complex.I) * (1 / (((-((u / (2 * π)) ^ 2 + ((n : ℝ) + 1) ^ 2) : ℝ) : ℂ)))
         = ((2 * (u / (2 * π)) * (1 / (-((u / (2 * π)) ^ 2 + ((n : ℝ) + 1) ^ 2))) : ℝ) : ℂ) * Complex.I := by
