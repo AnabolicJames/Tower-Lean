@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L74).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L75).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -771,6 +771,13 @@ Wave C6-L74 (`Tower/C6/QTsplit0.lean`), step 12, part 2: the words with the seco
 Level-1 completion `κ⁰_K = -B_K/K`, `H̃⁰_K = 2 H_K(0, ·) + κ⁰_K`, `PiF0`, `PiT0`; the product `Z^n H_K(0) H̃_L(α)` is integrable for
 `n ≥ K + 2` (`abs_prod0_le`: `H_K(0, Z) ≤ mnS 0 (K-1) Z ≤ (K+1)!/(2πZ)^{K+1} W2(K+1)` on `(0, 1]`, `mnS_swap`), hence
 **`perword0_bge2`**: `∫ = c_{b+1} [(1/2) Π̃₀(K; L, α; n) - κ⁰_K ∫ Z^n H_L(α)]`.
+
+Wave C6-L75 (`Tower/C6/DFay.lean`, written by `tools/gen_dfay.py`), step 13, part 1: Fay's identity of weight 2 (`fayPt_0_0`,
+`fayL_0_0`) in the H-frame, **`dfay_0`**: `H̃₁(x₁)H̃₁(x₂) - H̃₁(x₁₂)H̃₁(x₂) - H̃₁(x₁₂)H̃₁(x₁) = 1/4 - 2(qc₀₁(x₁₂) + qc₀₁(x₂) + qc₀₁(x₁))`
+(`LamC 1 = i H̃₁`, `LamC 2 = -lE 2`), and its `x₂`-derivatives **`dfay_1` … `dfay_5`** (each from the previous one: both sides agree on
+an open interval, `deriv_zero_of_eq`): `H̃₁(x₁)H̃_{j+1}(x₂) - Σ_b c_{j,b} H̃_{j-b+1}(x₁₂)H̃_{b+1}(x₂) - H̃_{j+1}(x₁₂)H̃₁(x₁) = r_j (q_j(x₁₂) + q_j(x₂))`;
+for odd `j`, `c_{j,b} = C(j,b)`, `r_j = 2`, `q_j = qs j 1`: the identities `dFAY_{0,3}`, `dFAY_{0,5}` of the matching.  `dfayK_j`: the same
+for `κ` (limit `Z → ∞`, `tendsto_Ht`, `tendsto_qc`, `tendsto_qs`), right-hand side `1/4` (`j = 0`), `0` (`j ≥ 1`).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

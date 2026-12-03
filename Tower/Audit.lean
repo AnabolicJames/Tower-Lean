@@ -191,6 +191,7 @@ import Tower.C6.T1Comb
 import Tower.C6.LemmaRword
 import Tower.C6.QTsplit
 import Tower.C6.QTsplit0
+import Tower.C6.DFay
 
 /-!
 # Axiom audit
@@ -2086,3 +2087,37 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.integrableOn_PiF0
 #print axioms Tower.C6.integral_QT0
 #print axioms Tower.C6.perword0_bge2
+#print axioms Tower.C6.fayPt_0_0
+#print axioms Tower.C6.fayL_0_0
+#print axioms Tower.C6.sK_one
+#print axioms Tower.C6.sK_two
+#print axioms Tower.C6.sK_three
+#print axioms Tower.C6.sK_four
+#print axioms Tower.C6.sK_five
+#print axioms Tower.C6.sK_six
+#print axioms Tower.C6.Ht_one_eq
+#print axioms Tower.C6.lE_two_eq
+#print axioms Tower.C6.negI_mul
+#print axioms Tower.C6.hD_Ht
+#print axioms Tower.C6.hD_Ht_add
+#print axioms Tower.C6.hD_qc
+#print axioms Tower.C6.hD_qs
+#print axioms Tower.C6.hD_qc_add
+#print axioms Tower.C6.hD_qs_add
+#print axioms Tower.C6.deriv_zero_of_eq
+#print axioms Tower.C6.tendsto_exp_pi
+#print axioms Tower.C6.tendsto_qc
+#print axioms Tower.C6.tendsto_qs
+#print axioms Tower.C6.tendsto_Ht
+#print axioms Tower.C6.dfay_0
+#print axioms Tower.C6.dfay_1
+#print axioms Tower.C6.dfay_2
+#print axioms Tower.C6.dfay_3
+#print axioms Tower.C6.dfay_4
+#print axioms Tower.C6.dfay_5
+#print axioms Tower.C6.dfayK_0
+#print axioms Tower.C6.dfayK_1
+#print axioms Tower.C6.dfayK_2
+#print axioms Tower.C6.dfayK_3
+#print axioms Tower.C6.dfayK_4
+#print axioms Tower.C6.dfayK_5
