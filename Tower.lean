@@ -200,4 +200,7 @@ import Tower.C6.CurveLetter
 import Tower.C6.WeightOne
 import Tower.C6.WeightOneCot
 import Tower.C6.LetterIBP
+import Tower.C6.FLDeriv
+import Tower.C6.FayCoef
+import Tower.C6.FayPoint
 import Tower.Audit
