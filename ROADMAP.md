@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L63).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L64).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -703,6 +703,17 @@ Wave C6-L63 (`Tower/C6/PiDeriv.lean`), step 10, part 4: `hasDerivAt_Ht` (`∂ₓ
 `hasDerivAt_PiF_t` (the integrand along the ray `(a t, b t)`); **`hasDerivAt_PiT`** (Lemma D′): for `a, b > 0` and
 `0 < a t₀, b t₀ < 1`, `d/dt PiT (i+1) (j+1) (a t) (b t) n = 2π (a sK (i+1) PiT (i+2) (j+1) .. + b sK (j+1) PiT (i+1) (j+2) ..)`,
 by `hasDerivAt_integral_of_dominated_loc_of_deriv_le` with the majorant of `abs_PiF_le` on a neighbourhood of `t₀`.
+
+Plan for Lemma R′ (step 11).  For `f = L_k(α)`, `g = L_l(β)`, `k + l` odd, `c_f = ε_k B_k(α)/k`, `c_g = B_l/l` (`l` even, else 0):
+(I1) `RI2 f g = T1 - c_g M*(f, 2) + c_f M*(rp g, 1 - k)` with the absolutely convergent `T1 = ∫₀^∞ (f - c_f y^{-k})(rp g + c_g y) dy`
+(unfold `RI2` into `MsAB` of `f · rp g` at `1`; the polynomial constants cancel); (I2) `M*(rp g, 1 - k) = M*(g, 2 - k)/(1 - k)`
+(integration by parts); (I3) by the σ-map of `f`, Tonelli and the substitution `y = ((J + α)/(μ + 1)) u` in each term,
+`T1 = (ε_k/π) ∫₀^∞ u^{-k} H_{k-1}(β, 1/u) GT_{l-1}(α, u) du`; then `tower_eq_Hq` turns this into completed products.
+
+Wave C6-L64 (`Tower/C6/T1Terms.lean`), step 11, part 1: the term families `phiT` (of `T1`) and `psiT` (of the
+`H`-frame side), indexed by `((m, J), (μ, ν))`; **`phi_subst`** (the substitution in one term), `integral_phiT_eq`,
+`integral_abs_phiT_eq` (the integrals of the terms and of their absolute values agree), `integrableOn_phiT`,
+`integrableOn_psiT`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

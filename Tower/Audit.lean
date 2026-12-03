@@ -180,6 +180,7 @@ import Tower.C6.QSeries2
 import Tower.C6.KappaTower
 import Tower.C6.HSmall
 import Tower.C6.PiDeriv
+import Tower.C6.T1Terms
 
 /-!
 # Axiom audit
@@ -1951,3 +1952,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.abs_PiFd_le
 #print axioms Tower.C6.integral_PiFd
 #print axioms Tower.C6.hasDerivAt_PiT
+#print axioms Tower.C6.abs_trigK_le
+#print axioms Tower.C6.phi_subst_aux
+#print axioms Tower.C6.phi_subst
+#print axioms Tower.C6.phiT_abs_subst
+#print axioms Tower.C6.integral_Ioi_eq_smul_comp
+#print axioms Tower.C6.integral_phiT_eq
+#print axioms Tower.C6.integral_abs_phiT_eq
+#print axioms Tower.C6.inv_pow_mul_exp_le
+#print axioms Tower.C6.measurable_phiT
+#print axioms Tower.C6.measurable_psiT
+#print axioms Tower.C6.integrableOn_phiT
+#print axioms Tower.C6.integrableOn_psiT
