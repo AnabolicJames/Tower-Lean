@@ -192,6 +192,8 @@ import Tower.C6.LemmaRword
 import Tower.C6.QTsplit
 import Tower.C6.QTsplit0
 import Tower.C6.DFay
+import Tower.C6.PiDeriv0
+import Tower.C6.DFayInt
 
 /-!
 # Axiom audit
@@ -2121,3 +2123,14 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.dfayK_3
 #print axioms Tower.C6.dfayK_4
 #print axioms Tower.C6.dfayK_5
+#print axioms Tower.C6.PiT_comm
+#print axioms Tower.C6.PiF0_eq
+#print axioms Tower.C6.abs_PiF0_le
+#print axioms Tower.C6.continuousOn_PiF0
+#print axioms Tower.C6.hasDerivAt_PiF0_t
+#print axioms Tower.C6.hasDerivAt_PiT0
+#print axioms Tower.C6.int_lin
+#print axioms Tower.C6.int_lin_on
+#print axioms Tower.C6.intfay_1_2
+#print axioms Tower.C6.intfay_3_4
+#print axioms Tower.C6.intfay_5_6

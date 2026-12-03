@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L75).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L76).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -778,6 +778,11 @@ Wave C6-L75 (`Tower/C6/DFay.lean`, written by `tools/gen_dfay.py`), step 13, par
 an open interval, `deriv_zero_of_eq`): `H̃₁(x₁)H̃_{j+1}(x₂) - Σ_b c_{j,b} H̃_{j-b+1}(x₁₂)H̃_{b+1}(x₂) - H̃_{j+1}(x₁₂)H̃₁(x₁) = r_j (q_j(x₁₂) + q_j(x₂))`;
 for odd `j`, `c_{j,b} = C(j,b)`, `r_j = 2`, `q_j = qs j 1`: the identities `dFAY_{0,3}`, `dFAY_{0,5}` of the matching.  `dfayK_j`: the same
 for `κ` (limit `Z → ∞`, `tendsto_Ht`, `tendsto_qc`, `tendsto_qs`), right-hand side `1/4` (`j = 0`), `0` (`j ≥ 1`).
+
+Wave C6-L76 (`Tower/C6/PiDeriv0.lean`; `Tower/C6/DFayInt.lean`, written by `tools/gen_dfay_int.py`), step 13, parts 2-3: `PiT_comm`
+(`Π̃(A, x; B, y) = Π̃(B, y; A, x)`), **Lemma D′ at level 1** (`hasDerivAt_PiT0`: `d/dt Π̃₀(i+1; j+1, bt) = 2π b sK(j+1) Π̃₀(i+1; j+2, bt)`
+for `n ≥ i + 3`, dominated by `abs_PiF0_le`), and the **integrated `dFAY_{0,j}`** (`intfay_1_2`, `intfay_3_4`, `intfay_5_6`):
+`Π̃(1, x₁; j+1, x₂) - Σ_b C(j,b) Π̃(j-b+1, x₁₂; b+1, x₂) - Π̃(j+1, x₁₂; 1, x₁) = ∫₀^∞ Z^{j+1} · 2 (qs_{j,1}(x₁₂) + qs_{j,1}(x₂)) dZ`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
