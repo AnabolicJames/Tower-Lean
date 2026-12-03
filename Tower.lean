@@ -181,4 +181,6 @@ import Tower.C6.FayLimit
 import Tower.C6.FayCF
 import Tower.C6.FayReal
 import Tower.C6.FayLam
+import Tower.C6.GeomPow
+import Tower.C6.LetterRows
 import Tower.Audit

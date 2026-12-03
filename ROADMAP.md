@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L55).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L56).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -624,6 +624,13 @@ weight one occurs at `x₁ + x₂`.  **`fayL_i_j`** (seven pairs, weights 4, 5, 
 which the terms with `Λ_1(x₁+x₂)` cancel; they hold for all `x₁, x₂` with `e(x₁), e(x₂) ≠ 1`, in particular at `x₂ = -x₁`,
 and replace the degenerate (derivative) form of Fay's identity.  Next: `LamC` as line letters (`-lE k`, `-i lO k`,
 `-i (lO 1 - cot(πx)/2)`), then the five product identities of the groups of `fLd`.
+
+Wave C6-L56 (`Tower/C6/GeomPow.lean` written by `tools/gen_geom_pow.py`, `Tower/C6/LetterRows.lean`), step 9, part 6: the
+rows of the letters.  **`hasSum_pow_geom_p`** (`p = 0, …, 5`): `Σ_n n^p Q^n = pk (p+1) (1/(1-Q))` for `0 ≤ Q < 1`, by
+the recursion from the index shift; `bernoulli_six_div`.  With `q = e^{-2πy}`: `ew y (m, n) = (q^{m+1})^{n+1}`, the row
+sums `Σ_n (n+1)^{k-1} ew y (m, n) = rowc k (q^{m+1})` (`hasSum_row`), and **`hasSum_lc_rows`**, **`hasSum_ls_rows`**:
+`lc k x y = Σ_m cos(2π(m+1)x) rowc k (q^{m+1})`, `ls k x y = Σ_m sin(2π(m+1)x) rowc k (q^{m+1})` (`1 ≤ k ≤ 6`).  Next:
+the bilateral series on the unit circle from these rows: `LamC` as line letters.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

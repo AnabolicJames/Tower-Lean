@@ -168,6 +168,8 @@ import Tower.C6.FayLimit
 import Tower.C6.FayCF
 import Tower.C6.FayReal
 import Tower.C6.FayLam
+import Tower.C6.GeomPow
+import Tower.C6.LetterRows
 
 /-!
 # Axiom audit
@@ -1785,3 +1787,17 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.fayLreg_0_3
 #print axioms Tower.C6.fayLreg_0_4
 #print axioms Tower.C6.fayLreg_1_3
+#print axioms Tower.C6.bernoulli_six_div
+#print axioms Tower.C6.hasSum_shift_pow
+#print axioms Tower.C6.hasSum_pow_geom_step
+#print axioms Tower.C6.hasSum_pow_geom_0
+#print axioms Tower.C6.hasSum_pow_geom_1
+#print axioms Tower.C6.hasSum_pow_geom_2
+#print axioms Tower.C6.hasSum_pow_geom_3
+#print axioms Tower.C6.hasSum_pow_geom_4
+#print axioms Tower.C6.hasSum_pow_geom_5
+#print axioms Tower.C6.ew_eq_pow
+#print axioms Tower.C6.hasSum_row_pow
+#print axioms Tower.C6.hasSum_row
+#print axioms Tower.C6.hasSum_lc_rows
+#print axioms Tower.C6.hasSum_ls_rows
