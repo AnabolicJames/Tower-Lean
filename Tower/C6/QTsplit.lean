@@ -119,7 +119,7 @@ theorem integral_QT (i j n : ℕ) (hn : 2 ≤ n) {α β : ℝ} (hα0 : 0 < α) (
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
   have h1 := integrableOn_PiF i j m hβ0 hβ1 hα0 hα1
   have h2 := integrableOn_powHq j (m + 2) (by omega) hα0 hα1
-  have hc := setIntegral_congr_fun measurableSet_Ioi
+  have hc := setIntegral_congr_fun (μ := volume) measurableSet_Ioi
     (fun Z (_ : Z ∈ Ioi (0 : ℝ)) => qt_pt (i + 1) (j + 1) (m + 2) α β Z)
   rw [hc, integral_sub (Integrable.const_mul h1 (1 / 2)) (Integrable.const_mul h2 (kap (i + 1) β)),
     integral_const_mul, integral_const_mul]
