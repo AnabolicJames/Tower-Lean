@@ -137,6 +137,11 @@ import Tower.RV5.GPoly
 import Tower.RV5.RotRect
 import Tower.RV5.RotSides
 import Tower.RV5.RungA2R
+import Tower.RV5.Tw5Cas
+import Tower.RV5.Tw5Ladder
+import Tower.RV5.Tw5Max
+import Tower.RV5.Tw5Quad
+import Tower.RV5.Det5
 import Tower.C6.Defs
 import Tower.C6.Ladder
 import Tower.C6.TwCas8
