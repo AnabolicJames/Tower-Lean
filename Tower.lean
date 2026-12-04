@@ -235,4 +235,5 @@ import Tower.C6.AnchorKap
 import Tower.C6.AnchorBern
 import Tower.C6.AnchorPsiDec
 import Tower.C6.AnchorPsiLim
+import Tower.C6.AnchorRing
 import Tower.Audit
