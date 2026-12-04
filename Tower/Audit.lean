@@ -218,6 +218,7 @@ import Tower.C6.C3Mellin
 import Tower.C6.AnchorPsi1
 import Tower.C6.AnchorPsi2
 import Tower.C6.AnchorCot
+import Tower.C6.AnchorKap
 
 /-!
 # Axiom audit
@@ -2737,3 +2738,36 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.ucot_ge
 #print axioms Tower.C6.kap_one_one_sub
 #print axioms Tower.C6.kap_one_soft
+#print axioms Tower.C6.wS
+#print axioms Tower.C6.vS
+#print axioms Tower.C6.vS_bounds
+#print axioms Tower.C6.tendsto_vS
+#print axioms Tower.C6.wS_eq
+#print axioms Tower.C6.tendsto_wS
+#print axioms Tower.C6.tendsto_soft_of_eq
+#print axioms Tower.C6.soft_small
+#print axioms Tower.C6.LK1
+#print axioms Tower.C6.TK1
+#print axioms Tower.C6.UK1
+#print axioms Tower.C6.kap1_soft_eq
+#print axioms Tower.C6.kap1_soft
+#print axioms Tower.C6.LK2
+#print axioms Tower.C6.TK2
+#print axioms Tower.C6.UK2
+#print axioms Tower.C6.kap2_soft_eq
+#print axioms Tower.C6.kap2_soft
+#print axioms Tower.C6.LK3
+#print axioms Tower.C6.TK3
+#print axioms Tower.C6.UK3
+#print axioms Tower.C6.kap3_soft_eq
+#print axioms Tower.C6.kap3_soft
+#print axioms Tower.C6.LK4
+#print axioms Tower.C6.TK4
+#print axioms Tower.C6.UK4
+#print axioms Tower.C6.kap4_soft_eq
+#print axioms Tower.C6.kap4_soft
+#print axioms Tower.C6.LK5
+#print axioms Tower.C6.TK5
+#print axioms Tower.C6.UK5
+#print axioms Tower.C6.kap5_soft_eq
+#print axioms Tower.C6.kap5_soft

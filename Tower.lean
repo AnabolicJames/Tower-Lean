@@ -231,4 +231,5 @@ import Tower.C6.C3Mellin
 import Tower.C6.AnchorPsi1
 import Tower.C6.AnchorPsi2
 import Tower.C6.AnchorCot
+import Tower.C6.AnchorKap
 import Tower.Audit
