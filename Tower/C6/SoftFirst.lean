@@ -97,7 +97,7 @@ theorem sum_abs_coeff_three_le (a b c : ℝ) (m n N : ℕ) :
           + |(if j = 0 then c else 0)|) := by
         refine Finset.sum_le_sum (fun j _ => ?_)
         simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_C]
-        exact (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+        exact (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)
     _ ≤ |a| + |b| + |c| := by
         rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
         exact add_le_add (add_le_add (sum_abs_ite_le a m N) (sum_abs_ite_le b n N)) (sum_abs_ite_le c 0 N)
