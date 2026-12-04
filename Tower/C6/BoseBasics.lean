@@ -26,20 +26,20 @@ theorem Sb_le_exp {Z : ℝ} (hZ : 0 < Z) : Sb Z ≤ Real.exp (-(2 * π * Z)) * (
   unfold Sb
   rw [← htdef, hinv, div_le_iff₀ hEm]
   have e : 1 / Real.exp t * (1 + 1 / t) * (Real.exp t - 1) = (Real.exp t - 1) * (t + 1) / (Real.exp t * t) := by
-    first
-      | (field_simp; done)
-      | (field_simp; ring)
+    field_simp
   rw [e, le_div_iff₀ (mul_pos hEp ht)]
   nlinarith
 
 theorem continuousOn_Sb : ContinuousOn Sb (Ioi 0) := by
-  intro Z hZ
-  have hZ0 : 0 < Z := hZ
-  have hne : Real.exp (2 * π * Z) - 1 ≠ 0 := by
-    have : 1 < Real.exp (2 * π * Z) := Real.one_lt_exp_iff.mpr (by have := Real.pi_pos; positivity)
+  have hg : Continuous (fun v : ℝ => Real.exp (2 * π * v) - 1) := by fun_prop
+  have hne : ∀ v ∈ Ioi (0 : ℝ), Real.exp (2 * π * v) - 1 ≠ 0 := by
+    intro v hv
+    have hv0 : (0 : ℝ) < v := hv
+    have : 1 < Real.exp (2 * π * v) := Real.one_lt_exp_iff.mpr (by have := Real.pi_pos; positivity)
     linarith
-  unfold Sb
-  exact (continuousAt_const.div (by fun_prop) hne).continuousWithinAt
+  have h : ContinuousOn (fun v : ℝ => (1 : ℝ) / (Real.exp (2 * π * v) - 1)) (Ioi 0) :=
+    continuousOn_const.div hg.continuousOn hne
+  exact h
 
 theorem integrableOn_pow_mul_Sb (n : ℕ) (hn : 1 ≤ n) : IntegrableOn (fun Z => Z ^ n * Sb Z) (Ioi 0) := by
   have hc : 0 < 2 * π := by have := Real.pi_pos; positivity
@@ -126,7 +126,7 @@ theorem Fbt_le (a : ℕ) (ha : 1 ≤ a) {V : ℝ} (hV : 0 ≤ V) : Fbt a V ≤ F
   · refine ae_restrict_of_forall_mem measurableSet_Ioi (fun v hv => ?_)
     have hv0 : 0 < v := hv
     exact mul_nonneg (pow_nonneg hv0.le a) (Sb_pos hv0).le
-  · exact (Ioi_subset_Ioi hV).eventuallyLE
+  · exact (Ioi_subset_Ioi hV).eventuallySubset
 
 theorem Fbt_zero (a : ℕ) (ha : 1 ≤ a) : Fbt a 0 = (a.factorial : ℝ) / (2 * π) ^ (a + 1) * zr (a + 1) :=
   mellin_Sb a ha
