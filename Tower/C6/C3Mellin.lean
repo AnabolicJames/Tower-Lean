@@ -40,7 +40,7 @@ theorem integral_add_cmul {f g : ℝ → ℝ} (hf : IntegrableOn f (Ioi 0)) (hg 
 
 theorem zr_pos {s : ℕ} (hs : 2 ≤ s) : 0 < zr s := by
   unfold zr
-  exact tsum_pos (summable_inv_succ_pow hs) (fun m => by positivity) 0 (by positivity)
+  exact Summable.tsum_pos (summable_inv_succ_pow hs) (fun m => by positivity) 0 (by positivity)
 
 /-! ## The Mellin transforms of the atoms -/
 
@@ -291,115 +291,115 @@ theorem psiS_sixth_integral : PsiS (1 / 6) = ∫ Z in Ioi (0 : ℝ), PsiSint Z :
 
 theorem melS_3_4_1 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 4 * RV6.qa (RV6.sig 3) (1 * Z) = ((3 : ℝ) / 4) / π ^ 5 * zr 5 * zr 2 := by
-  rw [mellin_qaS 3 4 (by norm_num) (by norm_num : (0 : ℝ) < 1)]
+  have hf : ((Nat.factorial 4 : ℕ) : ℝ) = 24 := by norm_num [Nat.factorial]
+  rw [mellin_qaS 3 4 (by norm_num) (by norm_num : (0 : ℝ) < 1), hf, show (4 + 1 - 0 : ℕ) = 5 from rfl, show (4 + 1 - 3 : ℕ) = 2 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melN_1_4_1 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 4 * RV6.qa (fun m => (m : ℝ) * RV6.sig 1 m) (1 * Z) = ((3 : ℝ) / 4) / π ^ 5 * zr 4 * zr 3 := by
-  rw [mellin_qaN 1 4 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 1)]
+  have hf : ((Nat.factorial 4 : ℕ) : ℝ) = 24 := by norm_num [Nat.factorial]
+  rw [mellin_qaN 1 4 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 1), hf, show (4 + 1 - 1 : ℕ) = 4 from rfl, show (4 + 1 - (1 + 1) : ℕ) = 3 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melS_3_4_2 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 4 * RV6.qa (RV6.sig 3) (2 * Z) = ((3 : ℝ) / 128) / π ^ 5 * zr 5 * zr 2 := by
-  rw [mellin_qaS 3 4 (by norm_num) (by norm_num : (0 : ℝ) < 2)]
+  have hf : ((Nat.factorial 4 : ℕ) : ℝ) = 24 := by norm_num [Nat.factorial]
+  rw [mellin_qaS 3 4 (by norm_num) (by norm_num : (0 : ℝ) < 2), hf, show (4 + 1 - 0 : ℕ) = 5 from rfl, show (4 + 1 - 3 : ℕ) = 2 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melN_1_4_2 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 4 * RV6.qa (fun m => (m : ℝ) * RV6.sig 1 m) (2 * Z) = ((3 : ℝ) / 128) / π ^ 5 * zr 4 * zr 3 := by
-  rw [mellin_qaN 1 4 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 2)]
+  have hf : ((Nat.factorial 4 : ℕ) : ℝ) = 24 := by norm_num [Nat.factorial]
+  rw [mellin_qaN 1 4 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 2), hf, show (4 + 1 - 1 : ℕ) = 4 from rfl, show (4 + 1 - (1 + 1) : ℕ) = 3 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melS_3_4_3 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 4 * RV6.qa (RV6.sig 3) (3 * Z) = ((1 : ℝ) / 324) / π ^ 5 * zr 5 * zr 2 := by
-  rw [mellin_qaS 3 4 (by norm_num) (by norm_num : (0 : ℝ) < 3)]
+  have hf : ((Nat.factorial 4 : ℕ) : ℝ) = 24 := by norm_num [Nat.factorial]
+  rw [mellin_qaS 3 4 (by norm_num) (by norm_num : (0 : ℝ) < 3), hf, show (4 + 1 - 0 : ℕ) = 5 from rfl, show (4 + 1 - 3 : ℕ) = 2 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melN_1_4_3 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 4 * RV6.qa (fun m => (m : ℝ) * RV6.sig 1 m) (3 * Z) = ((1 : ℝ) / 324) / π ^ 5 * zr 4 * zr 3 := by
-  rw [mellin_qaN 1 4 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 3)]
+  have hf : ((Nat.factorial 4 : ℕ) : ℝ) = 24 := by norm_num [Nat.factorial]
+  rw [mellin_qaN 1 4 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 3), hf, show (4 + 1 - 1 : ℕ) = 4 from rfl, show (4 + 1 - (1 + 1) : ℕ) = 3 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melS_3_4_6 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 4 * RV6.qa (RV6.sig 3) (6 * Z) = ((1 : ℝ) / 10368) / π ^ 5 * zr 5 * zr 2 := by
-  rw [mellin_qaS 3 4 (by norm_num) (by norm_num : (0 : ℝ) < 6)]
+  have hf : ((Nat.factorial 4 : ℕ) : ℝ) = 24 := by norm_num [Nat.factorial]
+  rw [mellin_qaS 3 4 (by norm_num) (by norm_num : (0 : ℝ) < 6), hf, show (4 + 1 - 0 : ℕ) = 5 from rfl, show (4 + 1 - 3 : ℕ) = 2 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melS_5_6_1 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 6 * RV6.qa (RV6.sig 5) (1 * Z) = ((45 : ℝ) / 8) / π ^ 7 * zr 7 * zr 2 := by
-  rw [mellin_qaS 5 6 (by norm_num) (by norm_num : (0 : ℝ) < 1)]
+  have hf : ((Nat.factorial 6 : ℕ) : ℝ) = 720 := by norm_num [Nat.factorial]
+  rw [mellin_qaS 5 6 (by norm_num) (by norm_num : (0 : ℝ) < 1), hf, show (6 + 1 - 0 : ℕ) = 7 from rfl, show (6 + 1 - 5 : ℕ) = 2 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melN_3_6_1 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 6 * RV6.qa (fun m => (m : ℝ) * RV6.sig 3 m) (1 * Z) = ((45 : ℝ) / 8) / π ^ 7 * zr 6 * zr 3 := by
-  rw [mellin_qaN 3 6 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 1)]
+  have hf : ((Nat.factorial 6 : ℕ) : ℝ) = 720 := by norm_num [Nat.factorial]
+  rw [mellin_qaN 3 6 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 1), hf, show (6 + 1 - 1 : ℕ) = 6 from rfl, show (6 + 1 - (3 + 1) : ℕ) = 3 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melS_5_6_2 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 6 * RV6.qa (RV6.sig 5) (2 * Z) = ((45 : ℝ) / 1024) / π ^ 7 * zr 7 * zr 2 := by
-  rw [mellin_qaS 5 6 (by norm_num) (by norm_num : (0 : ℝ) < 2)]
+  have hf : ((Nat.factorial 6 : ℕ) : ℝ) = 720 := by norm_num [Nat.factorial]
+  rw [mellin_qaS 5 6 (by norm_num) (by norm_num : (0 : ℝ) < 2), hf, show (6 + 1 - 0 : ℕ) = 7 from rfl, show (6 + 1 - 5 : ℕ) = 2 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melN_3_6_2 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 6 * RV6.qa (fun m => (m : ℝ) * RV6.sig 3 m) (2 * Z) = ((45 : ℝ) / 1024) / π ^ 7 * zr 6 * zr 3 := by
-  rw [mellin_qaN 3 6 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 2)]
+  have hf : ((Nat.factorial 6 : ℕ) : ℝ) = 720 := by norm_num [Nat.factorial]
+  rw [mellin_qaN 3 6 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 2), hf, show (6 + 1 - 1 : ℕ) = 6 from rfl, show (6 + 1 - (3 + 1) : ℕ) = 3 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melS_5_6_3 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 6 * RV6.qa (RV6.sig 5) (3 * Z) = ((5 : ℝ) / 1944) / π ^ 7 * zr 7 * zr 2 := by
-  rw [mellin_qaS 5 6 (by norm_num) (by norm_num : (0 : ℝ) < 3)]
+  have hf : ((Nat.factorial 6 : ℕ) : ℝ) = 720 := by norm_num [Nat.factorial]
+  rw [mellin_qaS 5 6 (by norm_num) (by norm_num : (0 : ℝ) < 3), hf, show (6 + 1 - 0 : ℕ) = 7 from rfl, show (6 + 1 - 5 : ℕ) = 2 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melN_3_6_3 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 6 * RV6.qa (fun m => (m : ℝ) * RV6.sig 3 m) (3 * Z) = ((5 : ℝ) / 1944) / π ^ 7 * zr 6 * zr 3 := by
-  rw [mellin_qaN 3 6 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 3)]
+  have hf : ((Nat.factorial 6 : ℕ) : ℝ) = 720 := by norm_num [Nat.factorial]
+  rw [mellin_qaN 3 6 (by norm_num) (by norm_num) (by norm_num : (0 : ℝ) < 3), hf, show (6 + 1 - 1 : ℕ) = 6 from rfl, show (6 + 1 - (3 + 1) : ℕ) = 3 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 theorem melS_5_6_6 :
     ∫ Z in Ioi (0 : ℝ), Z ^ 6 * RV6.qa (RV6.sig 5) (6 * Z) = ((5 : ℝ) / 248832) / π ^ 7 * zr 7 * zr 2 := by
-  rw [mellin_qaS 5 6 (by norm_num) (by norm_num : (0 : ℝ) < 6)]
+  have hf : ((Nat.factorial 6 : ℕ) : ℝ) = 720 := by norm_num [Nat.factorial]
+  rw [mellin_qaS 5 6 (by norm_num) (by norm_num : (0 : ℝ) < 6), hf, show (6 + 1 - 0 : ℕ) = 7 from rfl, show (6 + 1 - 5 : ℕ) = 2 from rfl]
   first
-    | (norm_num [Nat.factorial]; done)
-    | (norm_num [Nat.factorial]; ring)
-    | (norm_num [Nat.factorial]; field_simp; ring)
+    | ring1
+    | (field_simp; ring1)
 
 /-! ## `Ψ̃_H(1/6)` -/
 

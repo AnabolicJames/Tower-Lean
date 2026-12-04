@@ -63,7 +63,7 @@ theorem integral_add_cmul {f g : ℝ → ℝ} (hf : IntegrableOn f (Ioi 0)) (hg 
 
 theorem zr_pos {s : ℕ} (hs : 2 ≤ s) : 0 < zr s := by
   unfold zr
-  exact tsum_pos (summable_inv_succ_pow hs) (fun m => by positivity) 0 (by positivity)
+  exact Summable.tsum_pos (summable_inv_succ_pow hs) (fun m => by positivity) 0 (by positivity)
 
 /-! ## The Mellin transforms of the atoms -/
 
@@ -244,8 +244,11 @@ def main():
         lem = 'mellin_qaS %d %d (by norm_num)' % (k, n) if kind == 'S' else 'mellin_qaN %d %d (by norm_num) (by norm_num)' % (k, n)
         nm = 'mel%s_%d_%d_%d' % (kind, k, n, d)
         s += 'theorem %s :\n    ∫ Z in Ioi (0 : ℝ), %s = %s / π ^ %d * zr %d * zr %d := by\n' % (nm, atom_text(kind, k, n, d), rnum(r), n + 1, zs[0], zs[1])
-        s += '  rw [%s (by norm_num : (0 : ℝ) < %d)]\n' % (lem, d)
-        s += '  first\n    | (norm_num [Nat.factorial]; done)\n    | (norm_num [Nat.factorial]; ring)\n    | (norm_num [Nat.factorial]; field_simp; ring)\n\n'
+        a1, a2 = ('%d + 1 - 0' % n, '%d + 1 - %d' % (n, k)) if kind == 'S' else ('%d + 1 - 1' % n, '%d + 1 - (%d + 1)' % (n, k))
+        s += '  have hf : ((Nat.factorial %d : ℕ) : ℝ) = %d := by norm_num [Nat.factorial]\n' % (n, factorial(n))
+        s += '  rw [%s (by norm_num : (0 : ℝ) < %d), hf, show (%s : ℕ) = %d from rfl, show (%s : ℕ) = %d from rfl]\n' % (
+            lem, d, a1, zs[0], a2, zs[1])
+        s += '  first\n    | ring1\n    | (field_simp; ring1)\n\n'
         vals.append(nm)
         names.append(nm)
     out += s
