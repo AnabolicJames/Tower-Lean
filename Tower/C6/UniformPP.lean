@@ -150,7 +150,7 @@ theorem tendsto_eval {A : ℝ → Polynomial ℝ} {A0 : Polynomial ℝ} {N : ℕ
     (hN0 : A0.natDegree ≤ N) (y : ℝ) : Tendsto (fun s => (A s).eval y) l (𝓝 (A0.eval y)) := by
   have h : Tendsto (fun s => ∑ j ∈ Finset.range (N + 1), (A s).coeff j * y ^ j) l
       (𝓝 (∑ j ∈ Finset.range (N + 1), A0.coeff j * y ^ j)) :=
-    tendsto_finset_sum _ (fun j _ => (hA j).mul_const _)
+    tendsto_finsetSum _ (fun j _ => (hA j).mul_const _)
   rw [Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le hN0)]
   refine h.congr' ?_
   filter_upwards [hN] with s hs
@@ -172,7 +172,7 @@ theorem tendsto_polZero {A : ℝ → Polynomial ℝ} {A0 : Polynomial ℝ} {N : 
   have h : Tendsto (fun s => ∑ j ∈ Finset.range (N + 1),
       (if w - (j : ℤ) = 0 then 0 else (A s).coeff j / ((w : ℝ) - j))) l
       (𝓝 (∑ j ∈ Finset.range (N + 1), (if w - (j : ℤ) = 0 then 0 else A0.coeff j / ((w : ℝ) - j)))) := by
-    refine tendsto_finset_sum _ (fun j _ => ?_)
+    refine tendsto_finsetSum _ (fun j _ => ?_)
     by_cases hj : w - (j : ℤ) = 0
     · simp only [hj, ↓reduceIte]
       exact tendsto_const_nhds
@@ -189,7 +189,7 @@ theorem tendsto_polInf {B : ℝ → Polynomial ℝ} {B0 : Polynomial ℝ} {N : �
   have h : Tendsto (fun s => ∑ j ∈ Finset.range (N + 1),
       (if (j : ℤ) + w = 0 then 0 else (B s).coeff j / ((j : ℝ) + w))) l
       (𝓝 (∑ j ∈ Finset.range (N + 1), (if (j : ℤ) + w = 0 then 0 else B0.coeff j / ((j : ℝ) + w)))) := by
-    refine tendsto_finset_sum _ (fun j _ => ?_)
+    refine tendsto_finsetSum _ (fun j _ => ?_)
     by_cases hj : (j : ℤ) + w = 0
     · simp only [hj, ↓reduceIte]
       exact tendsto_const_nhds
