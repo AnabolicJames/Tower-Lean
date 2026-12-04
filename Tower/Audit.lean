@@ -251,6 +251,7 @@ import Tower.C6.RIoneEven
 import Tower.C6.RIoneJump
 import Tower.C6.SoftFirst
 import Tower.C6.HardRI2
+import Tower.C6.GroupD3
 
 /-!
 # Axiom audit
@@ -3155,3 +3156,9 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.tendsto_RI2_letters
 #print axioms Tower.C6.ev_abs_le_of_tendsto
 #print axioms Tower.C6.tendsto_RI2_pair
+#print axioms Tower.C6.GD3_eq
+#print axioms Tower.C6.fam_lO
+#print axioms Tower.C6.fam_lE
+#print axioms Tower.C6.czH_lE4
+#print axioms Tower.C6.D3_word_tendsto
+#print axioms Tower.C6.tendsto_GD3

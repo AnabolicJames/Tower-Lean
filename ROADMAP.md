@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L133).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L134).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -927,6 +927,7 @@ Wave C6-L130 (`Tower/C6/RIoneEven.lean`): `RI₁` of an even letter does not dep
 Wave C6-L131 (`Tower/C6/RIoneJump.lean`): the jump of `RI₁(lE₄)` at the cusp. With the σ-forms of `lE₄(1-ε)` and `lE₄(0)` under `y = 1/Z`, `RI1_lE4_jump_formula` writes `RI₁(lE₄(1-ε)) - RI₁(lE₄(0))` as a top integral, a Bernoulli polynomial, a tower integral and the Bose piece `F̃₂(ε)`; dominated convergence gives `tendsto_RI1_jump`, and with L130 `RI1_lE4_jump`: `RI₁(lE₄(x)) - RI₁(lE₄(0)) = -F̃₂(0) = -2ζ(3)/(2π)³` for `x ∈ (0,1)` (`RI1_lE4_eq`).
 Wave C6-L132 (`Tower/C6/SoftFirst.lean`), soft-first words: `RI₃(X, g, h) = M*(X · rp(g · rp h), 1)` (`RI3_eq_RI1`, `RI1_eq_Mstar`), the expansion of `g · rp h` at `0` with constant term `RI₂(g, h)` (`isPP_gh`, `RI2_eq_czero_gh`, `AG_eq`), and `soft_first_tendsto`: for a soft family `X_s` and uniform hard letters, `RI₃(X_s, g_s, h_s) - [a_g a_h/((k_h-1)(k_g+k_h-2)) M*(X_s, 3-k_g-k_h) + a_g c_h/(k_g-1) M*(X_s, 2-k_g) + RI₂(g_s,h_s) M*(X_s,1)] → 0`. With the shuffle, every single-soft word of `f_L` reduces to soft-first words.
 Wave C6-L133 (`Tower/C6/HardRI2.lean`), continuity of hard two-letter words: uniform IsPPc data of `g · rp h` (`isPPc_gh`, `Agh_eq`, `Bgh_eq`), convergence of the expansion coefficients and of `czero` (`tendsto_coeff_one/two`, `tendsto_czH`), and `tendsto_RI2_pair`: `RI₂(g_s, h_s) → RI₂(g₀, h₀)` for uniformly converging hard letters (also `ev_abs_le_of_tendsto`: a convergent family is eventually bounded).
+Wave C6-L134 (`Tower/C6/GroupD3.lean`), the D3 group: the nineteen `(D3, H, H)` words of `f_L` reduce by seven shuffles to soft-first words (`GD3_eq`); with `soft_first_tendsto` and `RI₁(lE₄(x)) = RI₁(lE₄(0)) - M₃` (`czH_lE4`) every word is `a₁ M*(D3, -5) + a₂ M*(D3, -1) + RI₂ M*(D3, 1) + o(1)` (`D3_word_tendsto`), and `tendsto_GD3`: `GD3(1/3 - s) - ED3(s) → -RD3(1/3)/24`, the hard-pair constant at `1/3`.
 `S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
