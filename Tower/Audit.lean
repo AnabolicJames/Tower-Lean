@@ -230,6 +230,7 @@ import Tower.C6.RegShuffle
 import Tower.C6.RegT1three
 import Tower.C6.SoftDual
 import Tower.C6.RIoneLetter
+import Tower.C6.BoseBasics
 
 /-!
 # Axiom audit
@@ -2902,3 +2903,11 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.continuous_bernoulliFun'
 #print axioms Tower.C6.rp_lO_eq
 #print axioms Tower.C6.RI1_lO
+#print axioms Tower.C6.Sb_le_exp
+#print axioms Tower.C6.continuousOn_Sb
+#print axioms Tower.C6.integrableOn_pow_mul_Sb
+#print axioms Tower.C6.Sb_eq_tsum_ind
+#print axioms Tower.C6.mellin_Sb
+#print axioms Tower.C6.Fbt_nonneg
+#print axioms Tower.C6.Fbt_le
+#print axioms Tower.C6.Fbt_zero

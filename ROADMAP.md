@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L112).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L113).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -906,6 +906,8 @@ Wave C6-L111 (`Tower/C6/SoftDual.lean`), step 3: the soft letters in the `S`-dua
 (`hT_split`, `S(v) = 1/(e^{2πv} - 1)`), `lO_soft`, `lE_soft`, uniform bounds and `ε → 0⁺` limits of the hard rests.
 Wave C6-L112 (`Tower/C6/RIoneLetter.lean`), step 4: **`RI1_lO`**: `RI₁(lO k x) = (1/2 - x) B_{k-1}/(k-1)` for odd `k ≥ 3`, `0 < x < 1`
 (`rp (lO k x) = ∫_{1/2}^x lE (k-1) ξ dξ - (x - 1/2) B_{k-1}/(k-1)` by the heat equation, `rp_lO_eq`).
+Wave C6-L113 (`Tower/C6/BoseBasics.lean`), step 5: Bose integrals, `mellin_Sb`: `∫₀^∞ Z^n S(Z) dZ = n!/(2π)^{n+1} ζ(n+1)`, bounds of
+`S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
