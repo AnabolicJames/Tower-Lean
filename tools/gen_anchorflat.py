@@ -159,10 +159,10 @@ def axis_part(solved):
         qt = GA.q_tree(terms)
         ser, mir, pf = GA.render(qt)
         out += '/-- `QA%d` at `q = e^{-2πy}`. -/\nnoncomputable def QA%dR (y : ℝ) : ℝ :=\n  %s\n\n' % (n, n, mir)
-        out += 'theorem ev_QA%d {y : ℝ} (hy : 0 < y) : Ev y QA%d (QA%dR y) := by\n  unfold QA%d QA%dR\n  exact %s\n\n' % (n, n, n, n, n, pf)
+        out += 'open Tower.RV6 in\ntheorem ev_QA%d {y : ℝ} (hy : 0 < y) : Ev y QA%d (QA%dR y) := by\n  unfold QA%d QA%dR\n  exact %s\n\n' % (n, n, n, n, n, pf)
         rt = GA.rhs_tree(N, basis, coef)
         rser, rmir, rpf = GA.render(rt)
-        out += 'set_option maxHeartbeats 1000000 in\n'
+        out += 'set_option maxHeartbeats 1000000 in\nopen Tower.RV6 in\n'
         out += '/-- **`QA%d_eq` on the axis.** -/\n' % n
         out += 'theorem QA%d_axis {y : ℝ} (hy : 0 < y) :\n    %d * QA%dR y = %s := by\n' % (n, N, n, rmir)
         out += '  have h1 : Ev y ((%d : PowerSeries ℝ) * QA%d) (%d * QA%dR y) := Ev.cmul %d (by simp only [map_ofNat]) (ev_QA%d hy)\n' % (

@@ -54,11 +54,13 @@ theorem kap_one_twothirds : kap 1 (2 / 3) = -kap 1 (1 / 3) := by
 noncomputable def QA4R (y : ℝ) : ℝ :=
   (-248832 : ℝ) * (LT2thirdR y * LT2thirdR y) + (-718848 : ℝ) * (LT2zeroR y * LT2thirdR y)
 
+open Tower.RV6 in
 theorem ev_QA4 {y : ℝ} (hy : 0 < y) : Ev y QA4 (QA4R y) := by
   unfold QA4 QA4R
   exact (Ev.add hy (Ev.cmul (-248832) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_LT2third hy) (ev_LT2third hy))) (Ev.cmul (-718848) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_LT2zero hy) (ev_LT2third hy))))
 
 set_option maxHeartbeats 1000000 in
+open Tower.RV6 in
 /-- **`QA4_eq` on the axis.** -/
 theorem QA4_axis {y : ℝ} (hy : 0 < y) :
     5 * QA4R y = (1714176 : ℝ) * (1 + 240 * RV6.qa (RV6.sig 3) y) + (-138848256 : ℝ) * (1 + 240 * RV6.qa (RV6.sig 3) (3 * y)) + (-13271040 : ℝ) * ((-24) * RV6.qa (fun n => (n : ℝ) * RV6.sig 1 n) y) + (-656916480 : ℝ) * ((-72) * RV6.qa (fun n => (n : ℝ) * RV6.sig 1 n) (3 * y)) := by
@@ -72,11 +74,13 @@ theorem QA4_axis {y : ℝ} (hy : 0 < y) :
 noncomputable def QA6R (y : ℝ) : ℝ :=
   (5529600 : ℝ) * (LT2thirdR y * LF4thirdR y) + (3870720 : ℝ) * (LT2zeroR y * LF4thirdR y) + (16384 : ℝ) * (LT2zeroR y * LF4zeroR y) + (6082560 : ℝ) * (LT2thirdR y * LF4zeroR y)
 
+open Tower.RV6 in
 theorem ev_QA6 {y : ℝ} (hy : 0 < y) : Ev y QA6 (QA6R y) := by
   unfold QA6 QA6R
   exact (Ev.add hy (Ev.add hy (Ev.add hy (Ev.cmul (5529600) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_LT2third hy) (ev_LF4third hy))) (Ev.cmul (3870720) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_LT2zero hy) (ev_LF4third hy)))) (Ev.cmul (16384) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_LT2zero hy) (ev_LF4zero hy)))) (Ev.cmul (6082560) (by simp only [map_neg, map_one, map_ofNat]) (Ev.mul hy (ev_LT2third hy) (ev_LF4zero hy))))
 
 set_option maxHeartbeats 1000000 in
+open Tower.RV6 in
 /-- **`QA6_eq` on the axis.** -/
 theorem QA6_axis {y : ℝ} (hy : 0 < y) :
     7 * QA6R y = (40460288 : ℝ) * (1 + (-504) * RV6.qa (RV6.sig 5) y) + (-29829980160 : ℝ) * (1 + (-504) * RV6.qa (RV6.sig 5) (3 * y)) + (-117497856 : ℝ) * ((240) * RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) y) + (-31979888640 : ℝ) * ((720) * RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (3 * y)) := by
