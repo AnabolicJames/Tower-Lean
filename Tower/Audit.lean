@@ -255,6 +255,7 @@ import Tower.C6.GroupD3
 import Tower.C6.GroupD4
 import Tower.C6.GroupD35
 import Tower.C6.GroupS2
+import Tower.C6.PairSoft
 
 /-!
 # Axiom audit
@@ -3196,3 +3197,21 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.GS2_eq
 #print axioms Tower.C6.isPPc_PE
 #print axioms Tower.C6.tendsto_GS2
+#print axioms Tower.C6.integral_Ioi_one_scale
+#print axioms Tower.C6.integrableOn_Ioi_one_scale
+#print axioms Tower.C6.integral_Ioi_eq_sub
+#print axioms Tower.C6.integral_Ioc_pow_eq
+#print axioms Tower.C6.integrableOn_Ioc_pow
+#print axioms Tower.C6.abs_integral_Ioc_Sb_le
+#print axioms Tower.C6.abs_integral_Ioc_pow_le
+#print axioms Tower.C6.abs_Fbt_le
+#print axioms Tower.C6.integral_piece_F
+#print axioms Tower.C6.integrableOn_piece_F
+#print axioms Tower.C6.integral_piece_S
+#print axioms Tower.C6.integrableOn_piece_S
+#print axioms Tower.C6.integral_piece_J
+#print axioms Tower.C6.integrableOn_piece_J
+#print axioms Tower.C6.inv_zpow_shift
+#print axioms Tower.C6.eps_pow_cut
+#print axioms Tower.C6.eps_Sb_le
+#print axioms Tower.C6.pair_soft_tendsto
