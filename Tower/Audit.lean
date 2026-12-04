@@ -244,6 +244,7 @@ import Tower.C6.Word2Final
 import Tower.C6.UniformPP
 import Tower.C6.UniformLetters
 import Tower.C6.SingleSoft
+import Tower.C6.SoftMellin
 
 /-!
 # Axiom audit
@@ -3070,3 +3071,14 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.single_soft_eq
 #print axioms Tower.C6.abs_eval_le_one
 #print axioms Tower.C6.single_soft_tendsto
+#print axioms Tower.C6.hzs
+#print axioms Tower.C6.Mstar_lO_neg'
+#print axioms Tower.C6.Mstar_lE_neg'
+#print axioms Tower.C6.summable_hzs
+#print axioms Tower.C6.hzs_shift
+#print axioms Tower.C6.hzs_one
+#print axioms Tower.C6.tendsto_hzs_one
+#print axioms Tower.C6.tendsto_hzs_soft
+#print axioms Tower.C6.tendsto_Mstar_lO_soft
+#print axioms Tower.C6.tendsto_Mstar_lE_soft
+#print axioms Tower.C6.tendsto_pi_cot_sub_inv
