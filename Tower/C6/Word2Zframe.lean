@@ -112,7 +112,7 @@ theorem integrableOn_Sb_scale {ε : ℝ} (hε0 : 0 < ε) {Z : ℝ} (hZ : 0 < Z) 
     IntegrableOn (fun u => u ^ 3 * (ε ^ 4 * Sb (ε * u))) (Ioi Z) := by
   have h := (integrableOn_Ioi_comp_mul_left_iff (fun v : ℝ => v ^ 3 * Sb v) Z hε0).mpr
     (integrableOn_pow_mul_Sb_Ioi 3 (mul_pos hε0 hZ))
-  have h2 := h.const_mul ε
+  have h2 : IntegrableOn (fun u : ℝ => ε * ((ε * u) ^ 3 * Sb (ε * u))) (Ioi Z) := h.const_mul ε
   refine h2.congr_fun (fun u _ => ?_) measurableSet_Ioi
   show ε * ((ε * u) ^ 3 * Sb (ε * u)) = u ^ 3 * (ε ^ 4 * Sb (ε * u))
   ring
