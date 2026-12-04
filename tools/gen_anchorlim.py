@@ -100,8 +100,9 @@ theorem anchor_G_eq {s : ℝ} (hs : s ≠ 0) :
                   '    have hc : ContinuousAt (fun s : ℝ => %s) 0 := by fun_prop' % PT[p],
                   '    have h := ContinuousAt.comp (f := fun s : ℝ => %s) (x := 0) hd.continuousAt hc' % PT[p],
                   '    exact h',
+                  '  have c%d_%d : Continuous (fun s : ℝ => %s) := by fun_prop' % (K, p, ga.lpoly(reg[(K, p)])),
                   '  have %s : ContinuousAt (fun s : ℝ => kap %d %s * (%s)) 0 :=' % (nm, K, PT[p], ga.lpoly(reg[(K, p)])),
-                  '    k%d_%d.mul (by fun_prop)' % (K, p)]
+                  '    k%d_%d.mul c%d_%d.continuousAt' % (K, p, K, p)]
     chain = names[0]
     for nm in names[1:]:
         chain = '(%s).add %s' % (chain, nm)

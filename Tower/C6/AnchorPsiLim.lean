@@ -176,6 +176,14 @@ theorem continuousAt_ARegS : ContinuousAt ARegS 0 := by
     have hc : ContinuousAt (fun s : ℝ => (1 * (1 / 3 - s))) 0 := by fun_prop
     have h := ContinuousAt.comp (f := fun s : ℝ => (1 * (1 / 3 - s))) (x := 0) hd.continuousAt hc
     exact h
+  have c1_1 : Continuous (fun s : ℝ => (-61440 : ℝ) * zr 7 / π ^ 4
+    + (16384 : ℝ) * zr 5 / π ^ 2
+    + (2211840 : ℝ) * s * zr 7 / π ^ 4
+    + (-423936 : ℝ) * s * zr 5 / π ^ 2
+    + (-11612160 : ℝ) * s ^ 2 * zr 7 / π ^ 4
+    + (2267136 : ℝ) * s ^ 2 * zr 5 / π ^ 2
+    + (16588800 : ℝ) * s ^ 3 * zr 7 / π ^ 4
+    + (-3428352 : ℝ) * s ^ 3 * zr 5 / π ^ 2) := by fun_prop
   have r1_1 : ContinuousAt (fun s : ℝ => kap 1 (1 * (1 / 3 - s)) * ((-61440 : ℝ) * zr 7 / π ^ 4
     + (16384 : ℝ) * zr 5 / π ^ 2
     + (2211840 : ℝ) * s * zr 7 / π ^ 4
@@ -184,12 +192,19 @@ theorem continuousAt_ARegS : ContinuousAt ARegS 0 := by
     + (2267136 : ℝ) * s ^ 2 * zr 5 / π ^ 2
     + (16588800 : ℝ) * s ^ 3 * zr 7 / π ^ 4
     + (-3428352 : ℝ) * s ^ 3 * zr 5 / π ^ 2)) 0 :=
-    k1_1.mul (by fun_prop)
+    k1_1.mul c1_1.continuousAt
   have k1_2 : ContinuousAt (fun s : ℝ => kap 1 (2 * (1 / 3 - s))) 0 := by
     have hd := hasDerivAt_kap 0 (x := 2 * (1 / 3 - 0)) (by norm_num) (by norm_num)
     have hc : ContinuousAt (fun s : ℝ => (2 * (1 / 3 - s))) 0 := by fun_prop
     have h := ContinuousAt.comp (f := fun s : ℝ => (2 * (1 / 3 - s))) (x := 0) hd.continuousAt hc
     exact h
+  have c1_2 : Continuous (fun s : ℝ => (-4096 : ℝ) * zr 5 / π ^ 2
+    + (1658880 : ℝ) * s * zr 7 / π ^ 4
+    + (-350208 : ℝ) * s * zr 5 / π ^ 2
+    + (-14929920 : ℝ) * s ^ 2 * zr 7 / π ^ 4
+    + (3041280 : ℝ) * s ^ 2 * zr 5 / π ^ 2
+    + (29859840 : ℝ) * s ^ 3 * zr 7 / π ^ 4
+    + (-5861376 : ℝ) * s ^ 3 * zr 5 / π ^ 2) := by fun_prop
   have r1_2 : ContinuousAt (fun s : ℝ => kap 1 (2 * (1 / 3 - s)) * ((-4096 : ℝ) * zr 5 / π ^ 2
     + (1658880 : ℝ) * s * zr 7 / π ^ 4
     + (-350208 : ℝ) * s * zr 5 / π ^ 2
@@ -197,12 +212,22 @@ theorem continuousAt_ARegS : ContinuousAt ARegS 0 := by
     + (3041280 : ℝ) * s ^ 2 * zr 5 / π ^ 2
     + (29859840 : ℝ) * s ^ 3 * zr 7 / π ^ 4
     + (-5861376 : ℝ) * s ^ 3 * zr 5 / π ^ 2)) 0 :=
-    k1_2.mul (by fun_prop)
+    k1_2.mul c1_2.continuousAt
   have k2_1 : ContinuousAt (fun s : ℝ => kap 2 (1 * (1 / 3 - s))) 0 := by
     have hd := hasDerivAt_kap 1 (x := 1 * (1 / 3 - 0)) (by norm_num) (by norm_num)
     have hc : ContinuousAt (fun s : ℝ => (1 * (1 / 3 - s))) 0 := by fun_prop
     have h := ContinuousAt.comp (f := fun s : ℝ => (1 * (1 / 3 - s))) (x := 0) hd.continuousAt hc
     exact h
+  have c2_1 : Continuous (fun s : ℝ => (34816 : ℝ) * zr 7 / π ^ 3
+    + ((-16384 : ℝ) / 3) * zr 5 / π ^ 1
+    + (-122880 : ℝ) * s * zr 7 / π ^ 3
+    + (49152 : ℝ) * s * zr 5 / π ^ 1
+    + (-691200 : ℝ) * s ^ 2 * zr 7 / π ^ 3
+    + (-368640 : ℝ) * s ^ 2 * zr 5 / π ^ 1
+    + (9676800 : ℝ) * s ^ 3 * zr 7 / π ^ 3
+    + (1474560 : ℝ) * s ^ 3 * zr 5 / π ^ 1
+    + (-17832960 : ℝ) * s ^ 4 * zr 7 / π ^ 3
+    + (-1990656 : ℝ) * s ^ 4 * zr 5 / π ^ 1) := by fun_prop
   have r2_1 : ContinuousAt (fun s : ℝ => kap 2 (1 * (1 / 3 - s)) * ((34816 : ℝ) * zr 7 / π ^ 3
     + ((-16384 : ℝ) / 3) * zr 5 / π ^ 1
     + (-122880 : ℝ) * s * zr 7 / π ^ 3
@@ -213,12 +238,21 @@ theorem continuousAt_ARegS : ContinuousAt ARegS 0 := by
     + (1474560 : ℝ) * s ^ 3 * zr 5 / π ^ 1
     + (-17832960 : ℝ) * s ^ 4 * zr 7 / π ^ 3
     + (-1990656 : ℝ) * s ^ 4 * zr 5 / π ^ 1)) 0 :=
-    k2_1.mul (by fun_prop)
+    k2_1.mul c2_1.continuousAt
   have k2_2 : ContinuousAt (fun s : ℝ => kap 2 (2 * (1 / 3 - s))) 0 := by
     have hd := hasDerivAt_kap 1 (x := 2 * (1 / 3 - 0)) (by norm_num) (by norm_num)
     have hc : ContinuousAt (fun s : ℝ => (2 * (1 / 3 - s))) 0 := by fun_prop
     have h := ContinuousAt.comp (f := fun s : ℝ => (2 * (1 / 3 - s))) (x := 0) hd.continuousAt hc
     exact h
+  have c2_2 : Continuous (fun s : ℝ => (110592 : ℝ) * zr 7 / π ^ 3
+    + ((-34816 : ℝ) / 5) * zr 5 / π ^ 1
+    + (-8192 : ℝ) * s * zr 5 / π ^ 1
+    + (-23639040 : ℝ) * s ^ 2 * zr 7 / π ^ 3
+    + (2285568 : ℝ) * s ^ 2 * zr 5 / π ^ 1
+    + (141834240 : ℝ) * s ^ 3 * zr 7 / π ^ 3
+    + (-13934592 : ℝ) * s ^ 3 * zr 5 / π ^ 1
+    + (-212751360 : ℝ) * s ^ 4 * zr 7 / π ^ 3
+    + (21123072 : ℝ) * s ^ 4 * zr 5 / π ^ 1) := by fun_prop
   have r2_2 : ContinuousAt (fun s : ℝ => kap 2 (2 * (1 / 3 - s)) * ((110592 : ℝ) * zr 7 / π ^ 3
     + ((-34816 : ℝ) / 5) * zr 5 / π ^ 1
     + (-8192 : ℝ) * s * zr 5 / π ^ 1
@@ -228,12 +262,24 @@ theorem continuousAt_ARegS : ContinuousAt ARegS 0 := by
     + (-13934592 : ℝ) * s ^ 3 * zr 5 / π ^ 1
     + (-212751360 : ℝ) * s ^ 4 * zr 7 / π ^ 3
     + (21123072 : ℝ) * s ^ 4 * zr 5 / π ^ 1)) 0 :=
-    k2_2.mul (by fun_prop)
+    k2_2.mul c2_2.continuousAt
   have k3_1 : ContinuousAt (fun s : ℝ => kap 3 (1 * (1 / 3 - s))) 0 := by
     have hd := hasDerivAt_kap 2 (x := 1 * (1 / 3 - 0)) (by norm_num) (by norm_num)
     have hc : ContinuousAt (fun s : ℝ => (1 * (1 / 3 - s))) 0 := by fun_prop
     have h := ContinuousAt.comp (f := fun s : ℝ => (1 * (1 / 3 - s))) (x := 0) hd.continuousAt hc
     exact h
+  have c3_1 : Continuous (fun s : ℝ => ((-20480 : ℝ) / 3) * zr 7 / π ^ 2
+    + ((8192 : ℝ) / 9) * zr 5
+    + (68608 : ℝ) * s * zr 7 / π ^ 2
+    + ((-16384 : ℝ) / 3) * s * zr 5
+    + (307200 : ℝ) * s ^ 2 * zr 7 / π ^ 2
+    + (-40960 : ℝ) * s ^ 2 * zr 5
+    + (-5621760 : ℝ) * s ^ 3 * zr 7 / π ^ 2
+    + (417792 : ℝ) * s ^ 3 * zr 5
+    + (20044800 : ℝ) * s ^ 4 * zr 7 / π ^ 2
+    + (-1179648 : ℝ) * s ^ 4 * zr 5
+    + (-21731328 : ℝ) * s ^ 5 * zr 7 / π ^ 2
+    + (1105920 : ℝ) * s ^ 5 * zr 5) := by fun_prop
   have r3_1 : ContinuousAt (fun s : ℝ => kap 3 (1 * (1 / 3 - s)) * (((-20480 : ℝ) / 3) * zr 7 / π ^ 2
     + ((8192 : ℝ) / 9) * zr 5
     + (68608 : ℝ) * s * zr 7 / π ^ 2
@@ -246,12 +292,24 @@ theorem continuousAt_ARegS : ContinuousAt ARegS 0 := by
     + (-1179648 : ℝ) * s ^ 4 * zr 5
     + (-21731328 : ℝ) * s ^ 5 * zr 7 / π ^ 2
     + (1105920 : ℝ) * s ^ 5 * zr 5)) 0 :=
-    k3_1.mul (by fun_prop)
+    k3_1.mul c3_1.continuousAt
   have k3_2 : ContinuousAt (fun s : ℝ => kap 3 (2 * (1 / 3 - s))) 0 := by
     have hd := hasDerivAt_kap 2 (x := 2 * (1 / 3 - 0)) (by norm_num) (by norm_num)
     have hc : ContinuousAt (fun s : ℝ => (2 * (1 / 3 - s))) 0 := by fun_prop
     have h := ContinuousAt.comp (f := fun s : ℝ => (2 * (1 / 3 - s))) (x := 0) hd.continuousAt hc
     exact h
+  have c3_2 : Continuous (fun s : ℝ => (5120 : ℝ) * zr 7 / π ^ 2
+    + ((-4096 : ℝ) / 3) * zr 5
+    + (801792 : ℝ) * s * zr 7 / π ^ 2
+    + ((-192512 : ℝ) / 5) * s * zr 5
+    + (-184320 : ℝ) * s ^ 2 * zr 7 / π ^ 2
+    + (24576 : ℝ) * s ^ 2 * zr 5
+    + (-71884800 : ℝ) * s ^ 3 * zr 7 / π ^ 2
+    + (3022848 : ℝ) * s ^ 3 * zr 5
+    + (325969920 : ℝ) * s ^ 4 * zr 7 / π ^ 2
+    + (-13492224 : ℝ) * s ^ 4 * zr 5
+    + (-392159232 : ℝ) * s ^ 5 * zr 7 / π ^ 2
+    + ((80289792 : ℝ) / 5) * s ^ 5 * zr 5) := by fun_prop
   have r3_2 : ContinuousAt (fun s : ℝ => kap 3 (2 * (1 / 3 - s)) * ((5120 : ℝ) * zr 7 / π ^ 2
     + ((-4096 : ℝ) / 3) * zr 5
     + (801792 : ℝ) * s * zr 7 / π ^ 2
@@ -264,22 +322,33 @@ theorem continuousAt_ARegS : ContinuousAt ARegS 0 := by
     + (-13492224 : ℝ) * s ^ 4 * zr 5
     + (-392159232 : ℝ) * s ^ 5 * zr 7 / π ^ 2
     + ((80289792 : ℝ) / 5) * s ^ 5 * zr 5)) 0 :=
-    k3_2.mul (by fun_prop)
+    k3_2.mul c3_2.continuousAt
   have k4_1 : ContinuousAt (fun s : ℝ => kap 4 (1 * (1 / 3 - s))) 0 := by
     have hd := hasDerivAt_kap 3 (x := 1 * (1 / 3 - 0)) (by norm_num) (by norm_num)
     have hc : ContinuousAt (fun s : ℝ => (1 * (1 / 3 - s))) 0 := by fun_prop
     have h := ContinuousAt.comp (f := fun s : ℝ => (1 * (1 / 3 - s))) (x := 0) hd.continuousAt hc
     exact h
+  have c4_1 : Continuous (fun s : ℝ => (27648 : ℝ) * s ^ 2 * zr 7 / π ^ 1
+    + (-1244160 : ℝ) * s ^ 4 * zr 7 / π ^ 1
+    + (4478976 : ℝ) * s ^ 5 * zr 7 / π ^ 1
+    + (-4478976 : ℝ) * s ^ 6 * zr 7 / π ^ 1) := by fun_prop
   have r4_1 : ContinuousAt (fun s : ℝ => kap 4 (1 * (1 / 3 - s)) * ((27648 : ℝ) * s ^ 2 * zr 7 / π ^ 1
     + (-1244160 : ℝ) * s ^ 4 * zr 7 / π ^ 1
     + (4478976 : ℝ) * s ^ 5 * zr 7 / π ^ 1
     + (-4478976 : ℝ) * s ^ 6 * zr 7 / π ^ 1)) 0 :=
-    k4_1.mul (by fun_prop)
+    k4_1.mul c4_1.continuousAt
   have k4_2 : ContinuousAt (fun s : ℝ => kap 4 (2 * (1 / 3 - s))) 0 := by
     have hd := hasDerivAt_kap 3 (x := 2 * (1 / 3 - 0)) (by norm_num) (by norm_num)
     have hc : ContinuousAt (fun s : ℝ => (2 * (1 / 3 - s))) 0 := by fun_prop
     have h := ContinuousAt.comp (f := fun s : ℝ => (2 * (1 / 3 - s))) (x := 0) hd.continuousAt hc
     exact h
+  have c4_2 : Continuous (fun s : ℝ => ((1617920 : ℝ) / 189) * zr 7 / π ^ 1
+    + ((20480 : ℝ) / 3) * s * zr 7 / π ^ 1
+    + (-1673216 : ℝ) * s ^ 2 * zr 7 / π ^ 1
+    + (-40960 : ℝ) * s ^ 3 * zr 7 / π ^ 1
+    + (75847680 : ℝ) * s ^ 4 * zr 7 / π ^ 1
+    + (-273162240 : ℝ) * s ^ 5 * zr 7 / π ^ 1
+    + (273272832 : ℝ) * s ^ 6 * zr 7 / π ^ 1) := by fun_prop
   have r4_2 : ContinuousAt (fun s : ℝ => kap 4 (2 * (1 / 3 - s)) * (((1617920 : ℝ) / 189) * zr 7 / π ^ 1
     + ((20480 : ℝ) / 3) * s * zr 7 / π ^ 1
     + (-1673216 : ℝ) * s ^ 2 * zr 7 / π ^ 1
@@ -287,12 +356,20 @@ theorem continuousAt_ARegS : ContinuousAt ARegS 0 := by
     + (75847680 : ℝ) * s ^ 4 * zr 7 / π ^ 1
     + (-273162240 : ℝ) * s ^ 5 * zr 7 / π ^ 1
     + (273272832 : ℝ) * s ^ 6 * zr 7 / π ^ 1)) 0 :=
-    k4_2.mul (by fun_prop)
+    k4_2.mul c4_2.continuousAt
   have k5_2 : ContinuousAt (fun s : ℝ => kap 5 (2 * (1 / 3 - s))) 0 := by
     have hd := hasDerivAt_kap 4 (x := 2 * (1 / 3 - 0)) (by norm_num) (by norm_num)
     have hc : ContinuousAt (fun s : ℝ => (2 * (1 / 3 - s))) 0 := by fun_prop
     have h := ContinuousAt.comp (f := fun s : ℝ => (2 * (1 / 3 - s))) (x := 0) hd.continuousAt hc
     exact h
+  have c5_2 : Continuous (fun s : ℝ => ((57344 : ℝ) / 81) * zr 7
+    + ((3481600 : ℝ) / 189) * s * zr 7
+    + ((-40960 : ℝ) / 3) * s ^ 2 * zr 7
+    + ((-3039232 : ℝ) / 3) * s ^ 3 * zr 7
+    + (40960 : ℝ) * s ^ 4 * zr 7
+    + (26910720 : ℝ) * s ^ 5 * zr 7
+    + (-80658432 : ℝ) * s ^ 6 * zr 7
+    + ((483508224 : ℝ) / 7) * s ^ 7 * zr 7) := by fun_prop
   have r5_2 : ContinuousAt (fun s : ℝ => kap 5 (2 * (1 / 3 - s)) * (((57344 : ℝ) / 81) * zr 7
     + ((3481600 : ℝ) / 189) * s * zr 7
     + ((-40960 : ℝ) / 3) * s ^ 2 * zr 7
@@ -301,7 +378,7 @@ theorem continuousAt_ARegS : ContinuousAt ARegS 0 := by
     + (26910720 : ℝ) * s ^ 5 * zr 7
     + (-80658432 : ℝ) * s ^ 6 * zr 7
     + ((483508224 : ℝ) / 7) * s ^ 7 * zr 7)) 0 :=
-    k5_2.mul (by fun_prop)
+    k5_2.mul c5_2.continuousAt
   unfold ARegS
   exact ((((((((r1_1).add r1_2).add r2_1).add r2_2).add r3_1).add r3_2).add r4_1).add r4_2).add r5_2
 
