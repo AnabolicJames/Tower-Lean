@@ -221,6 +221,7 @@ import Tower.C6.AnchorCot
 import Tower.C6.AnchorKap
 import Tower.C6.AnchorBern
 import Tower.C6.AnchorPsiDec
+import Tower.C6.AnchorPsiLim
 
 /-!
 # Axiom audit
@@ -2808,3 +2809,17 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.AQ5
 #print axioms Tower.C6.ACS
 #print axioms Tower.C6.psiS_anchor_eq
+#print axioms Tower.C6.ASing
+#print axioms Tower.C6.Ag0
+#print axioms Tower.C6.ARS
+#print axioms Tower.C6.anchor_G_eq
+#print axioms Tower.C6.continuous_APqS
+#print axioms Tower.C6.continuousAt_ARegS
+#print axioms Tower.C6.continuous_ACS
+#print axioms Tower.C6.continuous_AQ1
+#print axioms Tower.C6.continuous_AQ2
+#print axioms Tower.C6.continuous_AQ3
+#print axioms Tower.C6.continuous_AQ4
+#print axioms Tower.C6.continuous_AQ5
+#print axioms Tower.C6.continuous_ARS
+#print axioms Tower.C6.psiS_anchor_lim
