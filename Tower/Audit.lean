@@ -246,6 +246,7 @@ import Tower.C6.UniformLetters
 import Tower.C6.SingleSoft
 import Tower.C6.SoftMellin
 import Tower.C6.HardPair
+import Tower.C6.HardCont
 
 /-!
 # Axiom audit
@@ -3092,3 +3093,11 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.abs_eval_CX_inv_le
 #print axioms Tower.C6.abs_eval_CX_le
 #print axioms Tower.C6.isPPc_G
+#print axioms Tower.C6.MsAB_one_eq_czero
+#print axioms Tower.C6.tendsto_czero
+#print axioms Tower.C6.continuous_lO_x
+#print axioms Tower.C6.eval_intA_range
+#print axioms Tower.C6.eval_intB_range
+#print axioms Tower.C6.tendsto_eval_intA
+#print axioms Tower.C6.tendsto_eval_intB
+#print axioms Tower.C6.tendsto_rp
