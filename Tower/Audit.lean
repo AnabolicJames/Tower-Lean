@@ -235,6 +235,7 @@ import Tower.C6.BoseShuffle
 import Tower.C6.BoseStuffle
 import Tower.C6.BoseWeight7
 import Tower.C6.Word2Split
+import Tower.C6.Word2T1
 
 /-!
 # Axiom audit
@@ -2970,3 +2971,14 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.RI3_eq_T1_zero
 #print axioms Tower.C6.coeff_CX_pow_zero_one
 #print axioms Tower.C6.word2_split
+#print axioms Tower.C6.abs_lO_mul_rp_le
+#print axioms Tower.C6.isPP_lO_mul_rp
+#print axioms Tower.C6.continuousOn_Gp
+#print axioms Tower.C6.abs_lO_mul_rp_le_exp
+#print axioms Tower.C6.abs_Gp_le
+#print axioms Tower.C6.tendsto_Gp_soft
+#print axioms Tower.C6.hT_one_le_poly
+#print axioms Tower.C6.W2_nonneg
+#print axioms Tower.C6.abs_lE2_sub_le_bot
+#print axioms Tower.C6.abs_lE2_sub_le_top
+#print axioms Tower.C6.tendsto_T1w2
