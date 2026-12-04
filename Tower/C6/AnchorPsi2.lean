@@ -54,7 +54,8 @@ theorem summable_RC (a : ℕ) :
     Pi.le_def.mpr (fun n => Real.rpow_nonneg (Nat.cast_add_one_pos n).le _)
   have p2 : (0 : ℕ → ℝ) ≤ fun n : ℕ => ((n : ℝ) + 1) ^ (-((a : ℝ) + 5 / 4)) :=
     Pi.le_def.mpr (fun n => Real.rpow_nonneg (Nat.cast_add_one_pos n).le _)
-  exact Summable.mul_of_nonneg h1 h2 p1 p2
+  have h := Summable.mul_of_nonneg h1 h2 p1 p2
+  exact h
 
 theorem RC_nonneg (a : ℕ) : 0 ≤ RC a :=
   tsum_nonneg (fun p => mul_nonneg (Real.rpow_nonneg (by positivity) _) (Real.rpow_nonneg (by positivity) _))
