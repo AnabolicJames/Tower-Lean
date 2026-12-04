@@ -47,13 +47,14 @@ noncomputable def RC (a : ℕ) : ℝ :=
 
 theorem summable_RC (a : ℕ) :
     Summable (fun p : ℕ × ℕ => ((p.1 : ℝ) + 1) ^ (-(5 / 4 : ℝ)) * ((p.2 : ℝ) + 1) ^ (-((a : ℝ) + 5 / 4))) := by
-  have h1 := summable_shift_rpow (r := -(5 / 4 : ℝ)) (by norm_num)
-  have h2 := summable_shift_rpow (r := -((a : ℝ) + 5 / 4)) (by have := Nat.cast_nonneg (α := ℝ) a; linarith)
-  have n1 : Summable (fun n : ℕ => ‖((n : ℝ) + 1) ^ (-(5 / 4 : ℝ))‖) :=
-    h1.congr (fun n => (Real.norm_of_nonneg (Real.rpow_nonneg (by positivity) _)).symm)
-  have n2 : Summable (fun n : ℕ => ‖((n : ℝ) + 1) ^ (-((a : ℝ) + 5 / 4))‖) :=
-    h2.congr (fun n => (Real.norm_of_nonneg (Real.rpow_nonneg (by positivity) _)).symm)
-  exact summable_mul_of_summable_norm n1 n2
+  have h1 : Summable (fun n : ℕ => ((n : ℝ) + 1) ^ (-(5 / 4 : ℝ))) := summable_shift_rpow (by norm_num)
+  have h2 : Summable (fun n : ℕ => ((n : ℝ) + 1) ^ (-((a : ℝ) + 5 / 4))) :=
+    summable_shift_rpow (by have := Nat.cast_nonneg (α := ℝ) a; linarith)
+  have p1 : (0 : ℕ → ℝ) ≤ fun n : ℕ => ((n : ℝ) + 1) ^ (-(5 / 4 : ℝ)) :=
+    Pi.le_def.mpr (fun n => Real.rpow_nonneg (Nat.cast_add_one_pos n).le _)
+  have p2 : (0 : ℕ → ℝ) ≤ fun n : ℕ => ((n : ℝ) + 1) ^ (-((a : ℝ) + 5 / 4)) :=
+    Pi.le_def.mpr (fun n => Real.rpow_nonneg (Nat.cast_add_one_pos n).le _)
+  exact Summable.mul_of_nonneg h1 h2 p1 p2
 
 theorem RC_nonneg (a : ℕ) : 0 ≤ RC a :=
   tsum_nonneg (fun p => mul_nonneg (Real.rpow_nonneg (by positivity) _) (Real.rpow_nonneg (by positivity) _))
