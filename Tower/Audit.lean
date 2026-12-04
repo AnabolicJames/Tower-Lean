@@ -228,6 +228,7 @@ import Tower.C6.AnchorFlatInt
 import Tower.C6.AnchorPsiC0
 import Tower.C6.RegShuffle
 import Tower.C6.RegT1three
+import Tower.C6.SoftDual
 
 /-!
 # Axiom audit
@@ -2877,3 +2878,17 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.isPP_rp_lin
 #print axioms Tower.C6.coeff_mul_of_dvd_two
 #print axioms Tower.C6.RI3_eq_T1
+#print axioms Tower.C6.hasSum_Sb
+#print axioms Tower.C6.Sb_pos
+#print axioms Tower.C6.Sb_le
+#print axioms Tower.C6.summable_hTp_term
+#print axioms Tower.C6.hT_split
+#print axioms Tower.C6.lO_soft
+#print axioms Tower.C6.lE_soft
+#print axioms Tower.C6.hTp_term_le
+#print axioms Tower.C6.hTp_nonneg
+#print axioms Tower.C6.hTp_le
+#print axioms Tower.C6.hT_one_sub_term_le
+#print axioms Tower.C6.hT_one_sub_le
+#print axioms Tower.C6.tendsto_hTp
+#print axioms Tower.C6.tendsto_hT_one_sub

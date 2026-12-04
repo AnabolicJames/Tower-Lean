@@ -241,4 +241,5 @@ import Tower.C6.AnchorFlatInt
 import Tower.C6.AnchorPsiC0
 import Tower.C6.RegShuffle
 import Tower.C6.RegT1three
+import Tower.C6.SoftDual
 import Tower.Audit
