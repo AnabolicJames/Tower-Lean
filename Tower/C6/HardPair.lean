@@ -62,13 +62,13 @@ theorem abs_eval_CX_inv_le (a : ℝ) {m N : ℕ} (hm : m ≤ N) {y : ℝ} (hy0 :
     |(Polynomial.C a * Polynomial.X ^ m).eval y⁻¹| ≤ |a| * y⁻¹ ^ N := by
   have hu : 1 ≤ y⁻¹ := (one_le_inv₀ hy0).mpr hy1
   rw [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X, abs_mul,
-    abs_of_nonneg (pow_nonneg (by linarith) m)]
+    abs_of_nonneg (pow_nonneg (le_of_lt (inv_pos.mpr hy0)) m)]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hu hm) (abs_nonneg a)
 
 theorem abs_eval_CX_le (a : ℝ) {m N : ℕ} (hm : m ≤ N) {y : ℝ} (hy : 1 ≤ y) :
     |(Polynomial.C a * Polynomial.X ^ m).eval y| ≤ |a| * y ^ N := by
   rw [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X, abs_mul,
-    abs_of_nonneg (pow_nonneg (by linarith) m)]
+    abs_of_nonneg (pow_nonneg (le_trans zero_le_one hy) m)]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hy hm) (abs_nonneg a)
 
 theorem isPPc_G {g h : ℝ → ℝ} {ag bg ah bh K κ Ca : ℝ} {kg kh : ℕ} (hkg : 2 ≤ kg) (hkh : 2 ≤ kh)
@@ -98,7 +98,7 @@ theorem isPPc_G {g h : ℝ → ℝ} {ag bg ah bh K κ Ca : ℝ} {kg kh : ℕ} (h
   have hA : ∀ y, 0 < y → y ≤ 1 → |(Polynomial.C ag * Polynomial.X ^ kg).eval y⁻¹| ≤ 2 * Ca * y⁻¹ ^ (kg + kh) := by
     intro y hy0 hy1
     have hU : 0 ≤ y⁻¹ ^ (kg + kh) := pow_nonneg (inv_pos.mpr hy0).le _
-    refine (abs_eval_CX_inv_le ag (by omega) hy0 hy1).trans ?_
+    refine (abs_eval_CX_inv_le ag (N := kg + kh) (m := kg) (by omega) hy0 hy1).trans ?_
     nlinarith
   have hA' : ∀ y, 0 < y → y ≤ 1 → |(Polynomial.C (ah / ((kh : ℝ) - 1)) * Polynomial.X ^ (kh - 1)
       + Polynomial.C cz).eval y⁻¹| ≤ 2 * Ca * y⁻¹ ^ (kg + kh) := by
