@@ -216,6 +216,7 @@ import Tower.C6.C3Axis
 import Tower.C6.C3Integrand
 import Tower.C6.C3Mellin
 import Tower.C6.AnchorPsi1
+import Tower.C6.AnchorPsi2
 
 /-!
 # Axiom audit
@@ -2707,3 +2708,21 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.PiT0_split
 #print axioms Tower.C6.MK_even
 #print axioms Tower.C6.MK_odd
+#print axioms Tower.C6.exp_neg_le_rpow
+#print axioms Tower.C6.summable_shift_rpow
+#print axioms Tower.C6.RC
+#print axioms Tower.C6.summable_RC
+#print axioms Tower.C6.RC_nonneg
+#print axioms Tower.C6.mnS_rpow_term
+#print axioms Tower.C6.mnS_le_rpow
+#print axioms Tower.C6.HC
+#print axioms Tower.C6.HC_nonneg
+#print axioms Tower.C6.abs_Hq_le_rpow
+#print axioms Tower.C6.abs_powHqHq_small
+#print axioms Tower.C6.abs_powHqHq_large
+#print axioms Tower.C6.gPq
+#print axioms Tower.C6.integrableOn_gPq
+#print axioms Tower.C6.abs_powHqHq_le_g
+#print axioms Tower.C6.aestronglyMeasurable_powHqHq
+#print axioms Tower.C6.integrableOn_Pq_all
+#print axioms Tower.C6.continuous_Pq
