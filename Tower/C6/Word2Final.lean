@@ -195,7 +195,7 @@ theorem tendsto_Mstar_rest :
       · have h := ((continuous_id.div_const (3 : ℝ)).tendsto 0)
         simpa using h.mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
       · filter_upwards [self_mem_nhdsWithin] with ε hε
-        exact div_pos hε (by norm_num)
+        exact div_pos (show (0 : ℝ) < ε from hε) (by norm_num)
     have h := tendsto_top_w2.comp hm
     refine h.congr (fun ε => ?_)
     show (∫ y in Ioi 1, lO 3 (1 - 3 * (ε / 3)) y * rp (lO 5 (1 - 3 * (ε / 3))) y * y⁻¹)
@@ -317,10 +317,11 @@ theorem word2_limit :
   have hev : ∀ᶠ s in 𝓝[>] (0 : ℝ), s ∈ Ioo (0 : ℝ) (1 / 18) := Ioo_mem_nhdsGT (by norm_num)
   have h3 : Tendsto (fun s : ℝ => 3 * s) (𝓝[>] 0) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
-    · have h := ((continuous_const.mul continuous_id).tendsto (0 : ℝ) : Tendsto (fun s : ℝ => 3 * id s) (𝓝 0) _)
-      simpa using h.mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
+    · have h : Tendsto (fun s : ℝ => 3 * s) (𝓝 0) (𝓝 (3 * 0)) := (tendsto_id (x := 𝓝 (0 : ℝ))).const_mul 3
+      rw [mul_zero] at h
+      exact h.mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
     · filter_upwards [self_mem_nhdsWithin] with s hs
-      exact mul_pos (by norm_num) hs
+      exact mul_pos (by norm_num) (show (0 : ℝ) < s from hs)
   have hR := tendsto_Mstar_rest.comp h3
   have hcE : Tendsto (fun s : ℝ => cE2 (1 / 3 - s)) (𝓝[>] 0) (𝓝 (cE2 (1 / 3 - 0))) := by
     have hc : Continuous (fun s : ℝ => cE2 (1 / 3 - s)) := by
