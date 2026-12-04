@@ -40,6 +40,7 @@ theorem continuous_dC (k : ℕ) {y : ℝ} (hy : 0 < y) : Continuous (fun x => dC
   calc 2 * π * (((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1) ^ k) * |Real.cos (2 * π * ((p.1 : ℝ) + 1) * x)| * ew y p
       ≤ 2 * π * (((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1) ^ k) * 1 * ew y p := by
         gcongr
+        exact (ew_pos y p).le
     _ = 2 * π * (((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1) ^ k * ew y p) := by ring
 
 theorem continuous_lE_x (m : ℕ) (hm : 1 ≤ m) {y : ℝ} (hy : 0 < y) : Continuous (fun ξ => lE m ξ y) := by
@@ -171,9 +172,7 @@ theorem hasDerivAt_Vlo {k : ℕ} (hk : 3 ≤ k) (x : ℝ) {y : ℝ} (hy : 0 < y)
     have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun ξ => ls (m + 1) ξ y)
       (f' := fun ξ => dC m ξ y) (a := 1 / 2) (b := x) (fun ξ _ => hasDerivAt_ls_x m hy ξ)
       ((continuous_dC m hy).intervalIntegrable _ _)
-    rw [hftc]
-    simp only
-    rw [hmk, ls_half]
+    rw [hftc, hmk, ls_half]
     unfold lO
     ring
   rw [hval] at hD
@@ -245,11 +244,9 @@ theorem rp_lO_eq {k : ℕ} (hk : 3 ≤ k) (ho : Odd k) {x : ℝ} (hx0 : 0 < x) (
       rw [mul_zero] at h2
       refine h2.congr (fun Y => ?_)
       ring
-    rw [← sub_zero L]
-    refine Tendsto.congr' ?_ ((tendsto_const_nhds (x := L)).sub (squeeze_zero_norm' ?_ hb))
-    · filter_upwards with Y
-      ring
-    · filter_upwards [eventually_ge_atTop 1] with Y hY
+    have hsq : Tendsto (fun Y => L - Vlo m x Y) atTop (𝓝 0) := by
+      refine squeeze_zero_norm' ?_ hb
+      filter_upwards [eventually_ge_atTop 1] with Y hY
       have hY0 : 0 < Y := by linarith
       have e : L - Vlo m x Y = ∫ ξ in (1 / 2 : ℝ)..x, 2 * lc m ξ Y := by
         have hi1 : IntervalIntegrable (fun ξ => lE m ξ Y) volume (1 / 2) x :=
@@ -260,11 +257,11 @@ theorem rp_lO_eq {k : ℕ} (hk : 3 ≤ k) (ho : Odd k) {x : ℝ} (hx0 : 0 < x) (
           rw [intervalIntegral.integral_const, smul_eq_mul]
         rw [← hc, ← intervalIntegral.integral_sub intervalIntegrable_const hi1]
         refine intervalIntegral.integral_congr (fun ξ _ => ?_)
-        simp only
+        show (bernoulli m : ℝ) / (m : ℝ) - lE m ξ Y = 2 * lc m ξ Y
         unfold lE
         ring
-      rw [Real.norm_eq_abs, show Vlo m x Y - L = -(L - Vlo m x Y) by ring, abs_neg, e]
-      have hb2 : ∀ ξ ∈ Ι (1 / 2 : ℝ) x, ‖2 * lc m ξ Y‖ ≤ 2 * lcA m * Real.exp (-(π * Y)) := by
+      rw [Real.norm_eq_abs, e]
+      have hb2 : ∀ ξ ∈ Set.uIoc (1 / 2 : ℝ) x, ‖2 * lc m ξ Y‖ ≤ 2 * lcA m * Real.exp (-(π * Y)) := by
         intro ξ _
         rw [Real.norm_eq_abs, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
         have := abs_lc_le m ξ hY
@@ -273,6 +270,9 @@ theorem rp_lO_eq {k : ℕ} (hk : 3 ≤ k) (ho : Odd k) {x : ℝ} (hx0 : 0 < x) (
       rw [Real.norm_eq_abs] at h
       calc |∫ ξ in (1 / 2 : ℝ)..x, 2 * lc m ξ Y| ≤ 2 * lcA m * Real.exp (-(π * Y)) * |x - 1 / 2| := h
         _ = |x - 1 / 2| * (2 * lcA m * Real.exp (-(π * Y))) := by ring
+    have h3 := (tendsto_const_nhds (x := L)).sub hsq
+    rw [sub_zero] at h3
+    exact h3.congr (fun Y => by ring)
   have hlimD : Tendsto D atTop (𝓝 (0 - L)) := hlim1.sub hlim2
   have hev : ∀ᶠ Y in atTop, D Y = D y := by
     filter_upwards [eventually_gt_atTop 0] with Y hY
@@ -330,7 +330,7 @@ theorem RI1_lO {k : ℕ} (hk : 3 ≤ k) (ho : Odd k) {x : ℝ} (hx0 : 0 < x) (hx
         rw [hL, hP]
         ring
       rw [e]
-      have hb : ∀ ξ ∈ Ι (1 / 2 : ℝ) x, ‖lE m ξ y - c ξ * y⁻¹ ^ m‖
+      have hb : ∀ ξ ∈ Set.uIoc (1 / 2 : ℝ) x, ‖lE m ξ y - c ξ * y⁻¹ ^ m‖
           ≤ K' * (y⁻¹ ^ m * Real.exp (-(π * μ * y⁻¹))) := by
         intro ξ hξ
         have hξ' : μ ≤ ξ ∧ ξ ≤ 1 - μ := by
