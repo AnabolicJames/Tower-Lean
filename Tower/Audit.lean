@@ -2031,7 +2031,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.abs_coef_le2
 #print axioms Tower.C6.hasSum_t1Phi
 #print axioms Tower.C6.hasSum_t1Psi
-#print axioms Tower.C6.W2_nonneg
 #print axioms Tower.C6.t1F_nonneg
 #print axioms Tower.C6.t1G_nonneg
 #print axioms Tower.C6.abs_t1Phi_le
@@ -2978,7 +2977,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.abs_Gp_le
 #print axioms Tower.C6.tendsto_Gp_soft
 #print axioms Tower.C6.hT_one_le_poly
-#print axioms Tower.C6.W2_nonneg
 #print axioms Tower.C6.abs_lE2_sub_le_bot
 #print axioms Tower.C6.abs_lE2_sub_le_top
 #print axioms Tower.C6.tendsto_T1w2

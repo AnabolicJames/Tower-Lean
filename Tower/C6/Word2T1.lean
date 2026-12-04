@@ -119,7 +119,7 @@ theorem tendsto_Gp_soft {a b : ℕ} (ha : 3 ≤ a) (hoa : Odd a) (hb : 3 ≤ b) 
     refine ae_restrict_of_forall_mem measurableSet_Ioi (fun z hz => ?_)
     have hz0 : 0 < z := lt_trans hy hz
     have h1 : Tendsto (fun s : ℝ => |lO a (1 - 3 * s) z| * (hT b 1 z / π)) (𝓝[>] 0) (𝓝 0) := by
-      have h := ((tendsto_lO_soft a (by omega) hz0).mono_left nhdsWithin_le_nhds).abs.mul_const (hT b 1 z / π)
+      have h := ((tendsto_lO_soft a (by omega) hz0).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))).abs.mul_const (hT b 1 z / π)
       simpa using h
     refine squeeze_zero_norm' ?_ h1
     filter_upwards [hev] with s hs
@@ -156,9 +156,6 @@ theorem hT_one_le_poly (k : ℕ) (hk : 1 ≤ k) {y : ℝ} (hy : 0 < y) :
     ring
   rw [e2, ← e3]
   exact h
-
-theorem W2_nonneg (N : ℕ) : 0 ≤ W2 N :=
-  tsum_nonneg (fun q => mul_nonneg (inv_nonneg.mpr (by positivity)) (inv_nonneg.mpr (by positivity)))
 
 /-- The coefficient `c(t) = -B₂(t)/2` of `y^{-2}` in `lE₂(t)` at `0`. -/
 noncomputable def cE2 (t : ℝ) : ℝ := (-1) ^ (2 / 2) * (bernoulliFun 2 t / ((2 : ℕ) : ℝ))
@@ -274,7 +271,7 @@ theorem tendsto_T1w2 : Tendsto T1w2 (𝓝[>] 0) (𝓝 0) := by
   set bound : ℝ → ℝ := fun y => if y ≤ 1 then Cc else Kφ * Kt * Real.exp (-(4 * π) * y) with hbound_def
   have hbound_int : Integrable bound (volume.restrict (Ioi 0)) := by
     have h1 : IntegrableOn bound (Ioc 0 1) := by
-      have hc : IntegrableOn (fun _ : ℝ => Cc) (Ioc 0 1) := integrableOn_const
+      have hc : IntegrableOn (fun _ : ℝ => Cc) (Ioc 0 1) := integrableOn_const measure_Ioc_lt_top.ne
       refine hc.congr_fun (fun y hy => ?_) measurableSet_Ioc
       simp only [hbound_def, if_pos hy.2]
     have h2 : IntegrableOn bound (Ioi 1) := by
@@ -294,7 +291,7 @@ theorem tendsto_T1w2 : Tendsto T1w2 (𝓝[>] 0) (𝓝 0) := by
     have ht1 : 1 / 3 - s < 1 := by linarith [hs.1]
     have hE := (isPP_lE (k := 2) (by norm_num) (by decide) ht0 ht1).continuousOn
     have hinv : ContinuousOn (fun y : ℝ => y⁻¹ ^ 2) (Ioi 0) :=
-      (continuousOn_inv₀.mono (fun y hy => (ne_of_gt hy : y ≠ 0))).pow 2
+      fun y hy => ((continuousAt_inv₀ (ne_of_gt (show (0 : ℝ) < y from hy))).pow 2).continuousWithinAt
     have hG := continuousOn_Gp (a := 3) (b := 5) (by norm_num) (by decide) (by norm_num) (by decide) hx0 hx1
     exact ((hE.sub (continuousOn_const.mul hinv)).mul hG).aestronglyMeasurable measurableSet_Ioi
   have hbnd : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ᵐ y ∂(volume.restrict (Ioi 0)),
