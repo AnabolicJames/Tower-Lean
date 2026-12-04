@@ -225,6 +225,7 @@ import Tower.C6.AnchorPsiLim
 import Tower.C6.AnchorRing
 import Tower.C6.AnchorFlat
 import Tower.C6.AnchorFlatInt
+import Tower.C6.AnchorPsiC0
 
 /-!
 # Axiom audit
@@ -2858,3 +2859,5 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.aflat_integral
 #print axioms Tower.C6.aflat_value
 #print axioms Tower.C6.apqs_zero_eq
+#print axioms Tower.C6.psiS_anchor_c0
+#print axioms Tower.C6.psiH_anchor_lim
