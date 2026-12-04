@@ -233,6 +233,7 @@ import Tower.C6.RIoneLetter
 import Tower.C6.BoseBasics
 import Tower.C6.BoseShuffle
 import Tower.C6.BoseStuffle
+import Tower.C6.BoseWeight7
 
 /-!
 # Axiom audit
@@ -2946,3 +2947,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.integral_pow_mul_Hb
 #print axioms Tower.C6.integral_pow_mul_Gb_swap
 #print axioms Tower.C6.stuffle_raw
+#print axioms Tower.C6.Gb_eq_shift
+#print axioms Tower.C6.Gb_expand
+#print axioms Tower.C6.comb23
+#print axioms Tower.C6.comb14
+#print axioms Tower.C6.integral_comb3
+#print axioms Tower.C6.integral_comb4
+#print axioms Tower.C6.stuffle_23
+#print axioms Tower.C6.stuffle_14
+#print axioms Tower.C6.Jb_two_three
+#print axioms Tower.C6.Jb_three_two
+#print axioms Tower.C6.Jb_four_one
+#print axioms Tower.C6.Jb_one_four
