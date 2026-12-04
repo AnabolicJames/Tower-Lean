@@ -81,7 +81,7 @@ theorem continuous_lO_x {k : ℕ} (hk : 1 ≤ k) {y : ℝ} (hy : 0 < y) : Contin
 theorem eval_intA_range {A : Polynomial ℝ} {N : ℕ} (hN : A.natDegree ≤ N) (u : ℝ) :
     (intA A).eval u = ∑ j ∈ Finset.range (N + 1), A.coeff (j + 1 + 1) / ((j : ℝ) + 1) * u ^ (j + 1) := by
   rw [eval_intA]
-  refine Finset.sum_subset (Finset.range_subset.mpr (by omega)) (fun j hj hjn => ?_)
+  refine Finset.sum_subset (Finset.range_subset_range.mpr (by omega)) (fun j hj hjn => ?_)
   have hj' : A.natDegree < j + 1 + 1 := by
     simp only [Finset.mem_range, not_lt] at hjn
     omega
@@ -90,7 +90,7 @@ theorem eval_intA_range {A : Polynomial ℝ} {N : ℕ} (hN : A.natDegree ≤ N) 
 theorem eval_intB_range {B : Polynomial ℝ} {N : ℕ} (hN : B.natDegree ≤ N) (y : ℝ) :
     (intB B).eval y = ∑ j ∈ Finset.range (N + 1), B.coeff j / ((j : ℝ) + 1) * y ^ (j + 1) := by
   rw [eval_intB]
-  refine Finset.sum_subset (Finset.range_subset.mpr (by omega)) (fun j hj hjn => ?_)
+  refine Finset.sum_subset (Finset.range_subset_range.mpr (by omega)) (fun j hj hjn => ?_)
   have hj' : B.natDegree < j := by
     simp only [Finset.mem_range, not_lt] at hjn
     omega
@@ -128,7 +128,7 @@ theorem tendsto_rp {F : ℝ → ℝ → ℝ} {A B : ℝ → Polynomial ℝ} {F0 
     (hNA0 : A0.natDegree ≤ N) (hNB0 : B0.natDegree ≤ N)
     (hA01 : ∀ᶠ s in l, (A s).coeff 0 = 0 ∧ (A s).coeff 1 = 0) (hA001 : A0.coeff 0 = 0 ∧ A0.coeff 1 = 0)
     {y : ℝ} (hy : 0 < y) : Tendsto (fun s => rp (F s) y) l (𝓝 (rp F0 y)) := by
-  rcases le_or_lt y 1 with hy1 | hy1
+  rcases le_or_gt y 1 with hy1 | hy1
   · -- the bottom representation
     have hcz := tendsto_czero hK hκ hF hlim hA hB hNA hNB hNA0 hNB0 hA01 hA001
     have hiA := tendsto_eval_intA hA hNA hNA0 y⁻¹
