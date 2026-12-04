@@ -231,6 +231,7 @@ import Tower.C6.RegT1three
 import Tower.C6.SoftDual
 import Tower.C6.RIoneLetter
 import Tower.C6.BoseBasics
+import Tower.C6.BoseShuffle
 
 /-!
 # Axiom audit
@@ -2911,3 +2912,17 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.Fbt_nonneg
 #print axioms Tower.C6.Fbt_le
 #print axioms Tower.C6.Fbt_zero
+#print axioms Tower.C6.Sb_anti
+#print axioms Tower.C6.integrableOn_pow_mul_Sb_Ioi
+#print axioms Tower.C6.intervalIntegrable_pow_mul_Sb
+#print axioms Tower.C6.Fbt_eq
+#print axioms Tower.C6.hasDerivAt_Fbt
+#print axioms Tower.C6.continuousOn_Fbt
+#print axioms Tower.C6.continuousWithinAt_Fbt
+#print axioms Tower.C6.tendsto_Fbt_atTop
+#print axioms Tower.C6.pow_mul_Fbt_le
+#print axioms Tower.C6.Fbt_le_inv_sq
+#print axioms Tower.C6.integrableOn_pow_mul_Fbt
+#print axioms Tower.C6.integral_pow_mul_Fbt
+#print axioms Tower.C6.integrableOn_Jb
+#print axioms Tower.C6.Jb_shuffle

@@ -244,4 +244,5 @@ import Tower.C6.RegT1three
 import Tower.C6.SoftDual
 import Tower.C6.RIoneLetter
 import Tower.C6.BoseBasics
+import Tower.C6.BoseShuffle
 import Tower.Audit
