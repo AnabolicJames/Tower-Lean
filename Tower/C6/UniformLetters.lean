@@ -5,7 +5,7 @@ import Tower.C6.UniformPP
 # Wave C6-L125: letters at hard points with uniform constants; products (design v4, U2)
 
 **`isPPc_of_bounds`** is `isPP_of_bounds` with its constants `(c (2/β)^k k! + d, β/2)` kept.  The tower at `Y = 1/2` is bounded
-uniformly for `x ∈ [δ, 1]` by `δ^{1-k} hT_k(δ, 1/2)` (**`hT_half_le`**), so the letters `lE k x`, `lO k x` are `IsPPc` with
+uniformly for `x ∈ [δ, 1]` by `δ^{1-k} hT_k(δ, 1/2)` (**`hT_half_le_unif`**), so the letters `lE k x`, `lO k x` are `IsPPc` with
 constants depending only on `δ` for `x ∈ [δ, 1 - δ]` (**`isPPc_lE`**, **`isPPc_lO`**).  Polynomials with bounded coefficients are
 bounded by `C u^N` on `[1, ∞)` (**`abs_eval_le`**); products keep explicit constants (**`IsPPc.mul`**); the constant term of the
 regularised primitive is bounded by the constants (**`abs_czero_le`**).
@@ -52,7 +52,7 @@ theorem isPPc_of_bounds {f : ℝ → ℝ} {a b c d β : ℝ} {k : ℕ} (hc : Con
 
 /-! ### The tower at `Y = 1/2`, uniformly in `x` -/
 
-theorem hT_half_le (k : ℕ) {δ x : ℝ} (hδ0 : 0 < δ) (hδx : δ ≤ x) (hx1 : x ≤ 1) :
+theorem hT_half_le_unif (k : ℕ) {δ x : ℝ} (hδ0 : 0 < δ) (hδx : δ ≤ x) (hx1 : x ≤ 1) :
     hT k x (1 / 2) ≤ δ⁻¹ ^ (k - 1) * hT k δ (1 / 2) := by
   have hx0 : 0 < x := lt_of_lt_of_le hδ0 hδx
   have hδ1 : δ ≤ 1 := hδx.trans hx1
@@ -102,8 +102,8 @@ theorem tower_rem_le_unif {k : ℕ} {δ x : ℝ} (hδ0 : 0 < δ) (hδx : δ ≤ 
   have hx0 : 0 < x := lt_of_lt_of_le hδ0 hδx
   have hx1' : x < 1 := by linarith
   have h := tower_rem_le (k := k) hx0 hx1' hy hy1
-  have h1 := hT_half_le k hδ0 hδx (by linarith)
-  have h2 := hT_half_le k hδ0 (by linarith : δ ≤ 1 - x) (by linarith)
+  have h1 := hT_half_le_unif k hδ0 hδx (by linarith)
+  have h2 := hT_half_le_unif k hδ0 (by linarith : δ ≤ 1 - x) (by linarith)
   have hm : δ ≤ min x (1 - x) := le_min hδx (by linarith)
   have he : Real.exp (-(π * min x (1 - x) * y⁻¹)) ≤ Real.exp (-(π * δ * y⁻¹)) := by
     apply Real.exp_le_exp.mpr

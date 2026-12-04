@@ -3049,7 +3049,7 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.tendsto_polInf
 #print axioms Tower.C6.tendsto_MsAB
 #print axioms Tower.C6.isPPc_of_bounds
-#print axioms Tower.C6.hT_half_le
+#print axioms Tower.C6.hT_half_le_unif
 #print axioms Tower.C6.cTow_nonneg
 #print axioms Tower.C6.tower_rem_le_unif
 #print axioms Tower.C6.isPPc_lE
