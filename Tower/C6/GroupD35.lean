@@ -59,14 +59,19 @@ theorem sum_coeff_two (a c : ℝ) {m N : ℕ} (hmN : m ≤ N) (F : ℕ → ℝ) 
 
 theorem sum_abs_coeff_two_le (a c : ℝ) (m N : ℕ) :
     ∑ j ∈ Finset.range (N + 1), |(Polynomial.C a * Polynomial.X ^ m + Polynomial.C c).coeff j| ≤ |a| + |c| := by
-  calc ∑ j ∈ Finset.range (N + 1), |(Polynomial.C a * Polynomial.X ^ m + Polynomial.C c).coeff j|
-      ≤ ∑ j ∈ Finset.range (N + 1), (|(if j = m then a else 0)| + |(if j = 0 then c else 0)|) := by
-        refine Finset.sum_le_sum (fun j _ => ?_)
-        simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_C]
-        exact abs_add_le _ _
-    _ ≤ |a| + |c| := by
-        rw [Finset.sum_add_distrib]
-        exact add_le_add (sum_abs_ite_le a m N) (sum_abs_ite_le c 0 N)
+  have hle : ∀ j ∈ Finset.range (N + 1), |(Polynomial.C a * Polynomial.X ^ m + Polynomial.C c).coeff j|
+      ≤ |(Polynomial.C a * Polynomial.X ^ m).coeff j| + |(Polynomial.C c).coeff j| := by
+    intro j _
+    rw [Polynomial.coeff_add]
+    exact abs_add_le _ _
+  have h1 := sum_abs_coeff_one_le a m N
+  have h2 : ∑ j ∈ Finset.range (N + 1), |(Polynomial.C c).coeff j| ≤ |c| := by
+    have e : (Polynomial.C c : Polynomial ℝ) = Polynomial.C c * Polynomial.X ^ 0 := by rw [pow_zero, mul_one]
+    rw [e]
+    exact sum_abs_coeff_one_le c 0 N
+  refine (Finset.sum_le_sum hle).trans ?_
+  rw [Finset.sum_add_distrib]
+  linarith
 
 theorem cot_pi_one_sub (ε : ℝ) : Real.cot (π * (1 - ε)) = -Real.cot (π * ε) := by
   rw [show π * (1 - ε) = π - π * ε by ring, Real.cot_eq_cos_div_sin, Real.cot_eq_cos_div_sin, Real.cos_pi_sub,
