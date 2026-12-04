@@ -258,4 +258,5 @@ import Tower.C6.UniformPP
 import Tower.C6.UniformLetters
 import Tower.C6.SingleSoft
 import Tower.C6.SoftMellin
+import Tower.C6.HardPair
 import Tower.Audit
