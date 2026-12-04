@@ -23,7 +23,7 @@ noncomputable def Sb (v : ℝ) : ℝ := 1 / (Real.exp (2 * π * v) - 1)
 theorem hasSum_Sb {v : ℝ} (hv : 0 < v) :
     HasSum (fun m : ℕ => Real.exp (-(2 * π * ((m : ℝ) + 1) * v))) (Sb v) := by
   have hr0 : 0 ≤ Real.exp (-(2 * π * v)) := (Real.exp_pos _).le
-  have hr1 : Real.exp (-(2 * π * v)) < 1 := Real.exp_lt_one.mpr (by have := Real.pi_pos; nlinarith)
+  have hr1 : Real.exp (-(2 * π * v)) < 1 := Real.exp_lt_one_iff.mpr (by have := Real.pi_pos; nlinarith)
   have h := (hasSum_geometric_of_lt_one hr0 hr1).mul_left (Real.exp (-(2 * π * v)))
   have e : (fun m : ℕ => Real.exp (-(2 * π * ((m : ℝ) + 1) * v)))
       = fun i : ℕ => Real.exp (-(2 * π * v)) * Real.exp (-(2 * π * v)) ^ i := by
@@ -35,7 +35,7 @@ theorem hasSum_Sb {v : ℝ} (hv : 0 < v) :
     rw [← Real.exp_add]
     simp
   have hpos : 0 < Real.exp (2 * π * v) - 1 := by
-    have : 1 < Real.exp (2 * π * v) := Real.one_lt_exp.mpr (by have := Real.pi_pos; positivity)
+    have : 1 < Real.exp (2 * π * v) := Real.one_lt_exp_iff.mpr (by have := Real.pi_pos; positivity)
     linarith
   have h1r : 0 < 1 - Real.exp (-(2 * π * v)) := by linarith
   have hv' : Real.exp (-(2 * π * v)) * (1 - Real.exp (-(2 * π * v)))⁻¹ = Sb v := by
@@ -47,7 +47,7 @@ theorem hasSum_Sb {v : ℝ} (hv : 0 < v) :
 
 theorem Sb_pos {v : ℝ} (hv : 0 < v) : 0 < Sb v := by
   unfold Sb
-  have : 1 < Real.exp (2 * π * v) := Real.one_lt_exp.mpr (by have := Real.pi_pos; positivity)
+  have : 1 < Real.exp (2 * π * v) := Real.one_lt_exp_iff.mpr (by have := Real.pi_pos; positivity)
   have h : 0 < Real.exp (2 * π * v) - 1 := by linarith
   positivity
 
@@ -73,7 +73,7 @@ theorem summable_hTp_term (k : ℕ) {x Z : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1) (h
     exact Prod.ext h.1 (by omega)
   have h2 := hs.comp_injective hinj
   refine h2.congr (fun p => ?_)
-  simp only [Function.comp, Nat.cast_add, Nat.cast_one] <;> ring_nf
+  simp only [Function.comp, Nat.cast_add, Nat.cast_one]
 
 theorem hT_split (k : ℕ) {x Z : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1) (hZ : 0 < Z) :
     hT k x Z = x ^ (k - 1) * Sb (x * Z) + hTp k x Z := by
@@ -111,7 +111,7 @@ theorem hT_split (k : ℕ) {x Z : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1) (hZ : 0 < Z
       simp only [hf, Nat.cast_zero, zero_add] <;> ring_nf
     rw [e]
     exact hS.tsum_eq
-  rw [hT_eq, hsplit, tsum_add hs0 hs1, hfirst, hTp_eq]
+  rw [hT_eq, hsplit, hs0.tsum_add hs1, hfirst, hTp_eq]
 
 /-- **`lO` at the soft point.** -/
 theorem lO_soft {k : ℕ} (hk : 3 ≤ k) (ho : Odd k) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) {y : ℝ} (hy : 0 < y) :
