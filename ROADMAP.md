@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L102).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L103).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -882,6 +882,9 @@ Wave C6-L101 (`Tower/C6/AnchorKap.lean`, generator `tools/gen_anchorkap.py`), Ψ
 `Λ₅ = -1/(324π⁵s⁵)` (exact identities `kapK_soft_eq` through `w = 3πs·cot(3πs)` and `vS = (w - W₄)/s⁵ → 0`).
 Wave C6-L102 (`Tower/C6/AnchorBern.lean`, generator `tools/gen_anchorbern.py`), Ψ-side step 5: the Bernoulli polynomials `B₃..B₇`
 (`bernoulliFun_k_poly`) and **`MK_poly_K_n`**: every `M` partner of `Ψ^S` is `ζ(n+1)/π^{K-1}` times an explicit rational polynomial on `[0, 1]`.
+Wave C6-L103 (`Tower/C6/AnchorPsiDec.lean`, generator `tools/gen_anchorpsi.py`), Ψ-side step 6: **`psiS_anchor_eq`**:
+`Ψ^S(1/3 - s) = 4·APqS s + ARegS s + Σ_K κ_K(1 - 3s)·AQ_K s + ACS s` on `0 < s < 1/3` (the `Pq` part, the interior letters, the soft letters with
+polynomial partners, the level-1 part), and `continuous_Pq_comp`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
