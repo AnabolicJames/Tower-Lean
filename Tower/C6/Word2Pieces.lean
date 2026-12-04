@@ -101,10 +101,10 @@ theorem continuousOn_KY {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1 / 2) : Conti
     fun y hy => (hasDerivAt_rp h5 hy).continuousAt.continuousWithinAt
   have hrpi : ContinuousOn (fun Z : ℝ => rp (lO 5 (1 - ε)) Z⁻¹) (Ioi 1) :=
     hrp.comp (continuousOn_inv₀.mono (fun Z hZ => (ne_of_gt (lt_trans one_pos hZ) : Z ≠ 0)))
-      (fun Z hZ => inv_pos.mpr (lt_trans one_pos hZ))
+      (fun Z hZ => Set.mem_Ioi.mpr (inv_pos.mpr (lt_trans one_pos hZ)))
   have hF : ContinuousOn (fun Z : ℝ => Fbt 3 (ε * Z)) (Ioi 1) :=
     (continuousOn_Fbt 3 (by norm_num)).comp (continuousOn_const.mul continuousOn_id)
-      (fun Z hZ => mul_pos hε0 (lt_trans one_pos hZ))
+      (fun Z hZ => Set.mem_Ioi.mpr (mul_pos hε0 (lt_trans one_pos hZ)))
   have hc : ContinuousOn (fun Z : ℝ => cz5 (1 - ε) + a5w (1 - ε) / 4 * Z ^ 4 - rp (lO 5 (1 - ε)) Z⁻¹
       - Fbt 3 (ε * Z)) (Ioi 1) :=
     ((continuousOn_const.add (continuousOn_const.mul (continuous_pow 4).continuousOn)).sub hrpi).sub hF
@@ -123,9 +123,9 @@ theorem continuousOn_H3w {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) : Continuous
   have hx1 : 1 - ε < 1 := by linarith
   have h3 := (isPP_lO (k := 3) (by norm_num) (by decide) hx0 hx1).continuousOn
   have hl : ContinuousOn (fun Z : ℝ => lO 3 (1 - ε) Z⁻¹) (Ioi 0) :=
-    h3.comp (continuousOn_inv₀.mono (fun Z hZ => (ne_of_gt hZ : Z ≠ 0))) (fun Z hZ => inv_pos.mpr hZ)
+    h3.comp (continuousOn_inv₀.mono (fun Z hZ => (ne_of_gt hZ : Z ≠ 0))) (fun Z hZ => Set.mem_Ioi.mpr (inv_pos.mpr hZ))
   have hS : ContinuousOn (fun Z : ℝ => Sb (ε * Z)) (Ioi 0) :=
-    continuousOn_Sb.comp (continuousOn_const.mul continuousOn_id) (fun Z hZ => mul_pos hε0 hZ)
+    continuousOn_Sb.comp (continuousOn_const.mul continuousOn_id) (fun Z hZ => Set.mem_Ioi.mpr (mul_pos hε0 hZ))
   have hi3 : ContinuousOn (fun Z : ℝ => (Z ^ 3)⁻¹) (Ioi 0) :=
     ((continuous_pow 3).continuousOn).inv₀ (fun Z hZ => (pow_pos hZ 3).ne')
   have hc : ContinuousOn (fun Z : ℝ => (a3w (1 - ε) * Z ^ 3 - lO 3 (1 - ε) Z⁻¹) * (Z ^ 3)⁻¹
@@ -271,7 +271,7 @@ theorem tendsto_P4 :
         ≤ |cz5 (1 - ε)| + |a5w (1 - ε) / 4 * Z ^ 4| + |Fbt 3 (ε * Z)| + |KY ε Z| := by
           have h1 := abs_sub (cz5 (1 - ε) + a5w (1 - ε) / 4 * Z ^ 4 - Fbt 3 (ε * Z)) (KY ε Z)
           have h2 := abs_sub (cz5 (1 - ε) + a5w (1 - ε) / 4 * Z ^ 4) (Fbt 3 (ε * Z))
-          have h3 := abs_add (cz5 (1 - ε)) (a5w (1 - ε) / 4 * Z ^ 4)
+          have h3 := abs_add_le (cz5 (1 - ε)) (a5w (1 - ε) / 4 * Z ^ 4)
           linarith
       _ ≤ Kc + Ka / 4 * Z ^ 4 + Fbt 3 0 + CKY := by
           rw [abs_of_nonneg hF0]
@@ -291,7 +291,7 @@ theorem tendsto_P4 :
     have hK := continuousOn_KY hε.1 hε.2.le
     have hF : ContinuousOn (fun Z : ℝ => Fbt 3 (ε * Z)) (Ioi 1) :=
       (continuousOn_Fbt 3 (by norm_num)).comp (continuousOn_const.mul continuousOn_id)
-        (fun Z hZ => mul_pos hε.1 (lt_trans one_pos hZ))
+        (fun Z hZ => Set.mem_Ioi.mpr (mul_pos hε.1 (lt_trans one_pos hZ)))
     have hc : ContinuousOn (fun Z => -(Z ^ 2 * H3w ε Z
         * (cz5 (1 - ε) + a5w (1 - ε) / 4 * Z ^ 4 - Fbt 3 (ε * Z) - KY ε Z))) (Ioi 1) :=
       (((continuous_pow 2).continuousOn.mul hH).mul (((continuousOn_const.add
