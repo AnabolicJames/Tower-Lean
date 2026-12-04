@@ -269,4 +269,5 @@ import Tower.C6.GroupD4
 import Tower.C6.GroupD35
 import Tower.C6.GroupS2
 import Tower.C6.PairSoft
+import Tower.C6.SoftZ
 import Tower.Audit
