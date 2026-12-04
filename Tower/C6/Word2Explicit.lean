@@ -96,9 +96,9 @@ theorem abs_small3 {ε : ℝ} (hε : 0 < ε) :
       have h2 := abs_add_le (cz5 (1 - ε)) (a5w (1 - ε) / 4 * ε⁻¹ ^ 4 * V ^ 4)
       have h3 : |a5w (1 - ε) / 4 * ε⁻¹ ^ 4 * V ^ 4| = B * V ^ 4 := by
         rw [hB, abs_mul, abs_of_nonneg (pow_nonneg hV0.le 4)]
-      rw [h3, abs_of_nonneg hF0] at *
+      have h4 : |Fbt 3 V| = Fbt 3 V := abs_of_nonneg hF0
       rw [hA]
-      linarith
+      linarith [h1, h2, h3, h4, hF1]
     have hV2S : V ^ 2 * Sb V ≤ V / (2 * π) := by
       calc V ^ 2 * Sb V ≤ V ^ 2 * (1 / (2 * π * V)) := mul_le_mul_of_nonneg_left hS (pow_nonneg hV0.le 2)
         _ = V / (2 * π) := by
