@@ -232,6 +232,7 @@ import Tower.C6.SoftDual
 import Tower.C6.RIoneLetter
 import Tower.C6.BoseBasics
 import Tower.C6.BoseShuffle
+import Tower.C6.BoseStuffle
 
 /-!
 # Axiom audit
@@ -2926,3 +2927,22 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.integral_pow_mul_Fbt
 #print axioms Tower.C6.integrableOn_Jb
 #print axioms Tower.C6.Jb_shuffle
+#print axioms Tower.C6.measurable_Sb
+#print axioms Tower.C6.Sb_add_le
+#print axioms Tower.C6.Sb_mul
+#print axioms Tower.C6.integrableOn_Gb_integrand
+#print axioms Tower.C6.integrableOn_Hb_integrand
+#print axioms Tower.C6.Sb_mul_Fbt
+#print axioms Tower.C6.Gb_nonneg
+#print axioms Tower.C6.Hb_nonneg
+#print axioms Tower.C6.Gb_le_Sb
+#print axioms Tower.C6.Gb_le
+#print axioms Tower.C6.Hb_le
+#print axioms Tower.C6.stronglyMeasurable_Gb
+#print axioms Tower.C6.stronglyMeasurable_Hb
+#print axioms Tower.C6.integrableOn_pow_mul_Gb
+#print axioms Tower.C6.integrableOn_pow_mul_Sb_mul_Gb
+#print axioms Tower.C6.integrableOn_pow_mul_Hb
+#print axioms Tower.C6.integral_pow_mul_Hb
+#print axioms Tower.C6.integral_pow_mul_Gb_swap
+#print axioms Tower.C6.stuffle_raw
