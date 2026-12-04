@@ -262,4 +262,5 @@ import Tower.C6.HardPair
 import Tower.C6.HardCont
 import Tower.C6.RIoneEven
 import Tower.C6.RIoneJump
+import Tower.C6.SoftFirst
 import Tower.Audit
