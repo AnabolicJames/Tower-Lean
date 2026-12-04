@@ -227,6 +227,7 @@ import Tower.C6.AnchorFlat
 import Tower.C6.AnchorFlatInt
 import Tower.C6.AnchorPsiC0
 import Tower.C6.RegShuffle
+import Tower.C6.RegT1three
 
 /-!
 # Axiom audit
@@ -2869,3 +2870,10 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.RI2_self
 #print axioms Tower.C6.RI3_shuffle
 #print axioms Tower.C6.RI3_shuffle3
+#print axioms Tower.C6.intB_CX1
+#print axioms Tower.C6.neg_intB_CX1
+#print axioms Tower.C6.I1_core3
+#print axioms Tower.C6.I1_consts3
+#print axioms Tower.C6.isPP_rp_lin
+#print axioms Tower.C6.coeff_mul_of_dvd_two
+#print axioms Tower.C6.RI3_eq_T1
