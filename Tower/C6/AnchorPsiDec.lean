@@ -39,8 +39,9 @@ theorem continuous_Pq_gen (A B n : ℕ) (hA : 1 ≤ A) (hB : 1 ≤ B) (hn : A + 
   exact continuous_Pq i j n (by omega)
 
 theorem continuous_Pq_comp (A B n : ℕ) (hA : 1 ≤ A) (hB : 1 ≤ B) (hn : A + B ≤ n) {f g : ℝ → ℝ} (hf : Continuous f)
-    (hg : Continuous g) : Continuous (fun s => Pq A B (f s) (g s) n) :=
-  (continuous_Pq_gen A B n hA hB hn).comp (hf.prodMk hg)
+    (hg : Continuous g) : Continuous (fun s => Pq A B (f s) (g s) n) := by
+  have h := (continuous_Pq_gen A B n hA hB hn).comp (hf.prodMk hg)
+  exact h
 
 /-- The `Pq` part of `Ψ^S(1/3 - s)`. -/
 noncomputable def APqS (s : ℝ) : ℝ :=
