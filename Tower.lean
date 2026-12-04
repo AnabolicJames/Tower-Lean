@@ -239,4 +239,5 @@ import Tower.C6.AnchorRing
 import Tower.C6.AnchorFlat
 import Tower.C6.AnchorFlatInt
 import Tower.C6.AnchorPsiC0
+import Tower.C6.RegShuffle
 import Tower.Audit
