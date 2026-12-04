@@ -219,6 +219,7 @@ import Tower.C6.AnchorPsi1
 import Tower.C6.AnchorPsi2
 import Tower.C6.AnchorCot
 import Tower.C6.AnchorKap
+import Tower.C6.AnchorBern
 
 /-!
 # Axiom audit
@@ -2771,3 +2772,25 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.UK5
 #print axioms Tower.C6.kap5_soft_eq
 #print axioms Tower.C6.kap5_soft
+#print axioms Tower.C6.bernoulli_two_q
+#print axioms Tower.C6.bernoulli_three_q
+#print axioms Tower.C6.bernoulli_four_q
+#print axioms Tower.C6.bernoulli_five_q
+#print axioms Tower.C6.bernoulli_six_q
+#print axioms Tower.C6.bernoulli_seven_q
+#print axioms Tower.C6.bernoulliFun_three_poly
+#print axioms Tower.C6.bernoulliFun_four_poly
+#print axioms Tower.C6.bernoulliFun_five_poly
+#print axioms Tower.C6.bernoulliFun_six_poly
+#print axioms Tower.C6.bernoulliFun_seven_poly
+#print axioms Tower.C6.fC_four
+#print axioms Tower.C6.fC_six
+#print axioms Tower.C6.fS_seven
+#print axioms Tower.C6.MK_poly_1_4
+#print axioms Tower.C6.MK_poly_2_4
+#print axioms Tower.C6.MK_poly_3_4
+#print axioms Tower.C6.MK_poly_1_6
+#print axioms Tower.C6.MK_poly_2_6
+#print axioms Tower.C6.MK_poly_3_6
+#print axioms Tower.C6.MK_poly_4_6
+#print axioms Tower.C6.MK_poly_5_6
