@@ -75,9 +75,12 @@ theorem PiT_split (i j m : ℕ) {x y : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0
   have e : PiT (i + 1) (j + 1) x y (m + 2) = ∫ Z in Ioi (0 : ℝ), (4 * (Z ^ (m + 2) * (Hq (i + 1) x Z * Hq (j + 1) y Z))
       + 2 * kap (i + 1) x * (Z ^ (m + 2) * Hq (j + 1) y Z) + 2 * kap (j + 1) y * (Z ^ (m + 2) * Hq (i + 1) x Z)) :=
     setIntegral_congr_fun measurableSet_Ioi (fun Z _ => PiF_split _ _ _ _ _ Z)
-  rw [e, integral_add (Integrable.add (Integrable.const_mul hP 4) (Integrable.const_mul hB _)) (Integrable.const_mul hA _),
-    integral_add (Integrable.const_mul hP 4) (Integrable.const_mul hB _), integral_const_mul, integral_const_mul,
-    integral_const_mul]
+  have hP4 : IntegrableOn (fun Z => 4 * (Z ^ (m + 2) * (Hq (i + 1) x Z * Hq (j + 1) y Z))) (Ioi 0) := hP.const_mul 4
+  have hB2 : IntegrableOn (fun Z => 2 * kap (i + 1) x * (Z ^ (m + 2) * Hq (j + 1) y Z)) (Ioi 0) := hB.const_mul _
+  have hA2 : IntegrableOn (fun Z => 2 * kap (j + 1) y * (Z ^ (m + 2) * Hq (i + 1) x Z)) (Ioi 0) := hA.const_mul _
+  have hPB : IntegrableOn (fun Z => 4 * (Z ^ (m + 2) * (Hq (i + 1) x Z * Hq (j + 1) y Z))
+      + 2 * kap (i + 1) x * (Z ^ (m + 2) * Hq (j + 1) y Z)) (Ioi 0) := hP4.add hB2
+  rw [e, integral_add hPB hA2, integral_add hP4 hB2, integral_const_mul, integral_const_mul, integral_const_mul]
   rfl
 
 /-- **`Π̃₀ = 4 Pq(0, y) + 2 κ⁰_A M_B(y) + 2 κ_B(y) M_A(0)`.** -/
@@ -90,9 +93,12 @@ theorem PiT0_split (i j n : ℕ) (hi : Even (i + 1)) (hn : i + 3 ≤ n) {y : ℝ
   have e : PiT0 (i + 1) (j + 1) y n = ∫ Z in Ioi (0 : ℝ), (4 * (Z ^ n * (Hq (i + 1) 0 Z * Hq (j + 1) y Z))
       + 2 * kap0 (i + 1) * (Z ^ n * Hq (j + 1) y Z) + 2 * kap (j + 1) y * (Z ^ n * Hq (i + 1) 0 Z)) :=
     setIntegral_congr_fun measurableSet_Ioi (fun Z _ => PiF0_split _ _ _ _ Z)
-  rw [e, integral_add (Integrable.add (Integrable.const_mul hP 4) (Integrable.const_mul hB _)) (Integrable.const_mul hA _),
-    integral_add (Integrable.const_mul hP 4) (Integrable.const_mul hB _), integral_const_mul, integral_const_mul,
-    integral_const_mul]
+  have hP4 : IntegrableOn (fun Z => 4 * (Z ^ n * (Hq (i + 1) 0 Z * Hq (j + 1) y Z))) (Ioi 0) := hP.const_mul 4
+  have hB2 : IntegrableOn (fun Z => 2 * kap0 (i + 1) * (Z ^ n * Hq (j + 1) y Z)) (Ioi 0) := hB.const_mul _
+  have hA2 : IntegrableOn (fun Z => 2 * kap (j + 1) y * (Z ^ n * Hq (i + 1) 0 Z)) (Ioi 0) := hA.const_mul _
+  have hPB : IntegrableOn (fun Z => 4 * (Z ^ n * (Hq (i + 1) 0 Z * Hq (j + 1) y Z))
+      + 2 * kap0 (i + 1) * (Z ^ n * Hq (j + 1) y Z)) (Ioi 0) := hP4.add hB2
+  rw [e, integral_add hPB hA2, integral_add hP4 hB2, integral_const_mul, integral_const_mul, integral_const_mul]
   rfl
 
 /-- **`M_K(x) = n!/(2π)^{n+1} ζ(n+1) fC(n+2-K, x)`** for even `K`. -/
