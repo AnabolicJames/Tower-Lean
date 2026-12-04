@@ -217,6 +217,7 @@ import Tower.C6.C3Integrand
 import Tower.C6.C3Mellin
 import Tower.C6.AnchorPsi1
 import Tower.C6.AnchorPsi2
+import Tower.C6.AnchorCot
 
 /-!
 # Axiom audit
@@ -2726,3 +2727,13 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.aestronglyMeasurable_powHqHq
 #print axioms Tower.C6.integrableOn_Pq_all
 #print axioms Tower.C6.continuous_Pq
+#print axioms Tower.C6.nonneg_of_hasDerivAt_nonneg
+#print axioms Tower.C6.cos_le_quartic
+#print axioms Tower.C6.sin_le_quintic
+#print axioms Tower.C6.cos_ge_sextic
+#print axioms Tower.C6.sin_ge_septic
+#print axioms Tower.C6.ucot_eq
+#print axioms Tower.C6.ucot_le
+#print axioms Tower.C6.ucot_ge
+#print axioms Tower.C6.kap_one_one_sub
+#print axioms Tower.C6.kap_one_soft
