@@ -253,6 +253,7 @@ import Tower.C6.SoftFirst
 import Tower.C6.HardRI2
 import Tower.C6.GroupD3
 import Tower.C6.GroupD4
+import Tower.C6.GroupD35
 
 /-!
 # Axiom audit
@@ -3172,3 +3173,8 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.D4_word_tendsto
 #print axioms Tower.C6.bernoulliFun_four_two_thirds
 #print axioms Tower.C6.tendsto_GD4
+#print axioms Tower.C6.G35_eq
+#print axioms Tower.C6.sum_coeff_two
+#print axioms Tower.C6.sum_abs_coeff_two_le
+#print axioms Tower.C6.cot_pi_one_sub
+#print axioms Tower.C6.tendsto_G35
