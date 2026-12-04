@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L136).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L137).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -930,6 +930,7 @@ Wave C6-L133 (`Tower/C6/HardRI2.lean`), continuity of hard two-letter words: uni
 Wave C6-L134 (`Tower/C6/GroupD3.lean`), the D3 group: the nineteen `(D3, H, H)` words of `f_L` reduce by seven shuffles to soft-first words (`GD3_eq`); with `soft_first_tendsto` and `RI₁(lE₄(x)) = RI₁(lE₄(0)) - M₃` (`czH_lE4`) every word is `a₁ M*(D3, -5) + a₂ M*(D3, -1) + RI₂ M*(D3, 1) + o(1)` (`D3_word_tendsto`), and `tendsto_GD3`: `GD3(1/3 - s) - ED3(s) → -RD3(1/3)/24`, the hard-pair constant at `1/3`.
 Wave C6-L135 (`Tower/C6/GroupD4.lean`), the D4 group: `D4f x = lE₄(x) - lE₄(0)` (letter, `D4f_eq`, `isPP_D4f`); the four `(H, D4, H)`, `(H, H, D4)` words reduce by two shuffles to `RI₁(D₄)·(RI₂ - RI₂) - RI₃(D₄, lE₂, lE₄@t) + RI₃(D₄, lE₂, lE₄@2t)` (`GD4_eq`); `soft_first_tendsto` expands both soft-first words (`D4_word_tendsto`) and `tendsto_GD4`: `GD4(1/3 - s) - ED4(s) → 0` with the explicit pole function `ED4` (constant term `-460/9 ζ₇/π⁷`).
 Wave C6-L136 (`Tower/C6/GroupD35.lean`), the (D3, D5) group: the three words with the soft pair `(lO₃(3t), lO₅(3t))` and `lE₂(t)` have equal coefficients, so one shuffle makes them a product (`G35_eq`: `G35 = 73728 RI₁(D₃)(RI₁(lE₂) RI₁(D₅) - RI₂(D₅, lE₂))`); `single_soft_tendsto` expands `RI₂(D₅, lE₂)` through `M*(D₅, 0) = C₅ π cot(πε)` (`Mstar_lO_zero`), and `tendsto_G35`: `G35(1/3 - s) - E35(s) → 0` with the explicit `E35` (constant term `-256 ζ₅/π⁵`).
+Wave C6-L137 (`Tower/C6/GroupS2.lean`), the S2 group: the four `(S2, lE₄, lE₄)` words are `55296 RI₃(S₂, E4d, E4d)` with `E4d = lE₄(t) - lE₄(2t)` (`GS2_eq`, `RI1_E4d`, `RI2_E4d`, `czH_E4d`); `single_soft_tendsto'` (soft letter with a non-zero pointwise limit) expands `M*((S₂ - B₂/2)·rp(E4d rp E4d), 1)`, the constant part tends to 0 (`tendsto_MsAB`), and `tendsto_GS2`: `GS2(1/3 - s) - ES2(s) → 0` with `ES2 = 55296 a₁(s) M*(lE₂(1-3s), -5)_lead`; c₀ = 80/9 ζ(7)/π⁷.
 `S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and

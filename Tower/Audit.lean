@@ -254,6 +254,7 @@ import Tower.C6.HardRI2
 import Tower.C6.GroupD3
 import Tower.C6.GroupD4
 import Tower.C6.GroupD35
+import Tower.C6.GroupS2
 
 /-!
 # Axiom audit
@@ -3178,3 +3179,20 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.sum_abs_coeff_two_le
 #print axioms Tower.C6.cot_pi_one_sub
 #print axioms Tower.C6.tendsto_G35
+#print axioms Tower.C6.single_soft_tendsto'
+#print axioms Tower.C6.IsPPc.add
+#print axioms Tower.C6.IsPPc.const_mul
+#print axioms Tower.C6.isLetter_E4d
+#print axioms Tower.C6.isPPc_E4d
+#print axioms Tower.C6.RI1_E4d
+#print axioms Tower.C6.RI2_E4d
+#print axioms Tower.C6.czH_E4d
+#print axioms Tower.C6.lE_one_sub
+#print axioms Tower.C6.E4d_third
+#print axioms Tower.C6.rp_zero_fun
+#print axioms Tower.C6.isPPc_zero_fun
+#print axioms Tower.C6.MsAB_zero
+#print axioms Tower.C6.sum_coeff_one
+#print axioms Tower.C6.GS2_eq
+#print axioms Tower.C6.isPPc_PE
+#print axioms Tower.C6.tendsto_GS2
