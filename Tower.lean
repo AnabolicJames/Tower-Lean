@@ -247,4 +247,5 @@ import Tower.C6.BoseBasics
 import Tower.C6.BoseShuffle
 import Tower.C6.BoseStuffle
 import Tower.C6.BoseWeight7
+import Tower.C6.Word2Split
 import Tower.Audit

@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L116).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L117).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -910,6 +910,7 @@ Wave C6-L113 (`Tower/C6/BoseBasics.lean`), step 5: Bose integrals, `mellin_Sb`: 
 Wave C6-L114 (`Tower/C6/BoseShuffle.lean`), step 6: Bose tails `F̃_a`: `F̃_a(V) = F̃_a(0) - ∫_0^V v^a S`, `F̃_a' = -V^a S`, right-continuity at 0 and decay at ∞, `V^n F̃_j ≤ F̃_{n+j}`; moments `integral_pow_mul_Fbt`: `∫₀^∞ V^n F̃_j = F̃_{n+1+j}(0)/(n+1)`; the shuffle relation `Jb_shuffle`: `J(a,b) + J(b,a) = M(a+1) M(b+1)` for `J(a,b) = ∫₀^∞ V^a S F̃_b`.
 Wave C6-L115 (`Tower/C6/BoseStuffle.lean`), step 7: the Bose product identity `Sb_mul`: `S(u)S(v) = S(u+v)(1 + S(u) + S(v))`; `G_b(u) = ∫₀^∞ v^b S(v+u)`, `H_b(u) = ∫₀^∞ v^b S(v)S(v+u)` with `S(u)M(b+1) = G_b + S G_b + H_b`; two Fubini swaps; `stuffle_raw`: `M(a+1)M(b+1) = ∫ u^a G_b + ∫ u^a S G_b + ∫ u^b S G_a`.
 Wave C6-L116 (`Tower/C6/BoseWeight7.lean`), step 8: `G_b(u) = Σ_j C(b,j)(-u)^{b-j} F̃_j(u)`; the weight-7 stuffle relations `stuffle_23`, `stuffle_14`; with the shuffle relations the depth-2 weight-7 Bose values `Jb_two_three`: `J(2,3) = 3M3M4 - M7/20`, `Jb_three_two`, `Jb_four_one`, `Jb_one_four`.
+Wave C6-L117 (`Tower/C6/Word2Split.lean`), step 9: word 2 `= 73728 RI₃(lE₂@t, lO₃@3t, lO₅@3t)`, part 1: uniform letter bounds `|lO_k(x,y)| ≤ 2hT_k(1,y)`, `|rp(lO_k x)(y)| ≤ hT_k(1,y)/π`, `lO_k(1-3s,y) → 0`; `RI3_eq_T1_zero` and `word2_split`: `RI₃ = ∫(f - c y^{-2}) rp(g rp h) - c M*(g rp h, 0)`.
 `S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
