@@ -561,9 +561,9 @@ theorem pair_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β μ : ℝ �
   -- assembly
   have hdecomp : ∀ᶠ ε in 𝓝[>] (0 : ℝ), μ ε * (Mstar (fun y => X ε y * R ε y) w
       - Lpair ρ s τ (α ε) (cz ε) (β ε) ε a p q - polZero (Apair ρ (α ε) (cz ε) (β ε) a q) w)
-      = μ ε * ∫ y in Ioi (1 : ℝ), X ε y * R ε y * y ^ (w - 1)
+      = μ ε * (∫ y in Ioi (1 : ℝ), X ε y * R ε y * y ^ (w - 1))
         + μ ε * ((∫ u in Ioi (1 : ℝ), E1 ε u + E2 ε u + E3 ε u + E4 ε u) - Lpair ρ s τ (α ε) (cz ε) (β ε) ε a p q)
-        + μ ε * ∫ u in Ioi (1 : ℝ), Rz ε u := by
+        + μ ε * (∫ u in Ioi (1 : ℝ), Rz ε u) := by
     filter_upwards [hPP, hRint, hEint] with ε hpp hri hei
     rw [hpp.Mstar_eq]
     unfold MsAB
