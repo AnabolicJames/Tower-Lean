@@ -236,6 +236,7 @@ import Tower.C6.BoseStuffle
 import Tower.C6.BoseWeight7
 import Tower.C6.Word2Split
 import Tower.C6.Word2T1
+import Tower.C6.Word2Mstar
 
 /-!
 # Axiom audit
@@ -2980,3 +2981,9 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.abs_lE2_sub_le_bot
 #print axioms Tower.C6.abs_lE2_sub_le_top
 #print axioms Tower.C6.tendsto_T1w2
+#print axioms Tower.C6.intA_CX5
+#print axioms Tower.C6.polZero_C
+#print axioms Tower.C6.integral_Ioc_inv
+#print axioms Tower.C6.cz5_eq
+#print axioms Tower.C6.Mstar_w2
+#print axioms Tower.C6.tendsto_top_w2
