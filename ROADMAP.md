@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L125).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L126).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -919,6 +919,7 @@ Wave C6-L122 (`Tower/C6/Word2Explicit.lean`), step 14: word 2, part 6: the Bose 
 Wave C6-L123 (`Tower/C6/Word2Final.lean`), step 15: word 2, part 7: `M*(F,0) - Mexp2(ε) → 0` (top, three hard rests, two `∫₀^ε` terms), the polynomial identity, and **`word2_limit`**: `W(s) - Sing2(s) → c2w = J(2,3)/18 - M₃/2160 + M₇/180`; ×73728 this is `(64/15)ζ3/π³ + 1152ζ7/π⁷`.
 Wave C6-L124 (`Tower/C6/UniformPP.lean`), design v4, U1: `IsPPc` (pure-power expansions with explicit constants), the domination bounds of the two halves of `MsAB`, `IsPPc.rp` with constants `(K + K/κ, κ)`, continuity of evaluation and polar parts in the coefficients, and **`tendsto_MsAB`** (dominated convergence for families with uniform constants).
 Wave C6-L125 (`Tower/C6/UniformLetters.lean`), design v4, U2: `isPPc_of_bounds`; the tower bound `hT_half_le` uniform in `x ∈ [δ, 1]`; the letters `lE k x`, `lO k x` at `x ∈ [δ, 1 - δ]` are `IsPPc` with constants depending only on `δ` (`isPPc_lE`, `isPPc_lO`); `abs_eval_le`; products with explicit constants (`IsPPc.mul`); `abs_czero_le`.
+Wave C6-L126 (`Tower/C6/SingleSoft.lean`), design v4, U3: `polZero_mul` (polar part of a product), `MsAB_sum_shift`, `single_soft_eq` (`M*(XP) - Σ_j p_j M*(X, w - j) = ∫₀^∞ X (P - A_P(1/y)) y^{w-1}`) and **`single_soft_tendsto`**: a soft family against a hard family with uniform constants has `M*(X_s P_s, w) - Σ_j p_j(s) M*(X_s, w - j) → 0`.
 `S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and

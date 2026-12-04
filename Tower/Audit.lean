@@ -243,6 +243,7 @@ import Tower.C6.Word2Explicit
 import Tower.C6.Word2Final
 import Tower.C6.UniformPP
 import Tower.C6.UniformLetters
+import Tower.C6.SingleSoft
 
 /-!
 # Axiom audit
@@ -3057,3 +3058,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.abs_eval_le
 #print axioms Tower.C6.IsPPc.mul
 #print axioms Tower.C6.abs_czero_le
+#print axioms Tower.C6.polInf_zero
+#print axioms Tower.C6.polZero_mul_X_pow
+#print axioms Tower.C6.polZero_mul
+#print axioms Tower.C6.polZero_mul_range
+#print axioms Tower.C6.zpow_shift
+#print axioms Tower.C6.eval_inv_mul_zpow
+#print axioms Tower.C6.MsAB_sum_shift
+#print axioms Tower.C6.integrableOn_top_shift
+#print axioms Tower.C6.integrableOn_bot_shift
+#print axioms Tower.C6.single_soft_eq
+#print axioms Tower.C6.abs_eval_le_one
+#print axioms Tower.C6.single_soft_tendsto

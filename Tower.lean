@@ -256,4 +256,5 @@ import Tower.C6.Word2Explicit
 import Tower.C6.Word2Final
 import Tower.C6.UniformPP
 import Tower.C6.UniformLetters
+import Tower.C6.SingleSoft
 import Tower.Audit
