@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L105).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L106).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -891,6 +891,9 @@ constant `Ag0` explicit; the limit agrees with `8π²·c₀(Ψ_H)` of the resear
 Wave C6-L105 (`Tower/C6/AnchorRing.lean`, generator `tools/gen_anchorring.py`), Ψ-side constant step 1: after parity and the Fay
 reduction at `1/3`, the even products of the anchor's flat integrand at the thirds are, in the level-6 ring, combinations of `E_k(q), E_k(q³)`
 and `θE_{k-2}(q), θE_{k-2}(q³)` with no cusp form (**`QA4_eq`**, **`QA6_eq`**).
+Wave C6-L106 (`Tower/C6/AnchorFlat.lean`, generator `tools/gen_anchorflat.py`), Ψ-side constant step 2: the Fay lemmas at `1/3`
+(`fay_third_13`, `fay_third_33`, `fay_third_15`) and **`aflat_integrand`**: the flat integrand of the anchor is `Z⁴ JA4 + Z⁶ JA6` with `JA4`, `JA6`
+combinations of `Σσ₃, Σnσ₁` resp. `Σσ₅, Σnσ₃` at `q, q³`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
