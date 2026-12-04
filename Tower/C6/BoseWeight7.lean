@@ -44,7 +44,7 @@ theorem Gb_expand (b : ℕ) {u : ℝ} (hu : 0 < u) :
   have hint : ∀ j ∈ Finset.range (b + 1),
       Integrable (fun w => (b.choose j : ℝ) * (-u) ^ (b - j) * (w ^ j * Sb w)) (volume.restrict (Ioi u)) :=
     fun j _ => (integrableOn_pow_mul_Sb_Ioi j hu).const_mul _
-  rw [integral_finset_sum _ hint]
+  rw [integral_finsetSum _ hint]
   refine Finset.sum_congr rfl (fun j _ => ?_)
   unfold Fbt
   rw [integral_const_mul]
