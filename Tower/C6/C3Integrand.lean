@@ -199,7 +199,7 @@ noncomputable def J4 (Z : ℝ) : ℝ :=
 
 /-- The weight-6 part of the integrand, divided by `Z^6`. -/
 noncomputable def J6 (Z : ℝ) : ℝ :=
-  ((221184 : ℝ) / 7) * (evA Tower.RV6.PsiS Z * (evA TAs Z + evA TBs Z)) + ((-512 : ℝ) / 21) * (RV6.qa (RV6.sig 5) Z) + ((-2031616 : ℝ) / 21) * (RV6.qa (RV6.sig 5) (2 * Z)) + ((-1119744 : ℝ) / 35) * (RV6.qa (RV6.sig 5) (3 * Z)) + ((2579890176 : ℝ) / 35) * (RV6.qa (RV6.sig 5) (6 * Z)) + ((1779712 : ℝ) / 5) * (RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) Z) + ((-59572224 : ℝ) / 5) * (RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (2 * Z)) + (-53747712 : ℝ) * (RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (3 * Z))
+  ((221184 : ℝ) / 7) * (RV6.evA Tower.RV6.PsiS Z * (RV6.evA TAs Z + RV6.evA TBs Z)) + ((-512 : ℝ) / 21) * (RV6.qa (RV6.sig 5) Z) + ((-2031616 : ℝ) / 21) * (RV6.qa (RV6.sig 5) (2 * Z)) + ((-1119744 : ℝ) / 35) * (RV6.qa (RV6.sig 5) (3 * Z)) + ((2579890176 : ℝ) / 35) * (RV6.qa (RV6.sig 5) (6 * Z)) + ((1779712 : ℝ) / 5) * (RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) Z) + ((-59572224 : ℝ) / 5) * (RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (2 * Z)) + (-53747712 : ℝ) * (RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (3 * Z))
 
 set_option maxHeartbeats 8000000 in
 /-- **The integrand of `Ψ^S(1/6)`**: `PsiSint Z = Z⁴ J4 Z + Z⁶ J6 Z`. -/
@@ -235,15 +235,15 @@ theorem psiS_integrand {Z : ℝ} (hZ : 0 < Z) : PsiSint Z = Z ^ 4 * J4 Z + Z ^ 6
   have c21_1 : qc 2 1 0 Z = RV6.qa (fun n => (n : ℝ) * RV6.sig 1 n) Z := qc_one_zero 1 hZ
   have c41_1 : qc 4 1 0 Z = RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) Z := qc_one_zero 3 hZ
   have c50_1 := qc_zero_sig 5 hZ
-  have c21_2 : qc 2 1 0 (2 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 1 n) (2 * Z) := qc_one_zero 1 (by linarith)
-  have c41_2 : qc 4 1 0 (2 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (2 * Z) := qc_one_zero 3 (by linarith)
-  have c50_2 := qc_zero_sig 5 (by linarith)
-  have c21_3 : qc 2 1 0 (3 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 1 n) (3 * Z) := qc_one_zero 1 (by linarith)
-  have c41_3 : qc 4 1 0 (3 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (3 * Z) := qc_one_zero 3 (by linarith)
-  have c50_3 := qc_zero_sig 5 (by linarith)
-  have c21_6 : qc 2 1 0 (6 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 1 n) (6 * Z) := qc_one_zero 1 (by linarith)
-  have c41_6 : qc 4 1 0 (6 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (6 * Z) := qc_one_zero 3 (by linarith)
-  have c50_6 := qc_zero_sig 5 (by linarith)
+  have c21_2 : qc 2 1 0 (2 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 1 n) (2 * Z) := qc_one_zero 1 (by linarith : (0 : ℝ) < 2 * Z)
+  have c41_2 : qc 4 1 0 (2 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (2 * Z) := qc_one_zero 3 (by linarith : (0 : ℝ) < 2 * Z)
+  have c50_2 := qc_zero_sig 5 (by linarith : (0 : ℝ) < 2 * Z)
+  have c21_3 : qc 2 1 0 (3 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 1 n) (3 * Z) := qc_one_zero 1 (by linarith : (0 : ℝ) < 3 * Z)
+  have c41_3 : qc 4 1 0 (3 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (3 * Z) := qc_one_zero 3 (by linarith : (0 : ℝ) < 3 * Z)
+  have c50_3 := qc_zero_sig 5 (by linarith : (0 : ℝ) < 3 * Z)
+  have c21_6 : qc 2 1 0 (6 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 1 n) (6 * Z) := qc_one_zero 1 (by linarith : (0 : ℝ) < 6 * Z)
+  have c41_6 : qc 4 1 0 (6 * Z) = RV6.qa (fun n => (n : ℝ) * RV6.sig 3 n) (6 * Z) := qc_one_zero 3 (by linarith : (0 : ℝ) < 6 * Z)
+  have c50_6 := qc_zero_sig 5 (by linarith : (0 : ℝ) < 6 * Z)
   have kh := kap1_half
   have k63 := kap1_sixth_three
   have k3sq := kap1_third_sq

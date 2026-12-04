@@ -46,9 +46,9 @@ def QN(k, d): return S('RV6.qa (fun n => (n : ℝ) * RV6.sig %d n) %s' % (k, dar
 def LTs(nm): return S('%sR Z' % nm)
 
 
-PSI = S('evA Tower.RV6.PsiS Z')
-TA = S('evA TAs Z')
-TB = S('evA TBs Z')
+PSI = S('RV6.evA Tower.RV6.PsiS Z')
+TA = S('RV6.evA TAs Z')
+TB = S('RV6.evA TBs Z')
 
 
 def num(txt):
@@ -170,7 +170,7 @@ def hyps():
     H.append(('hq50t', None, 'qc_third 5 0 hZ', qc(5, 0, '1 / 3') - sp.Rational(1, 2) * (729 * qc0(5, 0, 3) - qc0(5, 0, 1)),
               'lin', qc(5, 0, '1 / 3'), None))
     for d in DS:
-        pos = 'hZ' if d == 1 else '(by linarith)'
+        pos = 'hZ' if d == 1 else '(by linarith : (0 : ℝ) < %d * Z)' % d
         H.append(('c21_%d' % d, '%s = %s' % (LEAN[qc0(2, 1, d)], LEAN[QN(1, d)]), 'qc_one_zero 1 %s' % pos,
                   qc0(2, 1, d) - QN(1, d), 'lin', qc0(2, 1, d), None))
         H.append(('c41_%d' % d, '%s = %s' % (LEAN[qc0(4, 1, d)], LEAN[QN(3, d)]), 'qc_one_zero 3 %s' % pos,
@@ -415,7 +415,7 @@ def main():
             g = sp.Poly(e, PSI, TA, TB).coeff_monomial(PSI * TA)
             assert sp.expand(sp.Poly(e, PSI, TA, TB).coeff_monomial(PSI * TB) - g) == 0
             rest = sp.expand(e - g * f66)
-            txt = '%s * (evA Tower.RV6.PsiS Z * (evA TAs Z + evA TBs Z)) + %s' % (
+            txt = '%s * (RV6.evA Tower.RV6.PsiS Z * (RV6.evA TAs Z + RV6.evA TBs Z)) + %s' % (
                 ('(%d : ℝ)' % sp.Rational(g).p) if sp.Rational(g).q == 1 else '((%d : ℝ) / %d)' % (sp.Rational(g).p, sp.Rational(g).q),
                 lean_poly(rest))
         else:
