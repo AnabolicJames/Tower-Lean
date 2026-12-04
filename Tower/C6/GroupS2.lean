@@ -576,7 +576,7 @@ theorem tendsto_GS2 : Tendsto (fun s => GS2 (1 / 3 - s) - ES2 s) (𝓝[>] 0) (�
       funext (fun y => by ring)
     rw [e, Mstar_add ⟨_, _, hXP⟩ ⟨_, _, hPs.const_mul ((bernoulli 2 : ℝ) / ((2 : ℕ) : ℝ))⟩,
       Mstar_const_mul ⟨_, _, hPs⟩]
-  have eΣ : ∑ j ∈ Finset.range (6 + 1), (Polynomial.C (a1S2 s) * Polynomial.X ^ 6).coeff j
+  have eSum : ∑ j ∈ Finset.range (6 + 1), (Polynomial.C (a1S2 s) * Polynomial.X ^ 6).coeff j
         * Mstar (fun y => lE 2 (1 - 3 * s) y + -((bernoulli 2 : ℝ) / ((2 : ℕ) : ℝ))) (1 - (j : ℤ))
       = a1S2 s * Mstar (fun y => lE 2 (1 - 3 * s) y + -((bernoulli 2 : ℝ) / ((2 : ℕ) : ℝ)))
           (1 - ((6 : ℕ) : ℤ)) :=
@@ -588,7 +588,7 @@ theorem tendsto_GS2 : Tendsto (fun s => GS2 (1 / 3 - s) - ES2 s) (𝓝[>] 0) (�
     norm_num
   rw [GS2_eq hs0 hs1, show (3 : ℝ) * (1 / 3 - s) = 1 - 3 * s by ring, eR, eSplit]
   beta_reduce
-  rw [eΣ, eMX]
+  rw [eSum, eMX]
   unfold ES2 LeadS2
   ring
 
