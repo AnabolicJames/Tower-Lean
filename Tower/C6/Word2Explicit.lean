@@ -58,7 +58,7 @@ theorem integral_g3w (ε : ℝ) :
 theorem abs_small1 {ε : ℝ} (hε : 0 < ε) :
     |∫ V in Ioc (0 : ℝ) ε, V ^ 2 * Fbt 3 V| ≤ Fbt 3 0 * (ε ^ 3 / 3) := by
   have hg : IntegrableOn (fun V : ℝ => Fbt 3 0 * V ^ 2) (Ioc 0 ε) :=
-    ((continuous_pow 2).integrableOn_Icc.mono_set Ioc_subset_Icc_self).const_mul _
+    (by fun_prop : Continuous (fun V : ℝ => Fbt 3 0 * V ^ 2)).integrableOn_Ioc
   rw [← Real.norm_eq_abs]
   refine (norm_integral_le_of_norm_le hg (ae_restrict_of_forall_mem measurableSet_Ioc (fun V hV => ?_))).trans
     (le_of_eq ?_)
@@ -80,10 +80,9 @@ theorem abs_small3 {ε : ℝ} (hε : 0 < ε) :
   obtain ⟨B, hB⟩ : ∃ B, B = |a5w (1 - ε) / 4 * ε⁻¹ ^ 4| := ⟨_, rfl⟩
   rw [← hA, ← hB]
   have hA0 : 0 ≤ A := by rw [hA]; have := Fbt_nonneg 3 (le_refl (0 : ℝ)); positivity
-  have hB0 : 0 ≤ B := abs_nonneg _
+  have hB0 : 0 ≤ B := by rw [hB]; exact abs_nonneg _
   have hg : IntegrableOn (fun V : ℝ => A / (2 * π) * V ^ 1 + B / (2 * π) * V ^ 5) (Ioc 0 ε) :=
-    (((continuous_pow 1).const_mul _).add ((continuous_pow 5).const_mul _)).integrableOn_Icc.mono_set
-      Ioc_subset_Icc_self
+    (by fun_prop : Continuous (fun V : ℝ => A / (2 * π) * V ^ 1 + B / (2 * π) * V ^ 5)).integrableOn_Ioc
   rw [← Real.norm_eq_abs]
   refine (norm_integral_le_of_norm_le hg (ae_restrict_of_forall_mem measurableSet_Ioc (fun V hV => ?_))).trans
     (le_of_eq ?_)
