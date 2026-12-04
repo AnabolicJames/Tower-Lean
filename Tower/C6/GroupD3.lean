@@ -1,5 +1,6 @@
 import Mathlib
 import Tower.C6.HardRI2
+import Tower.C6.RegShuffle
 
 /-!
 # Wave C6-L134: the D3 group of `f_L`
