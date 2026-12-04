@@ -45,8 +45,13 @@ theorem psiS_anchor_c0 :
   rw [MK_poly_5_6 (x := 2 / 3) (by norm_num) (by norm_num)]
   unfold ARegS ACS Ag0
   simp only [show (1 : ℝ) * (1 / 3 - 0) = 1 / 3 by norm_num, show (2 : ℝ) * (1 / 3 - 0) = 2 / 3 by norm_num]
-  linear_combination (((-86528 : ℝ) / 15) * (zr 5) / π ^ 1 + ((230912 : ℝ) / 5) * (zr 7) / π ^ 3) * k02
+  have hπ : π ≠ 0 := Real.pi_ne_zero
+  linear_combination (norm := skip) (((-86528 : ℝ) / 15) * (zr 5) / π ^ 1 + ((230912 : ℝ) / 5) * (zr 7) / π ^ 3) * k02
     + (((6777856 : ℝ) / 945) * (zr 7) / π ^ 1) * k04
+  first
+    | (field_simp; ring1)
+    | (field_simp; done)
+    | ring1
 
 /-- **`Ψ_H(1/3 - s) - ASing(s)/(8π²) → c₀`** as `s → 0⁺`. -/
 theorem psiH_anchor_lim :

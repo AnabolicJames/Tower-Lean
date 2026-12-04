@@ -164,7 +164,9 @@ def main():
     s += '  unfold ARegS ACS Ag0\n'
     s += '  simp only [show (1 : ℝ) * (1 / 3 - 0) = 1 / 3 by norm_num, show (2 : ℝ) * (1 / 3 - 0) = 2 / 3 by norm_num]\n'
     parts = ['(%s) * %s' % (lean_expr(m), name) for name, h, mode, v in H for name2, m in [(name, mu.get(name, 0))] if m != 0]
-    s += '  linear_combination %s\n\n' % '\n    + '.join(parts)
+    s += '  have hπ : π ≠ 0 := Real.pi_ne_zero\n'
+    s += '  linear_combination (norm := skip) %s\n' % '\n    + '.join(parts)
+    s += '  first\n    | (field_simp; ring1)\n    | (field_simp; done)\n    | ring1\n\n'
     s += '''/-- **`Ψ_H(1/3 - s) - ASing(s)/(8π²) → c₀`** as `s → 0⁺`. -/
 theorem psiH_anchor_lim :
     Tendsto (fun s => PsiH (1 / 3 - s) - ASing s / (8 * π ^ 2)) (𝓝[>] 0)
