@@ -248,6 +248,7 @@ import Tower.C6.SoftMellin
 import Tower.C6.HardPair
 import Tower.C6.HardCont
 import Tower.C6.RIoneEven
+import Tower.C6.RIoneJump
 
 /-!
 # Axiom audit
@@ -3108,3 +3109,19 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.rp_lE_sub
 #print axioms Tower.C6.hasCTzero_Vle
 #print axioms Tower.C6.RI1_lE_const
+#print axioms Tower.C6.lc_one_eq_zero
+#print axioms Tower.C6.lE_one_eq_zero
+#print axioms Tower.C6.lc_zero_eq_hT_one
+#print axioms Tower.C6.Fbt_two_zero
+#print axioms Tower.C6.integral_Sb_scale_two
+#print axioms Tower.C6.integrableOn_Sb_scale_two
+#print axioms Tower.C6.continuousOn_hT_Ici
+#print axioms Tower.C6.continuousOn_hTp_Ici
+#print axioms Tower.C6.continuousOn_tower_diff
+#print axioms Tower.C6.tower_diff_bound
+#print axioms Tower.C6.integrable_tower_dom
+#print axioms Tower.C6.integrableOn_tower_diff
+#print axioms Tower.C6.RI1_lE4_jump_formula
+#print axioms Tower.C6.tendsto_RI1_jump
+#print axioms Tower.C6.RI1_lE4_jump
+#print axioms Tower.C6.RI1_lE4_eq

@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L130).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L131).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -924,6 +924,7 @@ Wave C6-L127 (`Tower/C6/SoftMellin.lean`), design v4, U4: `M*` of odd and even l
 Wave C6-L128 (`Tower/C6/HardPair.lean`), design v4, U5a: `intA_add`, `intA_CXpow`, `isPPc_rp_letter` (the regularised primitive of a letter with explicit constants) and `isPPc_G`: for letter-like `g`, `h` with common constants and bounded coefficients, `rp(g · rp h)` is `IsPPc` with constants depending only on those bounds.
 Wave C6-L129 (`Tower/C6/HardCont.lean`), design v4, U5b: `MsAB_one_eq_czero` (`MsAB f A B 1 = czero f A B`), `tendsto_czero` (constant terms of families with uniform constants, pointwise convergence and converging coefficients of bounded degree converge), `continuous_lO_x`, `tendsto_eval_intA`/`tendsto_eval_intB`, and `tendsto_rp` (pointwise convergence of regularised primitives).
 Wave C6-L130 (`Tower/C6/RIoneEven.lean`): `RI₁` of an even letter does not depend on the point. For even `k ≥ 4` and `x, x₀ ∈ (0,1)`, `Vle = ∫_{x₀}^x lO_{k-1}(ξ, ·) dξ` satisfies `∂_y Vle = lE_k(x) - lE_k(x₀)` (heat equation, `hasDerivAt_Vle`), so `rp lE_k(x) - rp lE_k(x₀) = -Vle` (`rp_lE_sub`), `Vle` has no constant term at `0` (`hasCTzero_Vle`), and `RI1_lE_const`: `RI₁(lE_k(x)) = RI₁(lE_k(x₀))`.
+Wave C6-L131 (`Tower/C6/RIoneJump.lean`): the jump of `RI₁(lE₄)` at the cusp. With the σ-forms of `lE₄(1-ε)` and `lE₄(0)` under `y = 1/Z`, `RI1_lE4_jump_formula` writes `RI₁(lE₄(1-ε)) - RI₁(lE₄(0))` as a top integral, a Bernoulli polynomial, a tower integral and the Bose piece `F̃₂(ε)`; dominated convergence gives `tendsto_RI1_jump`, and with L130 `RI1_lE4_jump`: `RI₁(lE₄(x)) - RI₁(lE₄(0)) = -F̃₂(0) = -2ζ(3)/(2π)³` for `x ∈ (0,1)` (`RI1_lE4_eq`).
 `S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
