@@ -88,7 +88,7 @@ theorem hT_one_le_shift (k : ℕ) {u Y : ℝ} (hu : 0 < u) (hY : u ≤ Y) :
   have hn1 : (1 : ℝ) ≤ (p.2 : ℝ) + 1 := by have := Nat.cast_nonneg (α := ℝ) p.2; linarith
   have hP : 0 ≤ ((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1) - 1 := by nlinarith
   have hPY : 0 ≤ (((p.1 : ℝ) + 1) * ((p.2 : ℝ) + 1) - 1) * (Y - u) := mul_nonneg hP (by linarith)
-  rw [mul_assoc, ← Real.exp_add, ← Real.exp_add]
+  rw [mul_assoc (((p.2 : ℝ) + 1) ^ (k - 1)), ← Real.exp_add, ← Real.exp_add]
   refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
   nlinarith [mul_nonneg Real.pi_pos.le hPY]
 
