@@ -228,4 +228,5 @@ import Tower.C6.C3Ring
 import Tower.C6.C3Axis
 import Tower.C6.C3Integrand
 import Tower.C6.C3Mellin
+import Tower.C6.AnchorPsi1
 import Tower.Audit
