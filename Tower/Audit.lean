@@ -214,6 +214,7 @@ import Tower.C6.C3Letters
 import Tower.C6.C3Ring
 import Tower.C6.C3Axis
 import Tower.C6.C3Integrand
+import Tower.C6.C3Mellin
 
 /-!
 # Axiom audit
@@ -2663,3 +2664,34 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.J4
 #print axioms Tower.C6.J6
 #print axioms Tower.C6.psiS_integrand
+#print axioms Tower.C6.integrableOn_cmul
+#print axioms Tower.C6.integrableOn_add_cmul
+#print axioms Tower.C6.integral_cmul_Ioi
+#print axioms Tower.C6.integral_add_cmul
+#print axioms Tower.C6.zr_pos
+#print axioms Tower.C6.mellin_qc0_dil
+#print axioms Tower.C6.integrableOn_qc0_dil
+#print axioms Tower.C6.mellin_qaS
+#print axioms Tower.C6.integrableOn_qaS
+#print axioms Tower.C6.mellin_qaN
+#print axioms Tower.C6.integrableOn_qaN
+#print axioms Tower.C6.evA_f66
+#print axioms Tower.C6.integrableOn_f66
+#print axioms Tower.C6.mellin_f66
+#print axioms Tower.C6.psiS_sixth_integral
+#print axioms Tower.C6.melS_3_4_1
+#print axioms Tower.C6.melN_1_4_1
+#print axioms Tower.C6.melS_3_4_2
+#print axioms Tower.C6.melN_1_4_2
+#print axioms Tower.C6.melS_3_4_3
+#print axioms Tower.C6.melN_1_4_3
+#print axioms Tower.C6.melS_3_4_6
+#print axioms Tower.C6.melS_5_6_1
+#print axioms Tower.C6.melN_3_6_1
+#print axioms Tower.C6.melS_5_6_2
+#print axioms Tower.C6.melN_3_6_2
+#print axioms Tower.C6.melS_5_6_3
+#print axioms Tower.C6.melN_3_6_3
+#print axioms Tower.C6.melS_5_6_6
+#print axioms Tower.C6.psiS_sixth_eq
+#print axioms Tower.C6.psiH_sixth
