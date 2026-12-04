@@ -250,6 +250,7 @@ import Tower.C6.HardCont
 import Tower.C6.RIoneEven
 import Tower.C6.RIoneJump
 import Tower.C6.SoftFirst
+import Tower.C6.HardRI2
 
 /-!
 # Axiom audit
@@ -3144,3 +3145,13 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.natDegree_three_le
 #print axioms Tower.C6.abs_div_le_of_one_le
 #print axioms Tower.C6.soft_first_tendsto
+#print axioms Tower.C6.isPPc_gh
+#print axioms Tower.C6.Agh_eq
+#print axioms Tower.C6.Bgh_eq
+#print axioms Tower.C6.tendsto_coeff_one
+#print axioms Tower.C6.tendsto_coeff_two
+#print axioms Tower.C6.natDegree_two_le
+#print axioms Tower.C6.tendsto_czH
+#print axioms Tower.C6.tendsto_RI2_letters
+#print axioms Tower.C6.ev_abs_le_of_tendsto
+#print axioms Tower.C6.tendsto_RI2_pair
