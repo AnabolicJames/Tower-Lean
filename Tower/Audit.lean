@@ -241,6 +241,7 @@ import Tower.C6.Word2Zframe
 import Tower.C6.Word2Pieces
 import Tower.C6.Word2Explicit
 import Tower.C6.Word2Final
+import Tower.C6.UniformPP
 
 /-!
 # Axiom audit
@@ -3034,3 +3035,15 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.bernoulliFun_two_poly'
 #print axioms Tower.C6.word2_poly
 #print axioms Tower.C6.word2_limit
+#print axioms Tower.C6.IsPPc.isPP
+#print axioms Tower.C6.IsPP.exists_isPPc
+#print axioms Tower.C6.IsPPc.mono
+#print axioms Tower.C6.abs_top_le
+#print axioms Tower.C6.abs_bot_le
+#print axioms Tower.C6.IsPPc.rp
+#print axioms Tower.C6.tendsto_eval
+#print axioms Tower.C6.polZero_eq_sum
+#print axioms Tower.C6.polInf_eq_sum
+#print axioms Tower.C6.tendsto_polZero
+#print axioms Tower.C6.tendsto_polInf
+#print axioms Tower.C6.tendsto_MsAB
