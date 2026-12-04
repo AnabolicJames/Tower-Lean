@@ -88,24 +88,29 @@ theorem sum_abs_ite_le (v : ℝ) (p N : ℕ) :
   simp only [e, Finset.sum_ite_eq', Finset.mem_range]
   split_ifs <;> simp
 
-theorem sum_abs_coeff_three_le (a b c : ℝ) (m n N : ℕ) :
-    ∑ j ∈ Finset.range (N + 1), |(Polynomial.C a * Polynomial.X ^ m + Polynomial.C b * Polynomial.X ^ n
-      + Polynomial.C c).coeff j| ≤ |a| + |b| + |c| := by
-  calc ∑ j ∈ Finset.range (N + 1), |(Polynomial.C a * Polynomial.X ^ m + Polynomial.C b * Polynomial.X ^ n
-        + Polynomial.C c).coeff j|
-      ≤ ∑ j ∈ Finset.range (N + 1), (|(if j = m then a else 0)| + |(if j = n then b else 0)|
-          + |(if j = 0 then c else 0)|) := by
-        refine Finset.sum_le_sum (fun j _ => ?_)
-        simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_C]
-        exact (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)
-    _ ≤ |a| + |b| + |c| := by
-        rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
-        exact add_le_add (add_le_add (sum_abs_ite_le a m N) (sum_abs_ite_le b n N)) (sum_abs_ite_le c 0 N)
-
 theorem sum_abs_coeff_one_le (a : ℝ) (m N : ℕ) :
     ∑ j ∈ Finset.range (N + 1), |(Polynomial.C a * Polynomial.X ^ m).coeff j| ≤ |a| := by
   simp only [Polynomial.coeff_C_mul_X_pow]
   exact sum_abs_ite_le a m N
+
+theorem sum_abs_coeff_three_le (a b c : ℝ) (m n N : ℕ) :
+    ∑ j ∈ Finset.range (N + 1), |(Polynomial.C a * Polynomial.X ^ m + Polynomial.C b * Polynomial.X ^ n
+      + Polynomial.C c).coeff j| ≤ |a| + |b| + |c| := by
+  have h1 := sum_abs_coeff_one_le a m N
+  have h2 := sum_abs_coeff_one_le b n N
+  have h3 : ∑ j ∈ Finset.range (N + 1), |(Polynomial.C c).coeff j| ≤ |c| := by
+    have e : (Polynomial.C c : Polynomial ℝ) = Polynomial.C c * Polynomial.X ^ 0 := by rw [pow_zero, mul_one]
+    rw [e]
+    exact sum_abs_coeff_one_le c 0 N
+  have hle : ∀ j ∈ Finset.range (N + 1), |(Polynomial.C a * Polynomial.X ^ m + Polynomial.C b * Polynomial.X ^ n
+      + Polynomial.C c).coeff j| ≤ |(Polynomial.C a * Polynomial.X ^ m).coeff j|
+        + |(Polynomial.C b * Polynomial.X ^ n).coeff j| + |(Polynomial.C c).coeff j| := by
+    intro j _
+    rw [Polynomial.coeff_add, Polynomial.coeff_add]
+    exact (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)
+  refine (Finset.sum_le_sum hle).trans ?_
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+  linarith
 
 theorem natDegree_three_le (a b c : ℝ) {m n N : ℕ} (hmN : m ≤ N) (hnN : n ≤ N) :
     (Polynomial.C a * Polynomial.X ^ m + Polynomial.C b * Polynomial.X ^ n + Polynomial.C c).natDegree ≤ N := by
