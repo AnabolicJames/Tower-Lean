@@ -239,6 +239,7 @@ import Tower.C6.Word2T1
 import Tower.C6.Word2Mstar
 import Tower.C6.Word2Zframe
 import Tower.C6.Word2Pieces
+import Tower.C6.Word2Explicit
 
 /-!
 # Axiom audit
@@ -3013,3 +3014,12 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.tendsto_P2
 #print axioms Tower.C6.tendsto_P3b
 #print axioms Tower.C6.tendsto_P4
+#print axioms Tower.C6.integrableOn_g3w
+#print axioms Tower.C6.integral_g3w
+#print axioms Tower.C6.abs_small1
+#print axioms Tower.C6.abs_small3
+#print axioms Tower.C6.integral_q1
+#print axioms Tower.C6.integrableOn_q1
+#print axioms Tower.C6.integral_q3
+#print axioms Tower.C6.integrableOn_q3
+#print axioms Tower.C6.integral_Ioi_eps
