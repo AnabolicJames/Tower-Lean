@@ -229,6 +229,7 @@ import Tower.C6.AnchorPsiC0
 import Tower.C6.RegShuffle
 import Tower.C6.RegT1three
 import Tower.C6.SoftDual
+import Tower.C6.RIoneLetter
 
 /-!
 # Axiom audit
@@ -2892,3 +2893,12 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.hT_one_sub_le
 #print axioms Tower.C6.tendsto_hTp
 #print axioms Tower.C6.tendsto_hT_one_sub
+#print axioms Tower.C6.mnS_anti
+#print axioms Tower.C6.continuous_dC
+#print axioms Tower.C6.continuous_lE_x
+#print axioms Tower.C6.hT_half_le
+#print axioms Tower.C6.lE_rem_le
+#print axioms Tower.C6.hasDerivAt_Vlo
+#print axioms Tower.C6.continuous_bernoulliFun'
+#print axioms Tower.C6.rp_lO_eq
+#print axioms Tower.C6.RI1_lO
