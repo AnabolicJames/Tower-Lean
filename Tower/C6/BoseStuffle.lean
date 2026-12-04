@@ -21,10 +21,7 @@ open Real Filter Topology Set MeasureTheory
 
 theorem measurable_Sb : Measurable Sb := by
   unfold Sb
-  first
-    | fun_prop
-    | measurability
-    | exact measurable_const.div ((Real.continuous_exp.measurable.comp (measurable_const.mul measurable_id)).sub_const 1)
+  fun_prop
 
 theorem Sb_add_le {u v : ℝ} (hu : 0 < u) (hv : 0 ≤ v) : Sb (v + u) ≤ Sb u * Real.exp (-(2 * π * v)) := by
   unfold Sb
@@ -62,9 +59,11 @@ theorem Sb_mul {u v : ℝ} (hu : 0 < u) (hv : 0 < v) : Sb u * Sb v = Sb (v + u) 
   have hx : x - 1 ≠ 0 := (by linarith : (0 : ℝ) < x - 1).ne'
   have hy : y - 1 ≠ 0 := (by linarith : (0 : ℝ) < y - 1).ne'
   have hyx : y * x - 1 ≠ 0 := (by nlinarith : (0 : ℝ) < y * x - 1).ne'
-  first
-    | (field_simp; ring)
-    | field_simp
+  have hA : (x - 1) * (1 / (x - 1)) = 1 := mul_one_div_cancel hx
+  have hB : (y - 1) * (1 / (y - 1)) = 1 := mul_one_div_cancel hy
+  have hsum : 1 + 1 / (x - 1) + 1 / (y - 1) = (y * x - 1) * (1 / (x - 1) * (1 / (y - 1))) := by
+    linear_combination (-((y - 1) * (1 / (y - 1)) + 1 / (y - 1))) * hA + (-(1 + 1 / (x - 1))) * hB
+  rw [hsum, ← mul_assoc (1 / (y * x - 1)), one_div_mul_cancel hyx, one_mul]
 
 /-- `G_b(u) = ∫₀^∞ v^b S(v+u) dv`. -/
 noncomputable def Gb (b : ℕ) (u : ℝ) : ℝ := ∫ v in Ioi (0 : ℝ), v ^ b * Sb (v + u)
