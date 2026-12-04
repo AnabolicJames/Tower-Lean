@@ -103,7 +103,7 @@ theorem integrableOn_top_shift {X : ℝ → ℝ} {AX AP : Polynomial ℝ} {N : �
     (hN : AP.natDegree ≤ N) (w : ℤ) : IntegrableOn (fun y => X y * AP.eval y⁻¹ * y ^ (w - 1)) (Ioi 1) := by
   have h := integrable_finsetSum (Finset.range (N + 1)) (fun j (_ : j ∈ Finset.range (N + 1)) =>
     ((hX.integrableOn_top (w - j)).const_mul (AP.coeff j) :
-      IntegrableOn (fun y => AP.coeff j * ((X y - Polynomial.eval y 0) * y ^ (w - (j : ℤ) - 1))) (Ioi 1)))
+      Integrable (fun y => AP.coeff j * ((X y - Polynomial.eval y 0) * y ^ (w - (j : ℤ) - 1))) (volume.restrict (Ioi 1))))
   refine h.congr (ae_restrict_of_forall_mem measurableSet_Ioi (fun y hy => ?_))
   have hy0 : y ≠ 0 := (lt_trans zero_lt_one hy).ne'
   simp only [Polynomial.eval_zero, sub_zero]
@@ -114,7 +114,7 @@ theorem integrableOn_bot_shift {X : ℝ → ℝ} {AX AP : Polynomial ℝ} {N : �
     IntegrableOn (fun y => (X y - AX.eval y⁻¹) * AP.eval y⁻¹ * y ^ (w - 1)) (Ioc 0 1) := by
   have h := integrable_finsetSum (Finset.range (N + 1)) (fun j (_ : j ∈ Finset.range (N + 1)) =>
     ((hX.integrableOn_bot (w - j)).const_mul (AP.coeff j) :
-      IntegrableOn (fun y => AP.coeff j * ((X y - AX.eval y⁻¹) * y ^ (w - (j : ℤ) - 1))) (Ioc 0 1)))
+      Integrable (fun y => AP.coeff j * ((X y - AX.eval y⁻¹) * y ^ (w - (j : ℤ) - 1))) (volume.restrict (Ioc 0 1))))
   refine h.congr (ae_restrict_of_forall_mem measurableSet_Ioc (fun y hy => ?_))
   have hy0 : y ≠ 0 := hy.1.ne'
   beta_reduce
@@ -178,8 +178,7 @@ theorem single_soft_tendsto {X P : ℝ → ℝ → ℝ} {AX AP BP : ℝ → Poly
     Tendsto (fun s => Mstar (fun y => X s y * P s y) w
       - ∑ j ∈ Finset.range (N + 1), (AP s).coeff j * Mstar (X s) (w - j)) l (𝓝 0) := by
   obtain ⟨M, hM⟩ : ∃ M : ℕ, w - 1 ≤ (M : ℤ) := ⟨(w - 1).toNat, by first | exact Int.self_le_toNat _ | omega⟩
-  obtain ⟨M', hM'⟩ : ∃ M : ℕ, (k : ℤ) + 1 - w ≤ (M : ℤ) :=
-    ⟨((k : ℤ) + 1 - w).toNat, by first | exact Int.self_le_toNat _ | omega⟩
+  obtain ⟨M', hM'⟩ : ∃ M : ℕ, M = k + (1 - w).toNat := ⟨_, rfl⟩
   -- the top half
   have htop : Tendsto (fun s => ∫ y in Ioi 1, X s y * (P s y - (AP s).eval y⁻¹) * y ^ (w - 1)) l (𝓝 0) := by
     have hmeas : ∀ᶠ s in l, AEStronglyMeasurable (fun y => X s y * (P s y - (AP s).eval y⁻¹) * y ^ (w - 1)) (volume.restrict (Ioi (1 : ℝ))) := by
@@ -271,8 +270,7 @@ theorem single_soft_tendsto {X P : ℝ → ℝ → ℝ} {AX AP BP : ℝ → Poly
         rw [e, ← zpow_natCast]
         exact zpow_le_zpow_right₀ hu (by first | exact Int.self_le_toNat _ | omega)
       have hcomb : y⁻¹ ^ k * y⁻¹ ^ (1 - w).toNat ≤ y⁻¹ ^ M' := by
-        rw [← pow_add]
-        exact pow_le_pow_right₀ hu (by omega)
+        rw [← pow_add, hM']
       have hkey : Real.exp (-(κ / y)) = Real.exp (-(κ * y⁻¹)) := by rw [div_eq_mul_inv]
       have hpe := pow_mul_exp_neg_le M' hκ hu0
       have hexp : Real.exp (-(κ / 2 * y⁻¹)) ≤ 1 := Real.exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))
