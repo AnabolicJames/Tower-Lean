@@ -42,9 +42,20 @@ theorem G35_eq {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1 / 3) :
 theorem sum_coeff_two (a c : ℝ) {m N : ℕ} (hmN : m ≤ N) (F : ℕ → ℝ) :
     ∑ j ∈ Finset.range (N + 1), (Polynomial.C a * Polynomial.X ^ m + Polynomial.C c).coeff j * F j
       = a * F m + c * F 0 := by
-  simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_C, add_mul, ite_mul, zero_mul,
-    Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq, Finset.mem_range]
-  simp [show m < N + 1 by omega]
+  simp only [Polynomial.coeff_add, add_mul, Finset.sum_add_distrib]
+  congr 1
+  · rw [Finset.sum_eq_single m]
+    · rw [Polynomial.coeff_C_mul_X_pow, if_pos rfl]
+    · intro j _ hj
+      rw [Polynomial.coeff_C_mul_X_pow, if_neg hj, zero_mul]
+    · intro hm
+      exact absurd (Finset.mem_range.mpr (by omega)) hm
+  · rw [Finset.sum_eq_single 0]
+    · rw [Polynomial.coeff_C_zero]
+    · intro j _ hj
+      rw [Polynomial.coeff_C_ne_zero hj, zero_mul]
+    · intro h0
+      exact absurd (Finset.mem_range.mpr (by omega)) h0
 
 theorem sum_abs_coeff_two_le (a c : ℝ) (m N : ℕ) :
     ∑ j ∈ Finset.range (N + 1), |(Polynomial.C a * Polynomial.X ^ m + Polynomial.C c).coeff j| ≤ |a| + |c| := by
@@ -133,6 +144,8 @@ theorem tendsto_G35 : Tendsto (fun s => G35 (1 / 3 - s) - E35 s) (𝓝[>] 0) (�
       filter_upwards [ev_abs_le_of_tendsto Fec, ev_abs_le_of_tendsto hcz] with s h1 h2
       refine (sum_abs_coeff_two_le _ _ _ _).trans ?_
       have h1' : |aE2 (1 / 3 - s)| ≤ |aE2 (1 / 3)| + 1 := h1
+      have h2' : |czH (lE 2 (1 / 3 - s)) (aE2 (1 / 3 - s)) ((bernoulli 2 : ℝ) / ((2 : ℕ) : ℝ)) 2|
+          ≤ |czH (lE 2 (1 / 3)) (aE2 (1 / 3)) ((bernoulli 2 : ℝ) / ((2 : ℕ) : ℝ)) 2| + 1 := h2
       have e : |aE2 (1 / 3 - s) / (((2 : ℕ) : ℝ) - 1)| = |aE2 (1 / 3 - s)| := by norm_num
       rw [e, hCA]
       linarith)
