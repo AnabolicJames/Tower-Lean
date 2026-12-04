@@ -265,4 +265,5 @@ import Tower.C6.RIoneJump
 import Tower.C6.SoftFirst
 import Tower.C6.HardRI2
 import Tower.C6.GroupD3
+import Tower.C6.GroupD4
 import Tower.Audit
