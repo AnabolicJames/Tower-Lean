@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L119).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L120).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -913,6 +913,7 @@ Wave C6-L116 (`Tower/C6/BoseWeight7.lean`), step 8: `G_b(u) = Σ_j C(b,j)(-u)^{b
 Wave C6-L117 (`Tower/C6/Word2Split.lean`), step 9: word 2 `= 73728 RI₃(lE₂@t, lO₃@3t, lO₅@3t)`, part 1: uniform letter bounds `|lO_k(x,y)| ≤ 2hT_k(1,y)`, `|rp(lO_k x)(y)| ≤ hT_k(1,y)/π`, `lO_k(1-3s,y) → 0`; `RI3_eq_T1_zero` and `word2_split`: `RI₃ = ∫(f - c y^{-2}) rp(g rp h) - c M*(g rp h, 0)`.
 Wave C6-L118 (`Tower/C6/Word2T1.lean`), step 10: word 2, part 2: the soft-pair primitive `G_x = rp(lO₃(x) rp lO₅(x))` satisfies `|G_x(y)| ≤ hT₃hT₅/(2π²)` uniformly and `G_{1-3s}(y) → 0`; with the uniform bounds of `lE₂(1/3-s)`, dominated convergence gives `tendsto_T1w2`: the `T₁` term of word 2 tends to `0`.
 Wave C6-L119 (`Tower/C6/Word2Mstar.lean`), step 11: word 2, part 3: `Mstar_w2`: `M*(lO₃·rp lO₅, 0) = ∫₁^∞ F/y + ∫₁^∞ (F(1/Z) - a₃Z³(a₅Z⁴/4 + c₅))/Z dZ + a₃(-a₅/28 - c₅/3)` (`MsAB` at `w = 0`, `y = 1/Z`); `cz5_eq`: `c₅ = (1/2 - x)B₄/4`; `tendsto_top_w2`: the top part tends to `0`.
+Wave C6-L120 (`Tower/C6/Word2Zframe.lean`), step 12: word 2, part 4: the `Z`-frame: `lO₃(1-ε)(1/Z) = a₃Z³ - Z³(ε²S(εZ) + H₃)`, `lO₅(1-ε)(1/Z) = a₅Z⁵ + Z⁵(ε⁴S(εZ) + H₅)`, `rp(lO₅)(1/Z) = c₅ + a₅Z⁴/4 - F̃₃(εZ) - K_Y`; `w2_integrand`: the `Z`-integrand is `-a₃Z²(F̃₃ + K_Y) - Z²(ε²S + H₃)(c₅ + a₅Z⁴/4 - F̃₃ - K_Y)`.
 `S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
