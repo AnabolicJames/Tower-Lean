@@ -3469,5 +3469,5 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.RI3_D4f_r
 #print axioms Tower.C6.fL_decomp
 #print axioms Tower.C6.FH_eq
-#print axioms Tower.C6.abs_eval_CX_inv_le
+#print axioms Tower.C6.abs_eval_CX_inv_le_of
 #print axioms Tower.C6.tendsto_FH

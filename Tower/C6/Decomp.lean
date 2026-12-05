@@ -97,7 +97,7 @@ theorem FH_eq {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1 / 3) : FH t = 55296 * RI3 (lE
     RI3_add_right hS hh hg (hh.const_mul (-1)), RI3_const_mul_right hS hh hh (-1)]
   ring
 
-theorem abs_eval_CX_inv_le {a C : ℝ} {k N : ℕ} (hkN : k ≤ N) (ha : |a| ≤ C) {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) :
+theorem abs_eval_CX_inv_le_of {a C : ℝ} {k N : ℕ} (hkN : k ≤ N) (ha : |a| ≤ C) {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) :
     |(Polynomial.C a * Polynomial.X ^ k).eval y⁻¹| ≤ C * y⁻¹ ^ N := by
   simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
   have h1 : 1 ≤ y⁻¹ := (one_le_inv₀ hy0).mpr hy1
@@ -107,7 +107,7 @@ theorem abs_eval_CX_inv_le {a C : ℝ} {k N : ℕ} (hkN : k ≤ N) (ha : |a| ≤
   have hC : 0 ≤ C := le_trans (abs_nonneg a) ha
   exact mul_le_mul ha h2 (by positivity) hC
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 4000000 in
 /-- **The hard-only remainder vanishes at the cusp**: `FH(1/3 - s) → 0`. -/
 theorem tendsto_FH : Tendsto (fun s => FH (1 / 3 - s)) (𝓝[>] 0) (𝓝 0) := by
   have hpi := Real.pi_pos
@@ -255,8 +255,8 @@ theorem tendsto_FH : Tendsto (fun s => FH (1 / 3 - s)) (𝓝[>] 0) (𝓝 0) := b
       (min (π * (1 / 6) / 2) (min (π * (1 / 6) / 2) (π * (1 / 6) / 2) / 2) / 2) := by
     filter_upwards [X2c, hPc, hXb, hPb] with s hXs hPs hxb hpb
     refine IsPPc.mul (N := 6) hXs hPs zero_le_two
-      (fun y hy0 hy1 => abs_eval_CX_inv_le (by norm_num) hxb hy0 hy1)
-      (fun y hy0 hy1 => abs_eval_CX_inv_le (by norm_num) hpb hy0 hy1)
+      (fun y hy0 hy1 => abs_eval_CX_inv_le_of (by norm_num) hxb hy0 hy1)
+      (fun y hy0 hy1 => abs_eval_CX_inv_le_of (by norm_num) hpb hy0 hy1)
       (fun y hy => ?_) (fun y hy => ?_)
     · rw [Polynomial.eval_C]
       have : (1 : ℝ) ≤ y ^ 6 := one_le_pow₀ hy
