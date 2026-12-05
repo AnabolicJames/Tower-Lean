@@ -20,15 +20,16 @@ open Real Filter Topology Set MeasureTheory
 /-! ### The square of a primitive -/
 
 theorem tendsto_rp_atTop {Y : ℝ → ℝ} {A : Polynomial ℝ} (hY : IsPP Y A 0) : Tendsto (rp Y) atTop (𝓝 0) := by
+  have hY' := hY
   obtain ⟨hc, K, κ, hK, hκ, -, h1⟩ := hY
   have h1' : ∀ y, 1 ≤ y → |Y y| ≤ K * Real.exp (-(κ * y)) := by
     intro y hy
     have h := h1 y hy
     simpa using h
-  have hY' : IsPP Y A 0 := ⟨hc, K, κ, hK, hκ, by assumption, h1⟩
   have hg : Tendsto (fun y => K / κ * Real.exp (-(κ * y))) atTop (𝓝 0) := by
-    have h := (Real.tendsto_exp_atBot.comp ((tendsto_id.const_mul_atTop hκ).neg_atTop)).const_mul (K / κ)
-    simpa using h
+    have h := (Real.tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_id.const_mul_atTop hκ)).const_mul (K / κ)
+    rw [mul_zero] at h
+    exact h
   refine squeeze_zero_norm' ?_ hg
   filter_upwards [eventually_ge_atTop 1] with y hy
   rw [Real.norm_eq_abs]
@@ -174,8 +175,7 @@ theorem integral_Fbt2_sq : ∫ V in Ioi (0 : ℝ), Fbt 2 V ^ 2 = 2 * Jb 3 2 := b
     intro V hV
     have h := (hasDerivAt_id V).mul ((hasDerivAt_Fbt 2 (by norm_num) hV).pow 2)
     convert h using 1
-    simp only [id, Nat.cast_ofNat]
-    ring
+    first | ring | (norm_num; ring) | norm_num | (simp; ring)
   have hc : ContinuousWithinAt (fun V => V * Fbt 2 V ^ 2) (Ici 0) 0 :=
     continuousWithinAt_id.mul ((continuousWithinAt_Fbt 2 (by norm_num)).pow 2)
   have hl : Tendsto (fun V => V * Fbt 2 V ^ 2) atTop (𝓝 0) := by
@@ -239,7 +239,7 @@ theorem tendsto_avg_Fbt2 :
     Tendsto (fun ε : ℝ => ε⁻¹ * ∫ V in Ioc (0 : ℝ) ε, Fbt 2 V) (𝓝[>] 0) (𝓝 (Fbt 2 0)) := by
   have hpi := Real.pi_pos
   refine tendsto_avg_of_bound (K := 1 / (4 * π)) (by positivity) (fun ε _ => ?_) (fun V hV => ?_)
-  · have h := (integrableOn_pow_mul_Fbt 0 2 (by norm_num)).mono_set (Ioc_subset_Ioi_self (b := ε))
+  · have h := (integrableOn_pow_mul_Fbt 0 2 (by norm_num)).mono_set (Ioc_subset_Ioi_self : Ioc (0 : ℝ) ε ⊆ Ioi 0)
     refine h.congr_fun (fun V _ => ?_) measurableSet_Ioc
     simp
   · have h1 := Gb2_le hV
@@ -439,7 +439,7 @@ theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ �
       (ρ * HX ε u * (P + KR ε u) ^ 2)
     have := abs_add_le (ρ * α ε * (2 * P * KR ε u + KR ε u ^ 2)) (ρ * s * ε * Sb (ε * u) * (2 * P * KR ε u + KR ε u ^ 2))
     rw [hKr]
-    nlinarith
+    linarith
   have hKint : IntegrableOn (fun u : ℝ => Kr * (u ^ 6 * Real.exp (-(c * u)))) (Ioi 1) :=
     ((integrableOn_pow_mul_exp_neg hc 6).mono_set (Ioi_subset_Ioi zero_le_one)).const_mul Kr
   have hcont : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ContinuousOn (Rz ε) (Ioi 1) := by
@@ -809,7 +809,7 @@ theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ �
       - polZero (Atri ρ (α ε) (cz ε) (β ε)) 1
       = (∫ y in Ioi (1 : ℝ), X ε y * R ε y ^ 2 * y ^ ((1 : ℤ) - 1))
         + ((∫ u in Ioi (1 : ℝ), E1 ε u + E2 ε u + E3 ε u) - ETri ρ s τ (α ε) (cz ε) (β ε) ε)
-        + ∫ u in Ioi (1 : ℝ), Rz ε u := by
+        + (∫ u in Ioi (1 : ℝ), Rz ε u) := by
     filter_upwards [hPP, hRint, hEint] with ε hpp hri hei
     rw [hpp.Mstar_eq]
     unfold MsAB
