@@ -60,7 +60,9 @@ theorem perU1_stuffle (b : ℕ) {u : ℝ} (hu : 0 < u) :
     _ = (∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (Sb u) * ENNReal.ofReal (t ^ b * Sb (t + u)))
           + (∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (t ^ b * Sb (t + u)))
           + ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (t ^ b * (Sb t * Sb (t + u))) := by
-        rw [lintegral_add_left (m1.add m2), lintegral_add_left m1]
+        have m12 : Measurable fun t : ℝ => ENNReal.ofReal (Sb u) * ENNReal.ofReal (t ^ b * Sb (t + u))
+            + ENNReal.ofReal (t ^ b * Sb (t + u)) := by fun_prop
+        rw [lintegral_add_left m12, lintegral_add_left m1]
     _ = ENNReal.ofReal (Sb u) * B1Phi b u + B1Phi b u + B1Psi b u := by
         rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
         rfl
@@ -285,7 +287,8 @@ theorem Gb2_sq_eq {V : ℝ} (hV : 0 ≤ V) : Gb2 V ^ 2 = 2 * ∫ u in (0 : ℝ).
   have hG0 : Gb2 0 = 0 := by
     unfold Gb2
     ring
-  rw [intervalIntegral.integral_const_mul, hG0] at h
+  rw [intervalIntegral.integral_const_mul] at h
+  simp only [Pi.pow_apply, hG0] at h
   rw [h]
   ring
 
