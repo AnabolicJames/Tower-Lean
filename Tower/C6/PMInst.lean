@@ -117,6 +117,7 @@ noncomputable def PMlead (ρX sX ρY sY αX αY cz ε : ℝ) (a p q r : ℕ) : �
   Lpair ρX sX (-(ρY * sY)) αX cz (ρY * αY / ((q : ℝ) + 1)) ε a p q
     + polZero (Apair ρX αX cz (ρY * αY / ((q : ℝ) + 1)) a q) (1 - (r : ℤ))
 
+set_option maxHeartbeats 1000000 in
 /-- **`pm_tendsto` with convergent data.** -/
 theorem pm_tendsto_lim {X Y HX HY : ℝ → ℝ → ℝ} {αX αY μ cz : ℝ → ℝ} {BX : ℝ → Polynomial ℝ} {a q r p : ℕ}
     {ρX sX ρY sY CX CY c α0 cz0 β0 μ0 : ℝ}
@@ -304,6 +305,7 @@ theorem czD4 {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
   rw [← RI1_eq hpp c0 c1, RI1_D4f (by linarith) (by linarith)]
 
 /-! ### The six pair Mellins -/
+set_option maxHeartbeats 1000000 in
 /-- **PM(D3, D3, -2)**. -/
 theorem pm_D3D3 : Tendsto (fun ε => 1 * (Mstar (fun y => lO 3 (1 - ε) y * rp (lO 3 (1 - ε)) y) (1 - ((3 : ℕ) : ℤ))
     - PMlead 1 (-1) 1 (-1) (aO3 (1 - ε)) (aO3 (1 - ε)) ((ε - 1 / 2) / 12) ε 3 4 1 3)) (𝓝[>] 0) (𝓝 0) := by
@@ -407,6 +409,7 @@ theorem pm_D3D3 : Tendsto (fun ε => 1 * (Mstar (fun y => lO 3 (1 - ε) y * rp (
   beta_reduce
   ring
 
+set_option maxHeartbeats 1000000 in
 /-- **PM(D4, D4, 0)**. -/
 theorem pm_D4D4 : Tendsto (fun ε => 1 * (Mstar (fun y => D4f (1 - ε) y * rp (D4f (1 - ε)) y) (1 - ((1 : ℕ) : ℤ))
     - PMlead 1 (-1) 1 (-1) (aE4 (1 - ε) - (-1 / 120)) (aE4 (1 - ε) - (-1 / 120)) (-Fbt 2 0) ε 4 3 2 1)) (𝓝[>] 0) (𝓝 0) := by
@@ -510,6 +513,7 @@ theorem pm_D4D4 : Tendsto (fun ε => 1 * (Mstar (fun y => D4f (1 - ε) y * rp (D
   beta_reduce
   ring
 
+set_option maxHeartbeats 1000000 in
 /-- **PM(D3, D4, -1)**. -/
 theorem pm_D3D4 : Tendsto (fun ε => 1 * (Mstar (fun y => lO 3 (1 - ε) y * rp (D4f (1 - ε)) y) (1 - ((2 : ℕ) : ℤ))
     - PMlead 1 (-1) 1 (-1) (aO3 (1 - ε)) (aE4 (1 - ε) - (-1 / 120)) (-Fbt 2 0) ε 3 3 2 2)) (𝓝[>] 0) (𝓝 0) := by
@@ -613,6 +617,7 @@ theorem pm_D3D4 : Tendsto (fun ε => 1 * (Mstar (fun y => lO 3 (1 - ε) y * rp (
   beta_reduce
   ring
 
+set_option maxHeartbeats 1000000 in
 /-- **PM(D4, D3, -1)**. -/
 theorem pm_D4D3 : Tendsto (fun ε => 1 * (Mstar (fun y => D4f (1 - ε) y * rp (lO 3 (1 - ε)) y) (1 - ((2 : ℕ) : ℤ))
     - PMlead 1 (-1) 1 (-1) (aE4 (1 - ε) - (-1 / 120)) (aO3 (1 - ε)) ((ε - 1 / 2) / 12) ε 4 4 1 2)) (𝓝[>] 0) (𝓝 0) := by
@@ -716,6 +721,7 @@ theorem pm_D4D3 : Tendsto (fun ε => 1 * (Mstar (fun y => D4f (1 - ε) y * rp (l
   beta_reduce
   ring
 
+set_option maxHeartbeats 1000000 in
 /-- **PM(S2, D3, -3)**. -/
 theorem pm_S2D3 : Tendsto (fun ε => ε * (Mstar (fun y => lE 2 (1 - ε) y * rp (lO 3 (1 - ε)) y) (1 - ((4 : ℕ) : ℤ))
     - PMlead (-1) (-1) 1 (-1) (bernoulliFun 2 (1 - ε) / 2) (aO3 (1 - ε)) ((ε - 1 / 2) / 12) ε 2 4 1 4)) (𝓝[>] 0) (𝓝 0) := by
@@ -831,6 +837,7 @@ theorem pm_S2D3 : Tendsto (fun ε => ε * (Mstar (fun y => lE 2 (1 - ε) y * rp 
   beta_reduce
   ring
 
+set_option maxHeartbeats 1000000 in
 /-- **PM(S2, D4, -2)**. -/
 theorem pm_S2D4 : Tendsto (fun ε => ε * (Mstar (fun y => lE 2 (1 - ε) y * rp (D4f (1 - ε)) y) (1 - ((3 : ℕ) : ℤ))
     - PMlead (-1) (-1) 1 (-1) (bernoulliFun 2 (1 - ε) / 2) (aE4 (1 - ε) - (-1 / 120)) (-Fbt 2 0) ε 2 3 2 3)) (𝓝[>] 0) (𝓝 0) := by
