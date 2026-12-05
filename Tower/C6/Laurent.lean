@@ -94,6 +94,8 @@ theorem ED3_eq {s : ℝ} (hs : s ≠ 0) :
   unfold ED3 a1D3 LeadD3 aO3 aE4
   simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
   push_cast
+  try simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
+  try push_cast
   field_simp
   ring
 
@@ -115,6 +117,8 @@ theorem ED4_eq {s : ℝ} (hs : s ≠ 0) :
   unfold ED4 a1D4 LeadD4 aE2 aE4
   simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
   push_cast
+  try simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
+  try push_cast
   field_simp
   ring
 
@@ -137,6 +141,8 @@ theorem ES2_eq {s : ℝ} (hs : s ≠ 0) :
   unfold ES2 a1S2 LeadS2 aE4
   simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
   push_cast
+  try simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
+  try push_cast
   field_simp
   ring
 
@@ -156,6 +162,8 @@ theorem E35_eq {s : ℝ} (hs : s ≠ 0) :
   unfold E35 C5 aE2
   simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
   push_cast
+  try simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
+  try push_cast
   field_simp
   ring
 
@@ -186,6 +194,8 @@ theorem EDD_eq {s : ℝ} (hs : s ≠ 0) :
   unfold Lpair
   simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
   push_cast
+  try simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
+  try push_cast
   field_simp
   ring
 
@@ -217,6 +227,8 @@ theorem ESD_eq {s : ℝ} (hs : s ≠ 0) :
   unfold Lpair
   simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
   push_cast
+  try simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
+  try push_cast
   field_simp
   ring
 
@@ -246,6 +258,8 @@ theorem ETR_eq {s : ℝ} (hs : s ≠ 0) :
   rw [Tb_eq]
   simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
   push_cast
+  try simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
+  try push_cast
   field_simp
   ring
 
@@ -278,6 +292,8 @@ theorem E33_eq {s : ℝ} (hs : s ≠ 0) :
   unfold Lpair
   simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
   push_cast
+  try simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
+  try push_cast
   field_simp
   ring
 
@@ -309,6 +325,8 @@ theorem E34_eq {s : ℝ} (hs : s ≠ 0) :
   unfold Lpair
   simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
   push_cast
+  try simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
+  try push_cast
   field_simp
   ring
 
@@ -341,6 +359,8 @@ theorem EDS_eq {s : ℝ} (hs : s ≠ 0) :
   unfold Lpair
   simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
   push_cast
+  try simp only [Jb_three_two, Jb_four_one, bernoulliFun_two_poly', bernoulliFun_three_poly, bernoulliFun_four_poly, bernoulliFun_five_poly, Fbt_zero 2 (by norm_num), Fbt_zero 3 (by norm_num), Fbt_zero 4 (by norm_num), Fbt_zero 6 (by norm_num), zr_two, zr_four, zr_six, bernoulli_two, f2, f3, f4, f6, zpow_neg, zpow_natCast, zpow_ofNat]
+  try push_cast
   field_simp
   ring
 
