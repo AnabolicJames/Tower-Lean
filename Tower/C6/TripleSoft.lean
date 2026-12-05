@@ -547,7 +547,7 @@ theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ �
               mul_le_mul (mul_le_mul_of_nonneg_left hεS (by positivity)) hQ (abs_nonneg _) (by positivity)
           _ = _ := by ring
       have t3 : |ρ * HX ε u * (P + KR ε u) ^ 2| ≤ |ρ| * C * (P + KR ε u) ^ 2 := by
-        rw [abs_mul, abs_mul, abs_of_nonneg (sq_nonneg _)]
+        rw [abs_mul, abs_mul, abs_of_nonneg (sq_nonneg (P + KR ε u))]
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hH1 (abs_nonneg _)) (sq_nonneg _)
       have := abs_add_le (ρ * α ε * (2 * P * KR ε u + KR ε u ^ 2) + ρ * s * ε * Sb (ε * u) * (2 * P * KR ε u + KR ε u ^ 2))
         (ρ * HX ε u * (P + KR ε u) ^ 2)
@@ -637,18 +637,20 @@ theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ �
     have j5' : IntegrableOn (fun u : ℝ => 2 * β ε * τ * (u ^ (2 + 1) * (Sb (ε * u) * Gb2 (ε * u)))) (Ioi 1) :=
       j5.const_mul _
     have j6' : IntegrableOn (fun u : ℝ => τ ^ 2 * (u ^ 0 * (Sb (ε * u) * Gb2 (ε * u) ^ 2))) (Ioi 1) := j6.const_mul _
+    have j45 : IntegrableOn (fun u : ℝ => β ε ^ 2 * (u ^ (5 + 1) * Sb (ε * u))
+        - 2 * β ε * τ * (u ^ (2 + 1) * (Sb (ε * u) * Gb2 (ε * u)))) (Ioi 1) := j4'.sub j5'
     have l3 : ∫ u in Ioi (1 : ℝ), E3 ε u = ρ * s * ε * (β ε ^ 2 * ((ε ^ (5 + 1 + 1))⁻¹ * (Fbt (5 + 1) 0 - (∫ V in Ioc (0 : ℝ) ε, V ^ (5 + 1) * Sb V * 1)))
         - 2 * β ε * τ * ((ε ^ (2 + 1 + 1))⁻¹ * ((Fbt 2 0 * Fbt 3 0 - Jb 3 2) - (∫ V in Ioc (0 : ℝ) ε, V ^ (2 + 1) * (Sb V * Gb2 V))))
         + τ ^ 2 * ((ε ^ (0 + 1))⁻¹ * (Tb - (∫ V in Ioc (0 : ℝ) ε, V ^ 0 * (Sb V * Gb2 V ^ 2))))) := by
       show ∫ u in Ioi (1 : ℝ), ρ * s * ε * (β ε ^ 2 * (u ^ (5 + 1) * Sb (ε * u))
           - 2 * β ε * τ * (u ^ (2 + 1) * (Sb (ε * u) * Gb2 (ε * u))) + τ ^ 2 * (u ^ 0 * (Sb (ε * u) * Gb2 (ε * u) ^ 2))) = _
-      rw [integral_const_mul, integral_add (j4'.sub j5') j6', integral_sub j4' j5', integral_const_mul,
+      rw [integral_const_mul, integral_add j45 j6', integral_sub j4' j5', integral_const_mul,
         integral_const_mul, integral_const_mul, integral_piece_S (5 + 1) hε0,
         integral_Ioi_one_scale (fun V => Sb V * Gb2 V) (2 + 1) hε0, integral_Ioi_eq_sub hε0.le iSG3, vSG3,
         integral_Ioi_one_scale (fun V => Sb V * Gb2 V ^ 2) 0 hε0, integral_Ioi_eq_sub hε0.le iSG, vSG]
     rw [l1, l2, l3]
     unfold ETri
-    rw [show (0 + 1 + 2 : ℕ) = 3 from rfl, show (3 + 1 + 2 : ℕ) = 6 from rfl, show (5 + 1 : ℕ) = 6 from rfl]
+    simp only [Nat.reduceAdd]
     push_cast
     field_simp
     ring
