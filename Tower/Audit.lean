@@ -257,6 +257,7 @@ import Tower.C6.GroupD35
 import Tower.C6.GroupS2
 import Tower.C6.PairSoft
 import Tower.C6.SoftZ
+import Tower.C6.SoftData
 
 /-!
 # Axiom audit
@@ -3224,3 +3225,17 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.intA_CXpow_succ
 #print axioms Tower.C6.integrableOn_tail_of_bound
 #print axioms Tower.C6.pm_tendsto
+#print axioms Tower.C6.D3_pp
+#print axioms Tower.C6.D3_z
+#print axioms Tower.C6.abs_HD3_le
+#print axioms Tower.C6.continuousOn_HD3
+#print axioms Tower.C6.tendsto_HD3
+#print axioms Tower.C6.D4_pp
+#print axioms Tower.C6.D4_z
+#print axioms Tower.C6.abs_HD4_le
+#print axioms Tower.C6.continuousOn_HD4
+#print axioms Tower.C6.tendsto_HD4
+#print axioms Tower.C6.S2_pp
+#print axioms Tower.C6.S2_z
+#print axioms Tower.C6.abs_HS2_le
+#print axioms Tower.C6.continuousOn_HS2
