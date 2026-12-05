@@ -24,8 +24,6 @@ theorem D4_pp' {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
   have h := D4_pp hε0 hε1
   rwa [Polynomial.C_0] at h
 
-theorem intB_zero : intB (0 : Polynomial ℝ) = 0 := by simp [intB]
-
 /-- The pure-power data of `S₂ (rp D₄)²`. -/
 theorem isPP_tri {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
     IsPP (fun y => lE 2 (1 - ε) y * rp (D4f (1 - ε)) y ^ 2)
@@ -195,8 +193,8 @@ theorem tri_S2D4 : Tendsto (fun ε => Mstar (fun y => lE 2 (1 - ε) y * rp (D4f 
     filter_upwards [ev_abs_le_of_tendsto hα, ev_abs_le_of_tendsto hβ] with ε h1 h2
     rw [abs_zero] at h2
     refine ⟨?_, ?_⟩
-    · rw [hC]; linarith
-    · rw [hC]; linarith
+    · rw [hC]; linarith [abs_nonneg (bernoulliFun 2 1 / 2)]
+    · rw [hC]; linarith [abs_nonneg (bernoulliFun 2 1 / 2)]
   have hKl : ∀ Z : ℝ, 1 ≤ Z → Tendsto (fun ε => (-1) * (∫ u in Ioi Z, u ^ 2 * HD4 ε u)) (𝓝[>] 0) (𝓝 0) := by
     intro Z hZ
     have h := (tendsto_tail 2 hc2 hCD0 hHD hHi (fun u hu => tendsto_HD4 (by linarith)) hZ).const_mul (-1)

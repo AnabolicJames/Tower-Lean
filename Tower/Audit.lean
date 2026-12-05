@@ -3321,7 +3321,6 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.tendsto_GSD
 #print axioms Tower.C6.czD4'
 #print axioms Tower.C6.D4_pp'
-#print axioms Tower.C6.intB_zero
 #print axioms Tower.C6.isPP_tri
 #print axioms Tower.C6.tri_S2D4
 #print axioms Tower.C6.GTR_eq
