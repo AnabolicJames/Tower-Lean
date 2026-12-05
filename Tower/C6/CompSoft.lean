@@ -57,7 +57,7 @@ theorem abs_rp_bot_le {F : ℝ → ℝ} {A : Polynomial ℝ} {K c : ℝ} {N : �
     have hg : IntegrableOn (fun _ : ℝ => K * y⁻¹ ^ N) (Ioc y 1) :=
       integrableOn_const (hs := measure_Ioc_lt_top.ne) (hC := eNorm_ne_top)
     have h := norm_integral_le_of_norm_le hg (ae_restrict_of_forall_mem measurableSet_Ioc hle)
-    rw [setIntegral_const, Real.volume_Ioc, ENNReal.toReal_ofReal (by linarith), smul_eq_mul] at h
+    rw [setIntegral_const, Real.volume_real_Ioc_of_le hy1, smul_eq_mul] at h
     rw [← Real.norm_eq_abs]
     calc ‖∫ t in Ioc y 1, F t‖ ≤ (1 - y) * (K * y⁻¹ ^ N) := h
       _ ≤ 1 * (K * y⁻¹ ^ N) := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
@@ -73,7 +73,7 @@ theorem abs_rp_bot_le {F : ℝ → ℝ} {A : Polynomial ℝ} {K c : ℝ} {N : �
   rw [hsplit]
   calc |(∫ t in Ioc y 1, F t) + ∫ t in Ioi 1, F t| ≤ |∫ t in Ioc y 1, F t| + |∫ t in Ioi 1, F t| := abs_add_le _ _
     _ ≤ K * y⁻¹ ^ N + K / c := add_le_add hA hB
-    _ ≤ K * y⁻¹ ^ N + K / c * y⁻¹ ^ N := add_le_add_left (le_mul_of_one_le_right hKc hyN) _
+    _ ≤ K * y⁻¹ ^ N + K / c * y⁻¹ ^ N := add_le_add le_rfl (le_mul_of_one_le_right hKc hyN)
     _ = (K + K / c) * y⁻¹ ^ N := by ring
 
 /-- `rp F_s → 0` pointwise when `F_s → 0` pointwise under crude bounds. -/
