@@ -173,9 +173,9 @@ theorem integral_Fbt2_sq : ∫ V in Ioi (0 : ℝ), Fbt 2 V ^ 2 = 2 * Jb 3 2 := b
   have hd : ∀ V ∈ Ioi (0 : ℝ), HasDerivAt (fun V => V * Fbt 2 V ^ 2)
       (Fbt 2 V ^ 2 - 2 * (V ^ 3 * Sb V * Fbt 2 V)) V := by
     intro V hV
-    have h := (hasDerivAt_id V).mul ((hasDerivAt_Fbt 2 (by norm_num) hV).pow 2)
-    convert h using 1
-    first | ring | (norm_num; ring) | norm_num | (simp; ring)
+    have hF := hasDerivAt_Fbt 2 (by norm_num) hV
+    have h := (hasDerivAt_id' V).fun_mul (hF.fun_mul hF)
+    convert h using 1 <;> first | (funext W; ring) | ring
   have hc : ContinuousWithinAt (fun V => V * Fbt 2 V ^ 2) (Ici 0) 0 :=
     continuousWithinAt_id.mul ((continuousWithinAt_Fbt 2 (by norm_num)).pow 2)
   have hl : Tendsto (fun V => V * Fbt 2 V ^ 2) atTop (𝓝 0) := by
@@ -308,6 +308,7 @@ theorem abs_cut_Sb_Gb2_sq {ε : ℝ} (hε : 0 < ε) :
   rw [← Real.norm_eq_abs]
   exact h
 
+set_option maxHeartbeats 4000000 in
 theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ → ℝ} {ρ s τ C c : ℝ}
     (hc : 0 < c) (hC : 0 ≤ C)
     (hPP : ∀ᶠ ε in 𝓝[>] (0 : ℝ), IsPP (fun y => X ε y * R ε y ^ 2) (Atri ρ (α ε) (cz ε) (β ε)) 0)
@@ -495,7 +496,8 @@ theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ �
       have hFt : Tendsto (fun ε => Fbt 2 (ε * u)) (𝓝[>] 0) (𝓝 (Fbt 2 0)) := by
         have h1 : Tendsto (fun ε : ℝ => ε * u) (𝓝[>] 0) (𝓝[≥] 0) := by
           refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
-          · have h := ((continuous_mul_right u).tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
+          · have hc : Continuous (fun ε : ℝ => ε * u) := continuous_id.mul continuous_const
+            have h := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
             simpa using h
           · filter_upwards [self_mem_nhdsWithin] with ε hε
             exact Set.mem_Ici.mpr (mul_pos hε hu0).le
@@ -685,7 +687,7 @@ theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ �
     rw [abs_mul, abs_mul, abs_mul, abs_mul, abs_two]
     have := abs_nonneg ρ
     have := abs_nonneg τ
-    calc |ρ| * |α ε| * (2 * |τ|) * |cz ε| ≤ |ρ| * C * (2 * |τ|) * (|τ| * F0) := by gcongr
+    gcongr
   have t1 : Tendsto (fun ε => ρ * α ε * (2 * τ) * cz ε * ((ε ^ (0 + 1))⁻¹ * (∫ V in Ioc (0 : ℝ) ε, V ^ 0 * Fbt 2 V) - Fbt 2 0)) (𝓝[>] 0) (𝓝 0) :=
     bdmul (fun ε => ρ * α ε * (2 * τ) * cz ε) _ _ k1 a1
   -- cut-off 3
@@ -693,7 +695,7 @@ theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ �
     filter_upwards [hα] with ε h1
     rw [abs_mul, abs_mul, abs_of_nonneg (sq_nonneg τ)]
     have := abs_nonneg ρ
-    calc |ρ| * |α ε| * τ ^ 2 ≤ |ρ| * C * τ ^ 2 := by gcongr
+    gcongr
   have t3 : Tendsto (fun ε => ρ * α ε * τ ^ 2 * ((ε ^ (0 + 1))⁻¹ * (∫ V in Ioc (0 : ℝ) ε, V ^ 0 * Fbt 2 V ^ 2) - Fbt 2 0 ^ 2)) (𝓝[>] 0) (𝓝 0) :=
     bdmul (fun ε => ρ * α ε * τ ^ 2) _ _ k3 a3
   -- cut-off 2
@@ -713,7 +715,7 @@ theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ �
     rw [abs_mul, abs_mul, abs_mul, abs_two]
     have := abs_nonneg ρ
     have := abs_nonneg τ
-    calc |ρ| * |α ε| * (2 * |τ|) ≤ |ρ| * C * (2 * |τ|) := by gcongr
+    gcongr
   have t2 : Tendsto (fun ε => ρ * α ε * (2 * τ) * β ε * ((ε ^ (3 + 1))⁻¹ * (∫ V in Ioc (0 : ℝ) ε, V ^ 3 * Fbt 2 V))) (𝓝[>] 0) (𝓝 0) := by
     have h1 := bdmul (fun ε => (ε ^ (3 + 1))⁻¹ * (∫ V in Ioc (0 : ℝ) ε, V ^ 3 * Fbt 2 V)) β _ y2 hβ
     have h2 := bdmul (fun ε => ρ * α ε * (2 * τ)) _ _ k2 h1
@@ -739,7 +741,7 @@ theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ �
     rw [abs_mul, abs_mul]
     have := abs_nonneg ρ
     have := abs_nonneg s
-    calc |ρ| * |s| * |β ε| ≤ |ρ| * |s| * C := by gcongr
+    gcongr
   have t4 : Tendsto (fun ε => ρ * s * β ε ^ 2 * (ε * (ε ^ (5 + 1 + 1))⁻¹ * (∫ V in Ioc (0 : ℝ) ε, V ^ (5 + 1) * Sb V * 1))) (𝓝[>] 0) (𝓝 0) := by
     have h1 := bdmul (fun ε => ε * (ε ^ (5 + 1 + 1))⁻¹ * (∫ V in Ioc (0 : ℝ) ε, V ^ (5 + 1) * Sb V * 1)) β _ y4 hβ
     have h2 := bdmul (fun ε => ρ * s * β ε) _ _ k4 h1
