@@ -286,4 +286,5 @@ import Tower.C6.BoseReg
 import Tower.C6.BoseT
 import Tower.C6.Decomp
 import Tower.C6.Laurent
+import Tower.C6.FayZero
 import Tower.Audit

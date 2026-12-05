@@ -273,6 +273,7 @@ import Tower.C6.BoseReg
 import Tower.C6.BoseT
 import Tower.C6.Decomp
 import Tower.C6.Laurent
+import Tower.C6.FayZero
 
 /-!
 # Axiom audit
@@ -3494,3 +3495,14 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.sumE_eq
 #print axioms Tower.C6.continuous_RsumE
 #print axioms Tower.C6.tendsto_sumE
+#print axioms Tower.C6.qs_at_zero
+#print axioms Tower.C6.sin_mul_Ht1
+#print axioms Tower.C6.fz_G0
+#print axioms Tower.C6.fz_G1
+#print axioms Tower.C6.fz_G2
+#print axioms Tower.C6.fz_G3
+#print axioms Tower.C6.fz_G3_at0
+#print axioms Tower.C6.Ht0_two_eq
+#print axioms Tower.C6.fay_level1_two
+#print axioms Tower.C6.fay_level1_three
+#print axioms Tower.C6.dfay_2x
