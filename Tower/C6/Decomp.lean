@@ -294,7 +294,7 @@ theorem tendsto_FH : Tendsto (fun s => FH (1 / 3 - s)) (𝓝[>] 0) (𝓝 0) := b
     congr 1
     rw [Polynomial.C_mul]
     ring
-  have hBc : ∀ j, Tendsto (fun s => (Polynomial.C ((bernoulli 2 : ℝ) / ((2 : ℕ) : ℝ)) * (0 : Polynomial ℝ)).coeff j)
+  have hBc : ∀ j, Tendsto (fun s : ℝ => (Polynomial.C ((bernoulli 2 : ℝ) / ((2 : ℕ) : ℝ)) * (0 : Polynomial ℝ)).coeff j)
       (𝓝[>] 0) (𝓝 ((0 : Polynomial ℝ).coeff j)) := by
     intro j
     rw [mul_zero]
@@ -305,11 +305,11 @@ theorem tendsto_FH : Tendsto (fun s => FH (1 / 3 - s)) (𝓝[>] 0) (𝓝 0) := b
     have e : Polynomial.C ((-1) ^ (2 / 2) * (bernoulliFun 2 (1 / 3 - s) / ((2 : ℕ) : ℝ)))
         * Polynomial.X ^ 2 * (Polynomial.C (a1S2 s) * Polynomial.X ^ 6)
         = Polynomial.C ((-1) ^ (2 / 2) * (bernoulliFun 2 (1 / 3 - s) / ((2 : ℕ) : ℝ)) * a1S2 s) * Polynomial.X ^ 8 := by
-      rw [Polynomial.C_mul]
+      simp only [Polynomial.C_mul]
       ring
     rw [e]
     exact Polynomial.natDegree_C_mul_X_pow_le _ _
-  have hlimM := tendsto_MsAB (N := 8) hKp hm2 hFc hFlim2 hAc hBc hNA
+  have hlimM := tendsto_MsAB (N := 8) (A0 := 0) (B0 := 0) hKp hm2 hFc hFlim2 hAc hBc hNA
     (Eventually.of_forall (fun s => by rw [mul_zero]; simp)) (by simp) (by simp) 1
   rw [MsAB_zero] at hlimM
   have hsum := hlimM.const_mul 55296
