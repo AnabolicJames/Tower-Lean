@@ -272,4 +272,5 @@ import Tower.C6.PairSoft
 import Tower.C6.SoftZ
 import Tower.C6.SoftData
 import Tower.C6.CompSoft
+import Tower.C6.TripleSoft
 import Tower.Audit
