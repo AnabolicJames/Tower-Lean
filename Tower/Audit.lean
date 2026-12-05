@@ -264,6 +264,7 @@ import Tower.C6.PMInst
 import Tower.C6.RIoneZero
 import Tower.C6.PairGroupsA
 import Tower.C6.PairGroupsB
+import Tower.C6.PairGroupsC
 
 /-!
 # Axiom audit
@@ -3325,3 +3326,22 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.tri_S2D4
 #print axioms Tower.C6.GTR_eq
 #print axioms Tower.C6.tendsto_GTR
+#print axioms Tower.C6.czH_lE4_zero
+#print axioms Tower.C6.P3c_nonneg
+#print axioms Tower.C6.lO3_bot
+#print axioms Tower.C6.lO3_top
+#print axioms Tower.C6.lO3_top'
+#print axioms Tower.C6.D3s_data
+#print axioms Tower.C6.RI2_eq_Mstar'
+#print axioms Tower.C6.RI2_eq_Mstar_swap
+#print axioms Tower.C6.tendsto_RI1D3
+#print axioms Tower.C6.G33_eq
+#print axioms Tower.C6.G33_piece
+#print axioms Tower.C6.tendsto_G33
+#print axioms Tower.C6.Mstar_D4f
+#print axioms Tower.C6.lO3_fam_data
+#print axioms Tower.C6.piece_fXY
+#print axioms Tower.C6.piece_fYX
+#print axioms Tower.C6.piece_fY
+#print axioms Tower.C6.G34_eq
+#print axioms Tower.C6.tendsto_G34
