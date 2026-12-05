@@ -272,6 +272,7 @@ import Tower.C6.BoseLin
 import Tower.C6.BoseReg
 import Tower.C6.BoseT
 import Tower.C6.Decomp
+import Tower.C6.Laurent
 
 /-!
 # Axiom audit
@@ -3471,3 +3472,25 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.FH_eq
 #print axioms Tower.C6.abs_eval_CX_inv_le_of
 #print axioms Tower.C6.tendsto_FH
+#print axioms Tower.C6.polZero_Apair
+#print axioms Tower.C6.PMlead_eq
+#print axioms Tower.C6.PMlead_4321
+#print axioms Tower.C6.PMlead_2323
+#print axioms Tower.C6.PMlead_3413
+#print axioms Tower.C6.PMlead_3322
+#print axioms Tower.C6.PMlead_4412
+#print axioms Tower.C6.PMlead_2414
+#print axioms Tower.C6.polZero_Atri
+#print axioms Tower.C6.ED3_eq
+#print axioms Tower.C6.ED4_eq
+#print axioms Tower.C6.ES2_eq
+#print axioms Tower.C6.E35_eq
+#print axioms Tower.C6.EDD_eq
+#print axioms Tower.C6.ESD_eq
+#print axioms Tower.C6.ETR_eq
+#print axioms Tower.C6.E33_eq
+#print axioms Tower.C6.E34_eq
+#print axioms Tower.C6.EDS_eq
+#print axioms Tower.C6.sumE_eq
+#print axioms Tower.C6.continuous_RsumE
+#print axioms Tower.C6.tendsto_sumE
