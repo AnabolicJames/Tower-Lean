@@ -270,6 +270,7 @@ import Tower.C6.BoseChain
 import Tower.C6.BoseConv
 import Tower.C6.BoseLin
 import Tower.C6.BoseReg
+import Tower.C6.BoseT
 
 /-!
 # Axiom audit
@@ -3446,3 +3447,19 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.measurable_BL
 #print axioms Tower.C6.measurable_BK
 #print axioms Tower.C6.Tb_bridge
+#print axioms Tower.C6.Jb_nonneg
+#print axioms Tower.C6.Tb_nonneg
+#print axioms Tower.C6.bt_112
+#print axioms Tower.C6.bt_121
+#print axioms Tower.C6.bt_130
+#print axioms Tower.C6.bt_211
+#print axioms Tower.C6.bt_220
+#print axioms Tower.C6.bt_310
+#print axioms Tower.C6.bt_022
+#print axioms Tower.C6.bt_040
+#print axioms Tower.C6.jb_23
+#print axioms Tower.C6.jb_32
+#print axioms Tower.C6.jb_41
+#print axioms Tower.C6.reg_5
+#print axioms Tower.C6.tb_R
+#print axioms Tower.C6.Tb_eq

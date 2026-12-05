@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L152).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L153).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -946,6 +946,7 @@ Wave C6-L149 — Bose chains I: the five-term Bose identity and the per-u depth-
 Wave C6-L150 — Bose chains II: convergence and measurability of the depth-three integrands and the integrated relation `int_rel` (`Tower/C6/BoseConv.lean`).
 Wave C6-L151 — Bose chains III: finite linear combinations of Bose integrals (`S2L_ok`, `S3L_ok`) and the weight-7 relations `rel7` (`Tower/C6/BoseLin.lean`).
 Wave C6-L152 — Bose chains IV: the regularised depth-three constant as a Bose chain integral, `Tb_bridge` (`Tower/C6/BoseReg.lean`).
+Wave C6-L153 — Bose chains V: the depth-three Bose constant `Tb_eq`: T = 2 F̃₂(0) F̃₃(0) − (61/1440) F̃₆(0) (`Tower/C6/BoseT.lean`).
 `S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and

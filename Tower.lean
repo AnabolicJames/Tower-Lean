@@ -283,4 +283,5 @@ import Tower.C6.BoseChain
 import Tower.C6.BoseConv
 import Tower.C6.BoseLin
 import Tower.C6.BoseReg
+import Tower.C6.BoseT
 import Tower.Audit
