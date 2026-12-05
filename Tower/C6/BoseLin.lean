@@ -62,7 +62,7 @@ theorem Pphi_eq (a b c : ℕ) (v y : ℝ) : Pphi a b c v y = ∑ j ∈ Finset.ra
     refine Finset.sum_congr rfl (fun j _ => ?_)
     ring
   simp_rw [e]
-  rw [intervalIntegral.integral_finset_sum]
+  rw [intervalIntegral.integral_finsetSum]
   · refine Finset.sum_congr rfl (fun j _ => ?_)
     rw [intervalIntegral.integral_const_mul, beta_int]
   · intro j _
@@ -81,7 +81,7 @@ theorem Ppsi_eq (a b c : ℕ) (x v : ℝ) : Ppsi a b c x v = ∑ j ∈ Finset.ra
     refine Finset.sum_congr rfl (fun j _ => ?_)
     ring
   simp_rw [e]
-  rw [intervalIntegral.integral_finset_sum]
+  rw [intervalIntegral.integral_finsetSum]
   · refine Finset.sum_congr rfl (fun j _ => ?_)
     rw [intervalIntegral.integral_const_mul, beta_int]
   · intro j _
