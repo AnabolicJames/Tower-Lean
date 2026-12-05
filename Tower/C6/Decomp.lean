@@ -313,7 +313,7 @@ theorem tendsto_FH : Tendsto (fun s => FH (1 / 3 - s)) (𝓝[>] 0) (𝓝 0) := b
     (Eventually.of_forall (fun s => by rw [mul_zero]; simp)) (by simp) (by simp) 1
   rw [MsAB_zero] at hlimM
   have hsum := hlimM.const_mul 55296
-  rw [mul_zero] at hsum
+  rw [show (55296 : ℝ) * 0 = 0 from mul_zero _] at hsum
   refine hsum.congr' ?_
   filter_upwards [hev, hFc] with s hs hFs
   have hs0 : 0 < 1 / 3 - s := by linarith [hs.2]
