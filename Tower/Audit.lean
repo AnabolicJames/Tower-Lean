@@ -261,6 +261,7 @@ import Tower.C6.SoftData
 import Tower.C6.CompSoft
 import Tower.C6.TripleSoft
 import Tower.C6.PMInst
+import Tower.C6.RIoneZero
 
 /-!
 # Axiom audit
@@ -3291,3 +3292,10 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.pm_D4D3
 #print axioms Tower.C6.pm_S2D3
 #print axioms Tower.C6.pm_S2D4
+#print axioms Tower.C6.HasCTtop.comp_mul
+#print axioms Tower.C6.HasCTzero.comp_mul
+#print axioms Tower.C6.lE4_half_eq
+#print axioms Tower.C6.rp_lE4_half
+#print axioms Tower.C6.RI1_lE4_half
+#print axioms Tower.C6.RI1_lE4_zero
+#print axioms Tower.C6.RI1_lE4_zero_pt
