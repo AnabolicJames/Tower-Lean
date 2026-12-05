@@ -274,6 +274,7 @@ import Tower.C6.BoseT
 import Tower.C6.Decomp
 import Tower.C6.Laurent
 import Tower.C6.FayZero
+import Tower.C6.ThirdOdd
 
 /-!
 # Axiom audit
@@ -3506,3 +3507,24 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.fay_level1_two
 #print axioms Tower.C6.fay_level1_three
 #print axioms Tower.C6.dfay_2x
+#print axioms Tower.C6.qs31_twothirds
+#print axioms Tower.C6.third_mixed
+#print axioms Tower.C6.third_14
+#print axioms Tower.C6.third_0223
+#print axioms Tower.C6.tendsto_Ht0_two
+#print axioms Tower.C6.kap_14_third
+#print axioms Tower.C6.kap_0223_third
+#print axioms Tower.C6.PiT14_third
+#print axioms Tower.C6.PiT0_sub_third
+#print axioms Tower.C6.mellin_Hq5_third
+#print axioms Tower.C6.word3_gen
+#print axioms Tower.C6.word8_gen
+#print axioms Tower.C6.word9_gen
+#print axioms Tower.C6.AD3_gen
+#print axioms Tower.C6.AD8_gen
+#print axioms Tower.C6.AD9_gen
+#print axioms Tower.C6.sw3_gen
+#print axioms Tower.C6.sw8_sub_sw9
+#print axioms Tower.C6.RI2_lO5_twothirds
+#print axioms Tower.C6.RI2_lE4_twothirds
+#print axioms Tower.C6.RD3_third
