@@ -275,6 +275,7 @@ import Tower.C6.Decomp
 import Tower.C6.Laurent
 import Tower.C6.FayZero
 import Tower.C6.ThirdOdd
+import Tower.C6.AnchorFL
 
 /-!
 # Axiom audit
@@ -3528,3 +3529,4 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.RI2_lO5_twothirds
 #print axioms Tower.C6.RI2_lE4_twothirds
 #print axioms Tower.C6.RD3_third
+#print axioms Tower.C6.fL_anchor_lim

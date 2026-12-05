@@ -400,7 +400,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L157).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L158).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -951,6 +951,7 @@ Wave C6-L154 — the global decomposition `fL_decomp`: f_L = FH + ten groups on 
 Wave C6-L155 — the Laurent algebra: the leading functions in closed form (`ED3_eq` … `EDS_eq`), `sumE_eq` (the polar parts cancel against ASing) and `tendsto_sumE` (`Tower/C6/Laurent.lean`).
 Wave C6-L156 — the degenerate Fay identity at level 1: `fz_G0` … `fz_G3_at0`, `fay_level1_two`, `fay_level1_three`, `dfay_2x` (`Tower/C6/FayZero.lean`).
 Wave C6-L157 — RD3 at 1/3 by the degenerate Fay identity: the relations at 1/3, `mellin_Hq5_third`, `PiT14_third`, `PiT0_sub_third` and `RD3_third`: RD3(1/3) = −2304 ζ(5)/π⁵ (`Tower/C6/ThirdOdd.lean`).
+Wave C6-L158 — the f_L side of the anchor: `fL_anchor_lim`: f_L(1/3 − s) − ASing(s)/(8π²) → −96 ζ(5)/π⁵ − (34732/45) ζ(7)/π⁷ (`Tower/C6/AnchorFL.lean`).
 `S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
