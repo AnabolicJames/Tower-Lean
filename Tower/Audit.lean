@@ -268,6 +268,7 @@ import Tower.C6.PairGroupsC
 import Tower.C6.PairGroupsD
 import Tower.C6.BoseChain
 import Tower.C6.BoseConv
+import Tower.C6.BoseLin
 
 /-!
 # Axiom audit
@@ -3399,3 +3400,33 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.measurable_BPsi4
 #print axioms Tower.C6.measurable_BPsi5
 #print axioms Tower.C6.int_rel
+#print axioms Tower.C6.beta_int
+#print axioms Tower.C6.Pphi_eq
+#print axioms Tower.C6.Ppsi_eq
+#print axioms Tower.C6.m3L_nonneg
+#print axioms Tower.C6.m2L_nonneg
+#print axioms Tower.C6.tl_add
+#print axioms Tower.C6.tl_const_mul
+#print axioms Tower.C6.BC3_add
+#print axioms Tower.C6.BC3_const_mono
+#print axioms Tower.C6.BC3_m3L
+#print axioms Tower.C6.BC2_add
+#print axioms Tower.C6.BC2_const_mono
+#print axioms Tower.C6.BC2_m2L
+#print axioms Tower.C6.xSb_le
+#print axioms Tower.C6.lint_sum_sub
+#print axioms Tower.C6.lint_fin_of_le
+#print axioms Tower.C6.ofReal_Fbt_zero
+#print axioms Tower.C6.lint_tail
+#print axioms Tower.C6.measurable_PsiB
+#print axioms Tower.C6.BC3m_le
+#print axioms Tower.C6.PsiB_eq
+#print axioms Tower.C6.Gb_le_Fbt
+#print axioms Tower.C6.BC3m_ne_top_k
+#print axioms Tower.C6.BC3m_ne_top_0
+#print axioms Tower.C6.BC3m_fin
+#print axioms Tower.C6.BC2m_le
+#print axioms Tower.C6.BC2m_fin
+#print axioms Tower.C6.S3L_ok
+#print axioms Tower.C6.S2L_ok
+#print axioms Tower.C6.rel7
