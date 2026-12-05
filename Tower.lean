@@ -275,4 +275,5 @@ import Tower.C6.CompSoft
 import Tower.C6.TripleSoft
 import Tower.C6.PMInst
 import Tower.C6.RIoneZero
+import Tower.C6.PairGroupsA
 import Tower.Audit
