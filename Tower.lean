@@ -280,4 +280,5 @@ import Tower.C6.PairGroupsB
 import Tower.C6.PairGroupsC
 import Tower.C6.PairGroupsD
 import Tower.C6.BoseChain
+import Tower.C6.BoseConv
 import Tower.Audit
