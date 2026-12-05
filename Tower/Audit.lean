@@ -263,6 +263,7 @@ import Tower.C6.TripleSoft
 import Tower.C6.PMInst
 import Tower.C6.RIoneZero
 import Tower.C6.PairGroupsA
+import Tower.C6.PairGroupsB
 
 /-!
 # Axiom audit
@@ -3318,3 +3319,10 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.aE4_diff_eq
 #print axioms Tower.C6.S2s_data
 #print axioms Tower.C6.tendsto_GSD
+#print axioms Tower.C6.czD4'
+#print axioms Tower.C6.D4_pp'
+#print axioms Tower.C6.intB_zero
+#print axioms Tower.C6.isPP_tri
+#print axioms Tower.C6.tri_S2D4
+#print axioms Tower.C6.GTR_eq
+#print axioms Tower.C6.tendsto_GTR
