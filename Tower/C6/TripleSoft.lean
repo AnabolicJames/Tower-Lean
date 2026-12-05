@@ -645,7 +645,7 @@ theorem triple_soft_tendsto {X R HX KR : ℝ → ℝ → ℝ} {α cz β : ℝ �
       show ∫ u in Ioi (1 : ℝ), ρ * s * ε * (β ε ^ 2 * (u ^ (5 + 1) * Sb (ε * u))
           - 2 * β ε * τ * (u ^ (2 + 1) * (Sb (ε * u) * Gb2 (ε * u))) + τ ^ 2 * (u ^ 0 * (Sb (ε * u) * Gb2 (ε * u) ^ 2))) = _
       rw [integral_const_mul, integral_add j45 j6', integral_sub j4' j5', integral_const_mul,
-        integral_const_mul, integral_const_mul, integral_piece_S (5 + 1) hε0,
+        integral_const_mul, integral_const_mul, integral_piece_S 5 hε0,
         integral_Ioi_one_scale (fun V => Sb V * Gb2 V) (2 + 1) hε0, integral_Ioi_eq_sub hε0.le iSG3, vSG3,
         integral_Ioi_one_scale (fun V => Sb V * Gb2 V ^ 2) 0 hε0, integral_Ioi_eq_sub hε0.le iSG, vSG]
     rw [l1, l2, l3]
