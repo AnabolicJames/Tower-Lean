@@ -152,7 +152,7 @@ theorem tendsto_mul_Fbt_zero : Tendsto (fun ε => ε * Fbt 0 ε) (𝓝[>] 0) (�
     have hv0 : (0 : ℝ) < v := hv
     have hev : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε * Sb v = (Ioi ε).indicator (fun v => ε * Sb v) v := by
       filter_upwards [Ioo_mem_nhdsGT hv0] with ε hε
-      exact (Set.indicator_of_mem (Set.mem_Ioi.mpr hε.2) _).symm
+      exact (Set.indicator_of_mem (Set.mem_Ioi.mpr hε.2) (fun v : ℝ => ε * Sb v)).symm
     have hid : Tendsto (fun ε : ℝ => ε) (𝓝[>] 0) (𝓝 0) := tendsto_nhdsWithin_of_tendsto_nhds tendsto_id
     have h := hid.mul_const (Sb v)
     rw [zero_mul] at h
@@ -199,9 +199,7 @@ theorem abs_Mstar_S2_one_le : ∃ K : ℝ, ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 2
     nlinarith
   -- the bottom half in the Z-frame
   have hHi : IntegrableOn (fun u => u ^ 0 * HS2 ε u) (Ioi 1) :=
-    integrableOn_tail_of_bound 0 hc2 (continuousOn_HS2 hε0 hε1) (fun u hu => by
-      rw [← hCH]
-      exact abs_HS2_le hε0 hε1 hu)
+    integrableOn_tail_of_bound 0 hc2 (continuousOn_HS2 hε0 hε1) (fun u hu => abs_HS2_le hε0 hε1 hu)
   have hSi := integrableOn_Sb_scale_gen 0 hε0 (Z := 1) one_pos
   have hB : ∫ y in Ioc (0 : ℝ) 1, (lE 2 (1 - ε) y
         - (Polynomial.C ((-1) * (bernoulliFun 2 (1 - ε) / 2)) * Polynomial.X ^ 2).eval y⁻¹) * y ^ ((1 : ℤ) - 1)
@@ -412,7 +410,8 @@ theorem piece_R2 : Tendsto (fun s => RI2 (lE 2 (1 - 3 * s)) (O5s (1 / 3 - s))
       show (Polynomial.C (-(0 : ℝ)) * Polynomial.X ^ 1 : Polynomial ℝ) = 0 by simp, MsAB_zero] at h
     refine h.congr' ?_
     filter_upwards [hP] with s hs
-    exact (hs.isPP.Mstar_eq 1).symm
+    have e := (hs.isPP.Mstar_eq 1).symm
+    rwa [show (Polynomial.C (-(0 : ℝ)) * Polynomial.X ^ 1 : Polynomial ℝ) = 0 by simp] at e
   -- the soft letter minus its constant
   have hb2 : (Polynomial.C ((bernoulli 2 : ℝ) / ((2 : ℕ) : ℝ))
       + Polynomial.C (-((bernoulli 2 : ℝ) / ((2 : ℕ) : ℝ)))) = (0 : Polynomial ℝ) := by
