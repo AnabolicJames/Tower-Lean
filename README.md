@@ -167,6 +167,34 @@ turn `pairS` into `j(s) ∫∫ F₂(τ) G(t) (min^s - k_H)`; the `min^s` part is
 and `ζ(5)` enters through `s j(s) = 2^{-s} Γ(1 - s/2)/Γ(1 + s/2)` and the identity
 `Λ(0) + Λ(-s) = Φ(s)`.  So **`rv6`** has no hypotheses.  `ROADMAP.md` has the plan and the history by rung.
 
+## Broadhurst's Conjecture 6 (proved, no hypotheses: `Tower.C6.c6`)
+
+`L(f, 7) = (128 π² / 6075) det M₂`, where `f` is the weight-six newform of level six
+
+`f = (η(2τ)³ η(3τ)³ / (η(τ) η(6τ)))³ + (η(τ)³ η(6τ)³ / (η(2τ) η(3τ)))³`
+
+and `M₂ = ∫₀^∞ K₀(t)⁶ [[K₀(t)², t²(1 - 2t²) K₀(t)²], [I₀(t)², t²(1 - 2t²) I₀(t)²]] t dt`
+(Conjecture 6 of D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments*,
+arXiv:1604.03057, (160)–(161)).  The objects are in `Tower/C6/Defs.lean`, each a convergent integral or
+series; the theorem is in `Tower/C6/C6.lean`:
+
+**`Tower.C6.c6 : Lf7 = 128 * π ^ 2 / 6075 * detM2`**, with no hypotheses; its line in the axiom audit is
+`[propext, Classical.choice, Quot.sound]`.
+
+| Step | Statement | Files (`Tower/C6/`) |
+|---|---|---|
+| **`rungD7`** | `Λ(f, 7) = (45/(8π⁷)) L(f, 7)`, with `Λ(f, 7) = ∫₀^∞ f(iy) y⁶ dy` | `E66.lean`, `MellinD7.lean`, `BoundD7.lean` |
+| **`rungR2`** | `R₈,₂ = (128/35) det M₂` for the regularised moment `R₈,₂ = (10/7) ∫₀^∞ I₀² I₁ K₀⁷` (the quadratic relation of Fresán–Sabbah–Yu at `k = 8`), proved from the definitions by the Casoratian of the Mellin recurrence and the maximum modulus principle | `TwCas8.lean`, `TwMax.lean`, `TwBessel.lean`, `TwMellin.lean`, `TwLadder.lean`, `TwPole.lean`, `RungR2.lean` |
+| **`rungQQ`** | `R₈,₂ = (π⁶/64) Q₀₀ + 9ζ(7)/112`, with `Q₀₀ = (π/4) FP ∫₀^∞ P(iy) A₀(y)² dy` on `Γ₀(6)` | `SplitB8.lean`, `QQLadder.lean` … `QAsm.lean` |
+| **`lemmaN`** | `Q₀₀ = (π/2) f_L(1/6)`, where `f_L(t)` is a combination of 71 regularised iterated integrals of Eisenstein series with characteristic `(0, ct)` | `GLetters.lean` … `LemmaNb.lean` |
+| **`thmB_const`** | `f_L - Ψ̃_H - Ē` is constant on `(0, 1/3)`: the derivative in the characteristic, Fay's identity for the double `q`-series, the Rogers–Zudilin formula on the line | `Mstar.lean` … `EbarAnti.lean` |
+| **`psiH_sixth`** | the product part at `t = 1/6`: `Ψ̃_H(1/6) = (27648/(7π²)) Λ(f, 7)` plus explicit multiples of `ζ(3)/π³`, `ζ(5)/π⁵`, `ζ(7)/π⁷` | `DegFay.lean` … `C3Mellin.lean` |
+| **`psiH_anchor_lim`**, **`fL_anchor_lim`** | both sides as `t → 1/3`, with the same singular part | `AnchorPsi1.lean` … `AnchorPsiC0.lean`; `RegShuffle.lean` … `AnchorFL.lean` |
+| **`rungGram`** | `Q₀₀ = (13824/(7π)) Λ(f, 7) - (36/7) ζ(7)/π⁶` | `Close.lean` |
+| **`c6`** | `c6_of_R2_Gram rungR2 rungGram` | `C6.lean` |
+
+`ROADMAP.md`, part 2, has the plan and the history by wave.
+
 ## Not here yet
 
 * the finite census of genus-0 subgroups of `PSL₂(ℤ/15)` and `PSL₂(ℤ/30)`.

@@ -325,6 +325,7 @@ import Tower.C6.FayZero
 import Tower.C6.ThirdOdd
 import Tower.C6.AnchorFL
 import Tower.C6.Close
+import Tower.C6.C6
 
 /-!
 # Axiom audit
@@ -4494,3 +4495,4 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.fL_sixth
 #print axioms Tower.C6.rungGram
 #print axioms Tower.C6.c6_of_R2
+#print axioms Tower.C6.c6

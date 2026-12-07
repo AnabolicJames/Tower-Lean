@@ -544,7 +544,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L159).**  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L160).**  **Proved: `Tower.C6.c6` holds with no hypotheses** (`Tower/C6/C6.lean`, `c6_of_R2_Gram rungR2 rungGram`); its line in the axiom audit is `[propext, Classical.choice, Quot.sound]`.  The rest of this part is the history of the cut and of the waves.  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -1089,7 +1089,7 @@ Wave C6-L111 (`Tower/C6/SoftDual.lean`), step 3: the soft letters in the `S`-dua
 (`hT_split`, `S(v) = 1/(e^{2πv} - 1)`), `lO_soft`, `lE_soft`, uniform bounds and `ε → 0⁺` limits of the hard rests.
 Wave C6-L112 (`Tower/C6/RIoneLetter.lean`), step 4: **`RI1_lO`**: `RI₁(lO k x) = (1/2 - x) B_{k-1}/(k-1)` for odd `k ≥ 3`, `0 < x < 1`
 (`rp (lO k x) = ∫_{1/2}^x lE (k-1) ξ dξ - (x - 1/2) B_{k-1}/(k-1)` by the heat equation, `rp_lO_eq`).
-Wave C6-L113 (`Tower/C6/BoseBasics.lean`), step 5: Bose integrals, `mellin_Sb`: `∫₀^∞ Z^n S(Z) dZ = n!/(2π)^{n+1} ζ(n+1)`, bounds of
+Wave C6-L113 (`Tower/C6/BoseBasics.lean`), step 5: Bose integrals, `mellin_Sb`: `∫₀^∞ Z^n S(Z) dZ = n!/(2π)^{n+1} ζ(n+1)`, bounds of `S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
 Wave C6-L114 (`Tower/C6/BoseShuffle.lean`), step 6: Bose tails `F̃_a`: `F̃_a(V) = F̃_a(0) - ∫_0^V v^a S`, `F̃_a' = -V^a S`, right-continuity at 0 and decay at ∞, `V^n F̃_j ≤ F̃_{n+j}`; moments `integral_pow_mul_Fbt`: `∫₀^∞ V^n F̃_j = F̃_{n+1+j}(0)/(n+1)`; the shuffle relation `Jb_shuffle`: `J(a,b) + J(b,a) = M(a+1) M(b+1)` for `J(a,b) = ∫₀^∞ V^a S F̃_b`.
 Wave C6-L115 (`Tower/C6/BoseStuffle.lean`), step 7: the Bose product identity `Sb_mul`: `S(u)S(v) = S(u+v)(1 + S(u) + S(v))`; `G_b(u) = ∫₀^∞ v^b S(v+u)`, `H_b(u) = ∫₀^∞ v^b S(v)S(v+u)` with `S(u)M(b+1) = G_b + S G_b + H_b`; two Fubini swaps; `stuffle_raw`: `M(a+1)M(b+1) = ∫ u^a G_b + ∫ u^a S G_b + ∫ u^b S G_a`.
 Wave C6-L116 (`Tower/C6/BoseWeight7.lean`), step 8: `G_b(u) = Σ_j C(b,j)(-u)^{b-j} F̃_j(u)`; the weight-7 stuffle relations `stuffle_23`, `stuffle_14`; with the shuffle relations the depth-2 weight-7 Bose values `Jb_two_three`: `J(2,3) = 3M3M4 - M7/20`, `Jb_three_two`, `Jb_four_one`, `Jb_one_four`.
@@ -1136,7 +1136,7 @@ Wave C6-L156 — the degenerate Fay identity at level 1: `fz_G0` … `fz_G3_at0`
 Wave C6-L157 — RD3 at 1/3 by the degenerate Fay identity: the relations at 1/3, `mellin_Hq5_third`, `PiT14_third`, `PiT0_sub_third` and `RD3_third`: RD3(1/3) = −2304 ζ(5)/π⁵ (`Tower/C6/ThirdOdd.lean`).
 Wave C6-L158 — the f_L side of the anchor: `fL_anchor_lim`: f_L(1/3 − s) − ASing(s)/(8π²) → −96 ζ(5)/π⁵ − (34732/45) ζ(7)/π⁷ (`Tower/C6/AnchorFL.lean`).
 Wave C6-L159 — the close: `thmB_C` (the constant of Theorem B′ from the two anchors), `Ebar_sixth_sub_third`, `fL_sixth`, **`rungGram`** (the Gram rung, with `lemmaN`) and **`c6_of_R2`**: Conjecture 6 from rung R2 alone (`Tower/C6/Close.lean`).
-`S` and of the tails `F̃_a(V) = ∫_V^∞ v^a S(v) dv`.
+Wave C6-L160 — **`Tower.C6.c6 : Lf7 = 128 * π ^ 2 / 6075 * detM2`** with no hypotheses (`Tower/C6/C6.lean`): the two halves are joined, `rungR2` (the Casoratian route, waves C6-R1 to C6-R5) and `rungGram` (waves C6-L26 to C6-L159), through `c6_of_R2_Gram`.  Two lemmas of the Gram side are renamed because the names are also declared on the Casoratian side: `summable_one_div_succ_pow` (`FourierMellin.lean`), `nonneg_of_hasDerivAt_nonneg_of_zero` (`AnchorCot.lean`).
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients
@@ -1159,11 +1159,11 @@ Wave C6-L159 — the close: `thmB_C` (the constant of Theorem B′ from the two 
 | ┊ └ `ZhouA` | `A(xm y) = (π³/8) A₀(y)` | **proved** (`zhouA`, wave C6-L7): `A' = x HJ[I₀K₀³]`, `zhouF`, the chain rule | `ZhouG`, `AJ`, `XMod` |
 | ┊ └ `LimQQ` | `Y(s) - (256/π⁷) poleQ(s) → ∫ (P A₀² - ct)` | **proved** (`limQQ`; `limQQ_of_C0`, wave C6-L12, and `rungC0`, wave C6-L16): the pole is a Gamma integral, `∫ ct(y) e^{-πs/(6y)} dy = (256/π⁷) poleQ(s)` (`pole_ctQ`, wave C6-L8); `A₀` at the cusp `0`, `A₀ = 8U³ + C₀* - Â₂(U)/6` (`A0_fricke`, wave C6-L9); the bounds at both cusps (`CuspBounds`, wave C6-L10); the dominations (`QQDom`, wave C6-L11, from `RungC0`); then dominated convergence on `(0, 1]` and `(1, ∞)`, as `limBM` | `LimBM`, `BMBounds`, `Eichler2` |
 | ┊ ┊ └ `RungC0` | `C₀* = (1/6) ∫₀^∞ u² ĝ(iu) du = 4ζ(3)/π³` | **proved** (`rungC0`, waves C6-L13 to C6-L16): Ramanujan's formula for `ζ(3)` at level six, the Mellin transform of `ĝ` continued to `s = 3`, `-192 (2π)⁻³ 2! ζ(3) ζ(0)` | `CuspA0`, `ZetaSigma`, `LSeriesG`, `MellinG` |
-| └ Gram (`RungGram`) | `Q₀₀ = (13824/(7π)) Λ(f,7) - (36/7) ζ(7)/π⁶` | a family of length-3 iterated Eisenstein integrals on the line `(0, t)`, `0 < t < 1/3`: the derivative formula, Fay's identity for the products, the line Rogers–Zudilin formula, the antiderivative, the anchor `t → 1/3` (expansion by regions, multiple zeta values of weight ≤ 7), the decomposition at `t = 1/6` | new |
+| └ Gram (`RungGram`) | `Q₀₀ = (13824/(7π)) Λ(f,7) - (36/7) ζ(7)/π⁶` | **proved** (`rungGram`, waves C6-L26 to C6-L159): a family of length-3 iterated Eisenstein integrals on the line `(0, t)`, `0 < t < 1/3`: the derivative formula, Fay's identity for the products, the line Rogers–Zudilin formula, the antiderivative, the anchor `t → 1/3`, the decomposition at `t = 1/6`.  In Lean the anchor is exact: soft letters in the frame `Y = 1/Z`, Bose integrals up to the depth-three constant `Tb_eq`, the Laurent algebra `sumE_eq`, and the degenerate Fay identity at level one for the one hard pair (`RD3_third`); no expansion by regions and no table of multiple zeta values is used | built here (waves C6-L26 to C6-L159) |
 
 The Gram rung is most of the work: it needs iterated integrals of Eisenstein series with
-characteristics and their derivative in the characteristic, which nothing in Mathlib or in this
-repository provides yet.
+characteristics and their derivative in the characteristic, which Mathlib does not have; waves C6-L26 to
+C6-L159 build what is needed, on the imaginary axis and in real variables.
 
 ### The Gram rung: plan
 
