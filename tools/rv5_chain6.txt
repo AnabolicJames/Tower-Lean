@@ -1,0 +1,1 @@
+Defs Ladder BesselI BesselK BesselW BesselR BesselAlgebra BesselJ BesselInt Laplace LogInt KZero CharFun CubeLog RungA1 LadderA2 TrigA2 MellinU RungA2P PoleM RungA2M RungA2N CKernel CJSeries CKZero HAgree GPoly RotRect RotSides RungA2R
