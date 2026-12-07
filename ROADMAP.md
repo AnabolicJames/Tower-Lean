@@ -544,7 +544,7 @@ D. Broadhurst, *Feynman integrals, L-series and Kloosterman moments* (arXiv:1604
 `L(f, 7) = (128π²/6075) det M₂` for the weight-six level-six newform `f` of his (135) and
 `M₂ = ∫₀^∞ K₀⁶ [[K₀², t²(1 - 2t²)K₀²], [I₀², t²(1 - 2t²)I₀²]] t dt`.
 
-**State (wave C6-L160).**  **Proved: `Tower.C6.c6` holds with no hypotheses** (`Tower/C6/C6.lean`, `c6_of_R2_Gram rungR2 rungGram`); its line in the axiom audit is `[propext, Classical.choice, Quot.sound]`.  The rest of this part is the history of the cut and of the waves.  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
+**State (wave C6-L161).**  **Proved: `Tower.C6.c6` holds with no hypotheses** (`Tower/C6/C6.lean`, `c6_of_R2_Gram rungR2 rungGram`); its line in the axiom audit is `[propext, Classical.choice, Quot.sound]`.  The rest of this part is the history of the cut and of the waves.  The objects are defined (`Tower/C6/Defs.lean`): the four moments and
 `detM2`, the coefficients `a66` of (135) (eta quotients, inverse factors as truncated geometric
 series), `Lf7 = Σ a66(n)/n⁷`, `Lambda7 = ∫₀^∞ (Σ a66(n) e^{-2πny}) y⁶ dy` (the Mellin transform of the
 `q`-series of (135) on the axis; no eta function, as in part 1), and the regularised moment in
@@ -1137,6 +1137,7 @@ Wave C6-L157 — RD3 at 1/3 by the degenerate Fay identity: the relations at 1/3
 Wave C6-L158 — the f_L side of the anchor: `fL_anchor_lim`: f_L(1/3 − s) − ASing(s)/(8π²) → −96 ζ(5)/π⁵ − (34732/45) ζ(7)/π⁷ (`Tower/C6/AnchorFL.lean`).
 Wave C6-L159 — the close: `thmB_C` (the constant of Theorem B′ from the two anchors), `Ebar_sixth_sub_third`, `fL_sixth`, **`rungGram`** (the Gram rung, with `lemmaN`) and **`c6_of_R2`**: Conjecture 6 from rung R2 alone (`Tower/C6/Close.lean`).
 Wave C6-L160 — **`Tower.C6.c6 : Lf7 = 128 * π ^ 2 / 6075 * detM2`** with no hypotheses (`Tower/C6/C6.lean`): the two halves are joined, `rungR2` (the Casoratian route, waves C6-R1 to C6-R5) and `rungGram` (waves C6-L26 to C6-L159), through `c6_of_R2_Gram`.  Two lemmas of the Gram side are renamed because the names are also declared on the Casoratian side: `summable_one_div_succ_pow` (`FourierMellin.lean`), `nonneg_of_hasDerivAt_nonneg_of_zero` (`AnchorCot.lean`).
+Wave C6-L161 — the statement with its convergence explicit (`Tower/C6/C6Statement.lean`): the four integrands of `det M₂` are integrable on `(0, ∞)` (`integrableOn_m11` … `integrableOn_m22`), `∑ |a(n)/n⁷|` converges (`summable_abs_Lf7`), `R₈,₂ > 0` (`R82_pos`), hence `detM2_pos` and `Lf7_pos`; **`c6_full`**: all of this together with `c6`.
 * Wave C6-L3 (rung E66, `Tower/C6/E66.lean`): `c66_eq_conv : a66(n) = Σ_{i+j=n} psiW(i) pq(j)`, i.e.
   (135) `= f₄,₆ · P/4` with `f₄,₆ = (η(τ)η(2τ)η(3τ)η(6τ))²` and
   `P/4 = -(1/4)E₂(τ) + (1/2)E₂(2τ) - (3/4)E₂(3τ) + (3/2)E₂(6τ)`.  The two weight-two eta quotients

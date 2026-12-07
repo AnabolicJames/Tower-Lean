@@ -326,6 +326,7 @@ import Tower.C6.ThirdOdd
 import Tower.C6.AnchorFL
 import Tower.C6.Close
 import Tower.C6.C6
+import Tower.C6.C6Statement
 
 /-!
 # Axiom audit
@@ -4496,3 +4497,16 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.rungGram
 #print axioms Tower.C6.c6_of_R2
 #print axioms Tower.C6.c6
+#print axioms Tower.C6.integrableOn_m11
+#print axioms Tower.C6.integrableOn_m21
+#print axioms Tower.C6.twAdm_integrableOn_mul_cubic
+#print axioms Tower.C6.integrableOn_m12
+#print axioms Tower.C6.integrableOn_m22
+#print axioms Tower.C6.summable_abs_Lf7
+#print axioms Tower.C6.continuousOn_R82_integrand
+#print axioms Tower.C6.integrableOn_R82_integrand
+#print axioms Tower.C6.R82_integral_pos
+#print axioms Tower.C6.R82_pos
+#print axioms Tower.C6.detM2_pos
+#print axioms Tower.C6.Lf7_pos
+#print axioms Tower.C6.c6_full
