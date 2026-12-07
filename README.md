@@ -181,6 +181,10 @@ series; the theorem is in `Tower/C6/C6.lean`:
 **`Tower.C6.c6 : Lf7 = 128 * π ^ 2 / 6075 * detM2`**, with no hypotheses; its line in the axiom audit is
 `[propext, Classical.choice, Quot.sound]`.
 
+**`Tower.C6.c6_full`** (`Tower/C6/C6Statement.lean`) is the same statement with its convergence explicit, since Lean
+gives a divergent integral or series the value `0`: the four integrands of `det M₂` are integrable on `(0, ∞)`,
+`∑ |a(n)/n⁷|` converges, `det M₂ > 0`, `L(f, 7) > 0`, and `L(f, 7) = (128 π² / 6075) det M₂`.
+
 | Step | Statement | Files (`Tower/C6/`) |
 |---|---|---|
 | **`rungD7`** | `Λ(f, 7) = (45/(8π⁷)) L(f, 7)`, with `Λ(f, 7) = ∫₀^∞ f(iy) y⁶ dy` | `E66.lean`, `MellinD7.lean`, `BoundD7.lean` |
@@ -192,6 +196,7 @@ series; the theorem is in `Tower/C6/C6.lean`:
 | **`psiH_anchor_lim`**, **`fL_anchor_lim`** | both sides as `t → 1/3`, with the same singular part | `AnchorPsi1.lean` … `AnchorPsiC0.lean`; `RegShuffle.lean` … `AnchorFL.lean` |
 | **`rungGram`** | `Q₀₀ = (13824/(7π)) Λ(f, 7) - (36/7) ζ(7)/π⁶` | `Close.lean` |
 | **`c6`** | `c6_of_R2_Gram rungR2 rungGram` | `C6.lean` |
+| **`c6_full`** | integrability of the four integrands, absolute convergence of the series, positivity of both sides, and `c6` | `C6Statement.lean` |
 
 `ROADMAP.md`, part 2, has the plan and the history by wave.
 
