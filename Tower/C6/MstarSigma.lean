@@ -152,7 +152,7 @@ theorem mellin_hT_pair (l r : ℕ) (hl : 1 ≤ l) (hr : 1 ≤ r) {x1 x2 : ℝ} (
     rw [integral_add (integrable_hT_term l n hx1 p) (Integrable.const_mul (integrable_hT_term l n hx2 p) σ),
       integral_const_mul, integral_hT_term l n hx1 p, integral_hT_term l n hx2 p]
   -- the bound of the integral norms
-  have hS1 := summable_inv_succ_pow (s := n + 1) (by omega)
+  have hS1 := summable_one_div_succ_pow (s := n + 1) (by omega)
   have hJ1 := summable_shift_zpow hx1 (m := r + 1) (by omega)
   have hJ2 := summable_shift_zpow hx2 (m := r + 1) (by omega)
   have hprod1 : Summable (fun p : ℕ × ℕ => (1 / ((p.1 : ℝ) + 1) ^ (n + 1)) * ((p.2 : ℝ) + x1) ^ (-((r + 1 : ℕ) : ℤ))) :=

@@ -77,7 +77,7 @@ theorem axT_one_eq (u : ℝ) (n : ℕ) : axT 1 u n = 2 * u / (u ^ 2 + aN n ^ 2) 
   ring
 
 theorem summable_two_div_aN_pow {k : ℕ} (hk : 2 ≤ k) : Summable (fun n : ℕ => 2 / aN n ^ k) := by
-  refine ((summable_inv_succ_pow hk).mul_left (2 / (2 * π) ^ k)).congr (fun n => ?_)
+  refine ((summable_one_div_succ_pow hk).mul_left (2 / (2 * π) ^ k)).congr (fun n => ?_)
   have hpi : (0 : ℝ) < 2 * π := by positivity
   have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
   have hp : aN n ^ k = (2 * π) ^ k * ((n : ℝ) + 1) ^ k := by
@@ -88,7 +88,7 @@ theorem summable_two_div_aN_pow {k : ℕ} (hk : 2 ≤ k) : Summable (fun n : ℕ
 
 theorem hasSum_two_div_aN_pow {k : ℕ} (hk : 2 ≤ k) :
     HasSum (fun n : ℕ => 2 / aN n ^ k) (2 * zr k / (2 * π) ^ k) := by
-  have h := ((summable_inv_succ_pow hk).hasSum).mul_left (2 / (2 * π) ^ k)
+  have h := ((summable_one_div_succ_pow hk).hasSum).mul_left (2 / (2 * π) ^ k)
   have e : 2 / (2 * π) ^ k * zr k = 2 * zr k / (2 * π) ^ k := by ring
   unfold zr at e
   rw [e] at h

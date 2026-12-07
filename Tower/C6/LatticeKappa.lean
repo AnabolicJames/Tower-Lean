@@ -59,7 +59,7 @@ theorem zpow_neg_pos {a : ℝ} (ha : 0 < a) (m : ℕ) : 0 < a ^ (-(m : ℤ)) := 
 /-- `(c (J+1))^{-m}` is summable in `J` for `m ≥ 2`. -/
 theorem summable_scaled_zpow {c : ℝ} (hc : 0 < c) {m : ℕ} (hm : 2 ≤ m) :
     Summable (fun J : ℕ => (c * ((J : ℝ) + 1)) ^ (-(m : ℤ))) := by
-  refine ((summable_inv_succ_pow hm).mul_left (c ^ (-(m : ℤ)))).congr (fun J => ?_)
+  refine ((summable_one_div_succ_pow hm).mul_left (c ^ (-(m : ℤ)))).congr (fun J => ?_)
   rw [mul_zpow, zpow_neg ((J : ℝ) + 1), zpow_natCast, one_div]
 
 theorem scaled_le {c y : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) (hcy : c ≤ y) (J : ℕ) : c * ((J : ℝ) + 1) ≤ (J : ℝ) + y := by

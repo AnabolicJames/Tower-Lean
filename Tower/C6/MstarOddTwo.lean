@@ -258,7 +258,7 @@ theorem Mstar_lO_two {i : ℕ} (hi : 1 ≤ i) {x : ℝ} (hx0 : 0 < x) (hx1 : x <
   have hsum : Summable (fun m => ∫ y in Ioi (0 : ℝ), ‖F m y‖) := by
     have hb : Summable (fun m : ℕ => (((2 * π) ^ 2)⁻¹ * ∫ u in Ioi (0 : ℝ), u * |axS (2 * i + 1) u|)
         * (1 / ((m : ℝ) + 1) ^ 2)) :=
-      (summable_inv_succ_pow (le_refl 2)).mul_left _
+      (summable_one_div_succ_pow (le_refl 2)).mul_left _
     refine Summable.of_nonneg_of_le (fun m => integral_nonneg (fun y => norm_nonneg _)) (fun m => ?_) hb
     rw [hFnorm m]
     have hs := Real.abs_sin_le_one (2 * π * ((m : ℝ) + 1) * x)

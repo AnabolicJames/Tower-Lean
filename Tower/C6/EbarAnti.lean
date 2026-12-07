@@ -21,7 +21,7 @@ open Real Filter Topology Set MeasureTheory
 theorem hasDerivAt_fC_three (x : ℝ) : HasDerivAt (fC 3) (-(2 * π) * fS 2 x) x := by
   have h2pi : (0 : ℝ) < 2 * π := by positivity
   have hu : Summable (fun m : ℕ => 2 * π * (1 / ((m : ℝ) + 1) ^ 2)) :=
-    (summable_inv_succ_pow (s := 2) le_rfl).mul_left (2 * π)
+    (summable_one_div_succ_pow (s := 2) le_rfl).mul_left (2 * π)
   have hg : ∀ (m : ℕ) (y : ℝ), HasDerivAt (fun z => Real.cos (2 * π * ((m : ℝ) + 1) * z) / ((m : ℝ) + 1) ^ 3)
       (-(2 * π) * (Real.sin (2 * π * ((m : ℝ) + 1) * y) / ((m : ℝ) + 1) ^ 2)) y := by
     intro m y

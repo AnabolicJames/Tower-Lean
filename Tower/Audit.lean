@@ -2278,7 +2278,7 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.zr
 #print axioms Tower.C6.fS
 #print axioms Tower.C6.fC
-#print axioms Tower.C6.summable_inv_succ_pow
+#print axioms Tower.C6.summable_one_div_succ_pow
 #print axioms Tower.C6.summable_bdd_div_succ_pow
 #print axioms Tower.C6.integrableOn_pow_mul_exp_neg
 #print axioms Tower.C6.integral_pow_mul_exp_neg
@@ -2785,7 +2785,7 @@ depends on.  The standard for this repository is that only `propext`, `Classical
 #print axioms Tower.C6.aestronglyMeasurable_powHqHq
 #print axioms Tower.C6.integrableOn_Pq_all
 #print axioms Tower.C6.continuous_Pq
-#print axioms Tower.C6.nonneg_of_hasDerivAt_nonneg
+#print axioms Tower.C6.nonneg_of_hasDerivAt_nonneg_of_zero
 #print axioms Tower.C6.cos_le_quartic
 #print axioms Tower.C6.sin_le_quintic
 #print axioms Tower.C6.cos_ge_sextic

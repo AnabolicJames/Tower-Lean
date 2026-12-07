@@ -243,7 +243,7 @@ theorem mellin_hT_diff0 (n : ℕ) (hn : 1 ≤ n) {x : ℝ} (hx0 : 0 < x) (hx1 : 
     rw [integral_sub (hI x hx0 p) (hI (1 - x) hx0' p), hIv x hx0 p, hIv (1 - x) hx0' p]
     ring
   -- the bound of the integral norms
-  have hS1 := summable_inv_succ_pow (s := n + 1) (by omega)
+  have hS1 := summable_one_div_succ_pow (s := n + 1) (by omega)
   have hJμ := summable_shift_zpow hμ0 (m := 2) (by norm_num)
   set K : ℝ := ((n : ℝ) * (1 / min x (1 - x)) ^ (n - 1) * n.factorial
       + (1 / min x (1 - x)) ^ n * (n + 1).factorial) / (2 * π) ^ (n + 1) with hK

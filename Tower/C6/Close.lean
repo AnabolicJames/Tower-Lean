@@ -26,7 +26,7 @@ theorem continuous_fS_two : Continuous (fS 2) := by
     intro m x
     rw [Real.norm_eq_abs, abs_div, abs_of_pos (by positivity : (0 : ℝ) < ((m : ℝ) + 1) ^ 2)]
     exact div_le_div_of_nonneg_right (Real.abs_sin_le_one _) (by positivity)
-  exact continuous_tsum hc (summable_inv_succ_pow (s := 2) le_rfl) hb
+  exact continuous_tsum hc (summable_one_div_succ_pow (s := 2) le_rfl) hb
 
 theorem continuous_fC_three : Continuous (fC 3) :=
   continuous_iff_continuousAt.2 (fun x => (hasDerivAt_fC_three x).continuousAt)
@@ -86,7 +86,7 @@ theorem fC_one_sub (s : ℕ) (x : ℝ) : fC s (1 - x) = fC s x := by
     Real.cos_nat_mul_two_pi_sub]
 
 theorem fC_three_half : fC 3 (1 / 2) = -(3 / 4) * zr 3 := by
-  have hg : Summable (fun m : ℕ => 1 / ((m : ℝ) + 1) ^ 3) := summable_inv_succ_pow (by norm_num)
+  have hg : Summable (fun m : ℕ => 1 / ((m : ℝ) + 1) ^ 3) := summable_one_div_succ_pow (by norm_num)
   have hi2 : Function.Injective (fun k : ℕ => 2 * k) := fun a b h => by
     have h' : 2 * a = 2 * b := h
     omega

@@ -25,14 +25,14 @@ noncomputable def fS (s : ℕ) (x : ℝ) : ℝ := ∑' m : ℕ, Real.sin (2 * π
 /-- `fC s x = Σ_{m ≥ 1} cos(2πmx)/m^s`. -/
 noncomputable def fC (s : ℕ) (x : ℝ) : ℝ := ∑' m : ℕ, Real.cos (2 * π * ((m : ℝ) + 1) * x) / ((m : ℝ) + 1) ^ s
 
-theorem summable_inv_succ_pow {s : ℕ} (hs : 2 ≤ s) : Summable (fun m : ℕ => 1 / ((m : ℝ) + 1) ^ s) := by
+theorem summable_one_div_succ_pow {s : ℕ} (hs : 2 ≤ s) : Summable (fun m : ℕ => 1 / ((m : ℝ) + 1) ^ s) := by
   have h := (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr (by omega : 1 < s))
   refine h.congr (fun m => ?_)
   simp only [Nat.cast_add, Nat.cast_one]
 
 theorem summable_bdd_div_succ_pow {s : ℕ} (hs : 2 ≤ s) {T : ℕ → ℝ} {C : ℝ} (hT : ∀ m, |T m| ≤ C) :
     Summable (fun m : ℕ => T m / ((m : ℝ) + 1) ^ s) := by
-  refine Summable.of_norm_bounded ((summable_inv_succ_pow hs).mul_left C) (fun m => ?_)
+  refine Summable.of_norm_bounded ((summable_one_div_succ_pow hs).mul_left C) (fun m => ?_)
   have hp : 0 < ((m : ℝ) + 1) ^ s := by positivity
   rw [Real.norm_eq_abs, abs_div, abs_of_pos hp, div_eq_mul_one_div (|T m|)]
   exact mul_le_mul_of_nonneg_right (hT m) (by positivity)
@@ -120,8 +120,8 @@ theorem mellin_gen (a b n : ℕ) (ha : a + 2 ≤ n + 1) (hb : b + 2 ≤ n + 1) {
       ring
     rw [setIntegral_congr_fun measurableSet_Ioi e, integral_const_mul, integral_pow_mul_exp_neg (hcp p) n]
   -- summability of the integral norms
-  have hS1 := summable_inv_succ_pow (s := n + 1 - a) (by omega)
-  have hS2 := summable_inv_succ_pow (s := n + 1 - b) (by omega)
+  have hS1 := summable_one_div_succ_pow (s := n + 1 - a) (by omega)
+  have hS2 := summable_one_div_succ_pow (s := n + 1 - b) (by omega)
   have hprod : Summable (fun p : ℕ × ℕ => (1 / ((p.1 : ℝ) + 1) ^ (n + 1 - a)) * (1 / ((p.2 : ℝ) + 1) ^ (n + 1 - b))) := by
     have h := summable_mul_of_summable_norm (f := fun m : ℕ => 1 / ((m : ℝ) + 1) ^ (n + 1 - a))
       (g := fun m : ℕ => 1 / ((m : ℝ) + 1) ^ (n + 1 - b)) (summable_norm_iff.mpr hS1) (summable_norm_iff.mpr hS2)

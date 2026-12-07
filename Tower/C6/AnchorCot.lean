@@ -18,7 +18,7 @@ namespace Tower.C6
 open Real Set
 
 /-- `f(0) = 0` and `f' ≥ 0` on `[0, ∞)` give `f ≥ 0` on `[0, ∞)`. -/
-theorem nonneg_of_hasDerivAt_nonneg {f f' : ℝ → ℝ} (hf : ∀ y, HasDerivAt f (f' y) y) (h0 : f 0 = 0)
+theorem nonneg_of_hasDerivAt_nonneg_of_zero {f f' : ℝ → ℝ} (hf : ∀ y, HasDerivAt f (f' y) y) (h0 : f 0 = 0)
     (hd : ∀ y, 0 ≤ y → 0 ≤ f' y) {x : ℝ} (hx : 0 ≤ x) : 0 ≤ f x := by
   have hmono : MonotoneOn f (Ici 0) := by
     refine monotoneOn_of_deriv_nonneg (convex_Ici 0) (fun y _ => (hf y).continuousAt.continuousWithinAt)
@@ -41,7 +41,7 @@ theorem cos_le_quartic {x : ℝ} (hx : 0 ≤ x) : Real.cos x ≤ 1 - x ^ 2 / 2 +
       | (norm_num; ring1)
       | (simp; ring1)
       | (push_cast; ring1)
-  have h := nonneg_of_hasDerivAt_nonneg hd (by norm_num)
+  have h := nonneg_of_hasDerivAt_nonneg_of_zero hd (by norm_num)
     (fun y hy => by have := Real.sin_ge_sub_cube hy; show 0 ≤ -y + y ^ 3 / 6 + Real.sin y; linarith) hx
   have h' : 0 ≤ 1 - x ^ 2 / 2 + x ^ 4 / 24 - Real.cos x := h
   linarith
@@ -58,7 +58,7 @@ theorem sin_le_quintic {x : ℝ} (hx : 0 ≤ x) : Real.sin x ≤ x - x ^ 3 / 6 +
       | (norm_num; ring1)
       | (simp; ring1)
       | (push_cast; ring1)
-  have h := nonneg_of_hasDerivAt_nonneg hd (by norm_num)
+  have h := nonneg_of_hasDerivAt_nonneg_of_zero hd (by norm_num)
     (fun y hy => by have := cos_le_quartic hy; show 0 ≤ 1 - y ^ 2 / 2 + y ^ 4 / 24 - Real.cos y; linarith) hx
   have h' : 0 ≤ x - x ^ 3 / 6 + x ^ 5 / 120 - Real.sin x := h
   linarith
@@ -75,7 +75,7 @@ theorem cos_ge_sextic {x : ℝ} (hx : 0 ≤ x) : 1 - x ^ 2 / 2 + x ^ 4 / 24 - x 
       | (norm_num; ring1)
       | (simp; ring1)
       | (push_cast; ring1)
-  have h := nonneg_of_hasDerivAt_nonneg hd (by norm_num)
+  have h := nonneg_of_hasDerivAt_nonneg_of_zero hd (by norm_num)
     (fun y hy => by
       have := sin_le_quintic hy; show 0 ≤ -Real.sin y + y - y ^ 3 / 6 + y ^ 5 / 120; linarith) hx
   have h' : 0 ≤ Real.cos x - 1 + x ^ 2 / 2 - x ^ 4 / 24 + x ^ 6 / 720 := h
@@ -93,7 +93,7 @@ theorem sin_ge_septic {x : ℝ} (hx : 0 ≤ x) : x - x ^ 3 / 6 + x ^ 5 / 120 - x
       | (norm_num; ring1)
       | (simp; ring1)
       | (push_cast; ring1)
-  have h := nonneg_of_hasDerivAt_nonneg hd (by norm_num)
+  have h := nonneg_of_hasDerivAt_nonneg_of_zero hd (by norm_num)
     (fun y hy => by
       have := cos_ge_sextic hy; show 0 ≤ Real.cos y - 1 + y ^ 2 / 2 - y ^ 4 / 24 + y ^ 6 / 720; linarith) hx
   have h' : 0 ≤ Real.sin x - x + x ^ 3 / 6 - x ^ 5 / 120 + x ^ 7 / 5040 := h

@@ -40,7 +40,7 @@ theorem integral_add_cmul {f g : ℝ → ℝ} (hf : IntegrableOn f (Ioi 0)) (hg 
 
 theorem zr_pos {s : ℕ} (hs : 2 ≤ s) : 0 < zr s := by
   unfold zr
-  exact Summable.tsum_pos (summable_inv_succ_pow hs) (fun m => by positivity) 0 (by positivity)
+  exact Summable.tsum_pos (summable_one_div_succ_pow hs) (fun m => by positivity) 0 (by positivity)
 
 /-! ## The Mellin transforms of the atoms -/
 
