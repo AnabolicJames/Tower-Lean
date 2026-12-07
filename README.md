@@ -1,4 +1,4 @@
-# Tower-Lean
+# mahler-bessel-lean
 
 Lean 4 / Mathlib formalisation of results from the random-walk Mahler-measure programme
 (James Anderson-Joyce).  Every statement in this repository is checked by the Lean kernel on
@@ -16,7 +16,8 @@ Both are proved with no hypotheses; each has a companion that states the converg
 | **`Tower.RV6.rv6`** | `m(1 + x₁ + … + x₅) = (648 / π⁶) L(f, 5)`, `f = (η(τ) η(2τ) η(3τ) η(6τ))²` (Rodriguez-Villegas; Brunault–Zudilin, *Many Variations of Mahler Measures*, §6.2) | `Tower/RV6/BPAsm.lean`; objects in `Tower/RV6/Defs.lean`; `rv6_full` in `Tower/RV6/Statement.lean` |
 | **`Tower.C6.c6`** | `L(f, 7) = (128 π² / 6075) det M₂` for the weight-six newform of level six and the `2 × 2` determinant of eight-Bessel moments (Broadhurst, arXiv:1604.03057, Conjecture 6) | `Tower/C6/C6.lean`; objects in `Tower/C6/Defs.lean`; `c6_full` in `Tower/C6/C6Statement.lean` |
 
-To cite: J. Anderson-Joyce, *Tower-Lean*, `https://github.com/AnabolicJames/Tower-Lean`, with the commit hash used.
+To cite: J. Anderson-Joyce, *mahler-bessel-lean*, `https://github.com/JamesAnderson-Joyce/mahler-bessel-lean`, with the commit hash used.
+(The repository was called `Tower-Lean` until 7 December 2026; the Lean namespace is still `Tower`.)
 
 ## The tangent-line family (complete, conditional on reduction maps)
 
