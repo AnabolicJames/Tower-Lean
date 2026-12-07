@@ -7,6 +7,17 @@ each push; the build status of the latest commit is the status of the mathematic
 No `sorry`, no `native_decide`, no added axioms.  `Tower/Audit.lean` prints the axioms behind
 each headline theorem in the build log; they are `propext`, `Classical.choice`, `Quot.sound`.
 
+## Main theorems
+
+Both are proved with no hypotheses; each has a companion that states the convergence of every integral and series in it.
+
+| Theorem | Statement | Files |
+|---|---|---|
+| **`Tower.RV6.rv6`** | `m(1 + x₁ + … + x₅) = (648 / π⁶) L(f, 5)`, `f = (η(τ) η(2τ) η(3τ) η(6τ))²` (Rodriguez-Villegas; Brunault–Zudilin, *Many Variations of Mahler Measures*, §6.2) | `Tower/RV6/BPAsm.lean`; objects in `Tower/RV6/Defs.lean`; `rv6_full` in `Tower/RV6/Statement.lean` |
+| **`Tower.C6.c6`** | `L(f, 7) = (128 π² / 6075) det M₂` for the weight-six newform of level six and the `2 × 2` determinant of eight-Bessel moments (Broadhurst, arXiv:1604.03057, Conjecture 6) | `Tower/C6/C6.lean`; objects in `Tower/C6/Defs.lean`; `c6_full` in `Tower/C6/C6Statement.lean` |
+
+To cite: J. Anderson-Joyce, *Tower-Lean*, `https://github.com/AnabolicJames/Tower-Lean`, with the commit hash used.
+
 ## The tangent-line family (complete, conditional on reduction maps)
 
 `E : 1 + x + 1/x + y + 1/y = 0`, written `G(x, y) = 0`; Weierstrass model
