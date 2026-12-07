@@ -21,10 +21,7 @@ open Real Filter Topology Set
 
 theorem continuous_fS_two : Continuous (fS 2) := by
   have hc : ∀ m : ℕ, Continuous (fun x : ℝ => Real.sin (2 * π * ((m : ℝ) + 1) * x) / ((m : ℝ) + 1) ^ 2) :=
-    fun m => by
-      first
-        | fun_prop
-        | exact (Real.continuous_sin.comp (continuous_const.mul continuous_id)).div_const _
+    fun m => by fun_prop
   have hb : ∀ (m : ℕ) (x : ℝ), ‖Real.sin (2 * π * ((m : ℝ) + 1) * x) / ((m : ℝ) + 1) ^ 2‖ ≤ 1 / ((m : ℝ) + 1) ^ 2 := by
     intro m x
     rw [Real.norm_eq_abs, abs_div, abs_of_pos (by positivity : (0 : ℝ) < ((m : ℝ) + 1) ^ 2)]
@@ -51,9 +48,7 @@ theorem thmB_C {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1 / 3) :
   have hE : Tendsto (fun s : ℝ => Ebar (1 / 3 - s)) (𝓝[>] 0) (𝓝 (Ebar (1 / 3))) := by
     have hc : Continuous (fun s : ℝ => Ebar (1 / 3 - s)) := continuous_Ebar.comp (continuous_const.sub continuous_id)
     have h := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
-    first
-      | simpa using h
-      | (convert h using 3; norm_num)
+    simpa using h
   have hlim := (fL_anchor_lim.sub psiH_anchor_lim).sub hE
   have hconst : Tendsto (fun s : ℝ => (fL (1 / 3 - s) - ASing s / (8 * π ^ 2)) - (PsiH (1 / 3 - s) - ASing s / (8 * π ^ 2))
       - Ebar (1 / 3 - s)) (𝓝[>] 0) (𝓝 (fL t - PsiH t - Ebar t)) := by
@@ -108,7 +103,10 @@ theorem fC_three_half : fC 3 (1 / 2) = -(3 / 4) * zr 3 := by
     refine tsum_congr (fun k => ?_)
     have h2 : ((2 * k + 1 : ℕ) : ℝ) + 1 = 2 * ((k : ℝ) + 1) := by push_cast; ring
     rw [h2]
-    ring
+    generalize (k : ℝ) + 1 = a
+    first
+      | ring
+      | (simp only [mul_pow, one_div, mul_inv]; norm_num)
   have hz : zr 3 = ∑' k : ℕ, (1 : ℝ) / (((2 * k : ℕ) : ℝ) + 1) ^ 3 + 1 / 8 * zr 3 := by
     rw [← hodd]
     exact hsplit.symm
@@ -141,14 +139,10 @@ theorem Ebar_sixth_sub_third : Ebar (1 / 6) - Ebar (1 / 3) = 1608 / 5 * zr 3 / �
   rw [show (3 : ℝ) * (1 / 6) = 1 / 2 by norm_num, show (2 : ℝ) * (1 / 6) = 1 / 3 by norm_num,
     show (3 : ℝ) * (1 / 3) = 1 by norm_num, show (2 : ℝ) * (1 / 3) = 1 - 1 / 3 by norm_num, fC_one_sub,
     fS_two_half, fS_two_one, fC_three_half, fC_three_one]
-  first
-    | (field_simp; ring)
-    | field_simp
+  field_simp
+  ring
 
-theorem zr_seven_eq : zr 7 = zeta7 := by
-  first
-    | exact zN_seven
-    | (unfold zr; rw [← zN_seven]; rfl)
+theorem zr_seven_eq : zr 7 = zeta7 := zN_seven
 
 /-- **`f_L(1/6)`.** -/
 theorem fL_sixth : fL (1 / 6) = 27648 / (7 * π ^ 2) * Lambda7 - 72 / 7 * zr 7 / π ^ 7 := by
@@ -163,9 +157,8 @@ theorem rungGram : RungGram := by
   unfold RungGram
   have hpi : π ≠ 0 := Real.pi_ne_zero
   rw [lemmaN, fL_sixth, zr_seven_eq]
-  first
-    | (field_simp; ring)
-    | field_simp
+  field_simp
+  ring
 
 /-- **Conjecture 6 from rung R2.** -/
 theorem c6_of_R2 (h2 : RungR2) : Lf7 = 128 * π ^ 2 / 6075 * detM2 :=
